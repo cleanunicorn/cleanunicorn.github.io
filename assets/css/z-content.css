@@ -87,7 +87,7 @@
 .page-work .post-content > div {
   position: relative;
   padding-left: var(--sp-6);
-  border-left: 1px solid var(--hairline);
+  border-left: 1.5px solid var(--rule-heavy);
 }
 .page-work hr { display: none; }      /* role headings provide the rhythm */
 
@@ -95,19 +95,20 @@
 .page-work .post-content h2 {
   position: relative;
   margin-top: var(--sp-7);
-  font-size: 1.18rem;
+  font-size: 1.24rem;
 }
 .page-work .post-content h2:first-child { margin-top: 0; }
 .page-work .post-content h2::before {
   content: "";
   position: absolute;
-  left: calc(var(--sp-6) * -1 - 0.5px);
-  top: 0.5em;
-  width: 9px; height: 9px;
+  left: calc(var(--sp-6) * -1 - 0.75px);
+  top: 0.45em;
+  width: 10px; height: 10px;
   margin: 0;
   transform: translateX(-50%);
   background: var(--accent);
-  border-radius: 50%;
+  border: 1.5px solid var(--rule-heavy);
+  border-radius: 0;
   box-shadow: 0 0 0 4px var(--background);
 }
 
@@ -233,7 +234,7 @@ blockquote.x-embed p {
    A principle is a boxed sentence in the accent colour; a practice is a small
    amber label over the text it introduces. The two colours match the lines of
    the half-life chart in the post that introduced them. */
-.pp { --practice: #e6c384; }
+.pp { --practice: #9a5b00; }
 .pp__label {
   font-size: var(--fs-micro);
   font-weight: 700;

@@ -1,36 +1,60 @@
 {{ define "main" }}
-<article class="post{{ if eq .Section "posts" }} post--article{{ end }}{{ with .Params.class }} {{ . }}{{ end }}">
+{{- $isArticle := eq .Section "posts" -}}
+{{- $hasToc := and $isArticle (in .TableOfContents "<li>") -}}
+<article class="post{{ if $isArticle }} post--article{{ end }}{{ if $hasToc }} post--has-toc{{ end }}{{ with .Params.class }} {{ . }}{{ end }}">
   <header class="page-head">
-    <h1 class="page-title">{{ .Title | markdownify }}</h1>
-    <div class="post-meta">
-      {{- if and .Date (eq .Type "posts") -}}
-        <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-          {{- partial "post-date" . -}}
-        </time>
-      {{- end -}}
-      {{- if eq .Type "posts" -}}
+    {{- if eq .Type "posts" }}
+      <div class="post-meta">
+        {{- if .Date -}}
+          <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+            {{- partial "post-date" . -}}
+          </time>
+        {{- end -}}
         <span class="post-readtime">{{ .ReadingTime }} min read</span>
-      {{- end -}}
-      {{- with .Params.Author -}}
-        <span class="post-author">{{ . }}</span>
-      {{- end -}}
-    </div>
+        {{- with .Params.Author -}}
+          <span class="post-author">{{ . }}</span>
+        {{- end -}}
+      </div>
+    {{- end }}
+    <h1 class="page-title">{{ .Title | markdownify }}</h1>
     {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
   </header>
 
   {{ partial "cover.html" . }}
 
-  {{ if eq .Section "posts" }}
-    {{ partial "article-audio.html" . }}
-  {{ end }}
-
-  <div class="post-content">
-    {{- with .Content -}}
-      <div>
-        {{ . }}
+  {{- if $hasToc }}
+    <div class="article-layout">
+      <div class="article-main">
+        {{ partial "article-audio.html" . }}
+        <div class="post-content">
+          {{- with .Content -}}
+            <div>
+              {{ . }}
+            </div>
+          {{- end -}}
+        </div>
       </div>
-    {{- end -}}
-  </div>
+
+      <aside class="article-toc" aria-label="On this page">
+        <div class="article-toc__sticky">
+          <p class="article-toc__title">On this page</p>
+          {{ .TableOfContents }}
+        </div>
+      </aside>
+    </div>
+  {{- else }}
+    {{ if $isArticle }}
+      {{ partial "article-audio.html" . }}
+    {{ end }}
+
+    <div class="post-content">
+      {{- with .Content -}}
+        <div>
+          {{ . }}
+        </div>
+      {{- end -}}
+    </div>
+  {{- end }}
 
   {{ if eq .Type "posts" }}
     {{ partial "post-nav.html" . }}
@@ -38,4 +62,3 @@
   {{ end }}
 </article>
 {{ end }}
-
