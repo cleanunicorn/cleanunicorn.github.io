@@ -1,116 +1,129 @@
 /* =============================================================================
-   z-base.css — Design system foundation
+   z-base.css — Swiss Technical Print / Braun × Engineering Broadsheet System
    -----------------------------------------------------------------------------
-   The single source of truth for the site's visual language: design tokens,
-   base element typography, accessibility utilities and motion. Layered on top
-   of the terminal theme's main.css (loaded earlier by the asset pipeline), so
-   the rules here win. Component styles live in the other z-*.css files and
-   inherit every token defined below.
-
-   Direction: a refined terminal — monospace throughout, warm near-black ground,
-   a single emerald accent. The "hacker" identity is the brand (security
-   researcher / CleanUnicorn); the craft is in the hierarchy, rhythm and
-   restraint, not in decoration.
+   Warm archival cotton paper (#f5f2ea) with precision 24px engineering dot-grid
+   texture, deep carbon ink (#141311), warm stone surfaces (#ece8de), razor-sharp
+   1.5px structural hairlines, International Orange (#c83e0b) signal accents,
+   and dark carbon hardware wells (#151411) for code, terminal, and UI captures.
    ========================================================================== */
 
 :root {
   /* ---- Palette ------------------------------------------------------------ */
-  --background: #1a170f;        /* warm near-black ground                      */
-  --foreground: #eceae5;        /* warm white                                  */
-  --accent:        #3fd68a;     /* emerald — 9.5:1 on --background (AAA)        */
-  --accent-bright: #74e7af;     /* hover / active                              */
+  --background: #f5f2ea;        /* warm archival cotton paper                  */
+  --foreground: #141311;        /* deep carbon ink                             */
+  --accent:        #c83e0b;     /* International Orange — 5.2:1 on paper (AA)  */
+  --accent-bright: #a32e04;     /* deeper vermilion on hover                   */
 
-  /* Surfaces — depth comes from warm tints + hairlines, never soft shadows.   */
-  --surface-1:      #201c13;    /* cards, wells                                */
-  --surface-2:      #26221833;  /* faint raised wash                           */
-  --accent-wash:        color-mix(in srgb, var(--accent) 9%,  var(--background));
-  --accent-wash-strong: color-mix(in srgb, var(--accent) 15%, var(--background));
+  /* Surfaces */
+  --surface-1: #ede9df;         /* warm stone surface                          */
+  --surface-2: #e3ded1;         /* active / raised stone                       */
+  --surface-3: #d6d0c0;         /* pressed / chip border                       */
+  --ink-surface: #151411;       /* dark carbon hardware well                   */
+  --ink-surface-2: #1f1d19;     /* hardware bezel bar                          */
+  --ink-text:    #f3f0e8;       /* crisp ivory inside carbon wells             */
+  --ink-accent:  #ff6b35;       /* luminous vermilion inside carbon wells      */
+  --glass:     rgba(245, 242, 234, 0.9);
+  --accent-wash:        rgba(200, 62, 11, 0.075);
+  --accent-wash-strong: rgba(200, 62, 11, 0.14);
 
-  /* Text ramp — every value verified ≥ WCAG AA on --background.               */
-  --text:        #eceae5;       /* 14.9:1 — headings, emphasis                 */
-  --text-body:   #dcd9d1;       /* 12.7:1 — long-form body copy                */
-  --text-muted:  #adaba5;       /*  7.8:1 — meta, secondary, dates             */
-  --text-faint:  #97958e;       /*  6.0:1 — small uppercase labels             */
+  /* Text ramp — verified >= WCAG AA across paper & stone */
+  --text:       #141311;        /* 17.2:1 — display, headings, strong          */
+  --text-body:  #292723;        /* 13.5:1 — long-form prose                    */
+  --text-muted: #58544c;        /*  6.8:1 — secondary copy, dates, captions    */
+  --text-faint: #6a655c;        /*  5.2:1 — micro-labels, indices              */
 
-  /* Lines */
-  --hairline:        color-mix(in srgb, var(--foreground) 13%, transparent);
-  --hairline-strong: color-mix(in srgb, var(--foreground) 24%, transparent);
-  --accent-line:     color-mix(in srgb, var(--accent) 38%, transparent);
+  /* Structural rules */
+  --hairline:        rgba(20, 19, 17, 0.14);
+  --hairline-strong: rgba(20, 19, 17, 0.28);
+  --rule-heavy:      #141311;
+  --accent-line:     rgba(200, 62, 11, 0.45);
 
   /* Semantic */
-  --danger: #e06c75;            /* terminal red — errors, the DAO/heist motif  */
+  --danger: #b91c1c;
 
-  /* ---- Type --------------------------------------------------------------- */
+  /* ---- Typography --------------------------------------------------------- */
+  --font-display:
+    "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --font-mono:
     "Fira Code", "JetBrains Mono", ui-monospace, "SFMono-Regular",
     Menlo, Monaco, Consolas, "Ubuntu Mono", monospace;
 
-  --font-size: 1rem;            /* 16px base                                   */
-  --line-height: 1.62;          /* base UI leading                             */
-  --leading-prose: 1.78;        /* long-form reading                           */
-  --leading-tight: 1.18;        /* display / headings                          */
-  --measure: 66ch;              /* prose line length — lands ~60–68 chars      */
+  --font-size: 1.02rem;
+  --line-height: 1.65;
+  --leading-prose: 1.78;
+  --leading-tight: 1.03;
+  --measure: 66ch;
 
-  /* Modular type scale (fluid where it earns it). */
-  --fs-h1:      clamp(1.55rem, 1.28rem + 1.1vw, 1.95rem);
-  --fs-h2:      1.32rem;
-  --fs-h3:      1.1rem;
-  --fs-small:   0.82rem;
-  --fs-micro:   0.74rem;
+  /* Swiss poster type scale */
+  --fs-display: clamp(3.3rem, 2.2rem + 4.8vw, 6.2rem);
+  --fs-h1:      clamp(2.15rem, 1.65rem + 1.9vw, 3.25rem);
+  --fs-h2:      clamp(1.5rem, 1.25rem + 0.85vw, 2.05rem);
+  --fs-h3:      1.18rem;
+  --fs-small:   0.875rem;
+  --fs-micro:   0.72rem;
 
-  /* ---- Spacing (8px base) ------------------------------------------------- */
+  /* ---- Spacing ------------------------------------------------------------ */
   --sp-1: 0.25rem;  --sp-2: 0.5rem;  --sp-3: 0.75rem; --sp-4: 1rem;
-  --sp-5: 1.5rem;   --sp-6: 2rem;    --sp-7: 3rem;    --sp-8: 4rem;
+  --sp-5: 1.5rem;   --sp-6: 2rem;    --sp-7: 3.25rem; --sp-8: 4.75rem;
 
-  /* ---- Form ---------------------------------------------------------------- */
-  --radius: 0;                  /* sharp corners are part of the terminal look */
+  /* ---- Form: precision Swiss geometry ------------------------------------- */
   --radius-sm: 2px;
+  --radius:    2px;
+  --radius-lg: 3px;
 
   /* ---- Motion ------------------------------------------------------------- */
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 120ms;
-  --dur: 180ms;
-  --dur-slow: 280ms;
+  --dur: 200ms;
+  --dur-slow: 360ms;
 }
 
-/* Reset residual UA margins (theme only normalises box-sizing). */
 *, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
 
-/* ---- Body & rhythm -------------------------------------------------------- */
+/* ---- Tactile archival cotton paper with 24px engineering dot-grid --------- */
 body {
-  /* The home hero breaks out to 100vw (margin: 0 calc(50% - 50vw)). Clip any
-     sub-pixel/scrollbar overshoot here so a full-bleed child never spawns a
-     horizontal scrollbar. `clip` (not `hidden`) keeps normal vertical scroll
-     and doesn't create a scroll container. */
   overflow-x: clip;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-size: var(--font-size);
   font-weight: 400;
-  font-variant-ligatures: contextual;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   line-height: var(--line-height);
   color: var(--text-body);
   background-color: var(--background);
+  background-image: radial-gradient(rgba(20, 19, 17, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Consistent vertical rhythm — tighter and more deliberate than the theme's
-   blanket 25px. */
 p, ul, ol, figure, table, pre, blockquote { margin: 0 0 var(--sp-5); }
 h1, h2, h3, h4, h5, h6 { margin: var(--sp-6) 0 var(--sp-4); }
 * + h2 { margin-top: var(--sp-7); }
 :where(h1, h2, h3, h4, h5, h6):first-child { margin-top: 0; }
 
-/* ---- Headings ------------------------------------------------------------- */
-h1, h2, h3, h4, h5, h6 {
+/* ---- Swiss Geometric Headings --------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-h1); }
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+}
+h1 { font-size: var(--fs-h1); letter-spacing: -0.04em; }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; }
 h4, h5, h6 { font-size: var(--font-size); }
 
 b, strong, th { font-weight: 600; color: var(--text); }
@@ -119,8 +132,8 @@ b, strong, th { font-weight: 600; color: var(--text); }
 a { color: var(--accent); }
 
 .content a {
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
   text-decoration-color: var(--accent-line);
   transition: color var(--dur-fast) var(--ease),
               text-decoration-color var(--dur-fast) var(--ease);
@@ -130,66 +143,95 @@ a { color: var(--accent); }
 /* ---- Prose primitives ----------------------------------------------------- */
 .content p { line-height: var(--leading-prose); }
 
-/* Constrain measure on flowing copy for comfortable reading. */
 .post-content p, .post-content ul, .post-content ol,
 .index-content p, .index-content ul, .index-content ol,
 .notfound__lede { max-width: var(--measure); }
 
 ul, ol { margin-left: 1.4em; }
-.content li { margin: var(--sp-2) 0; line-height: 1.65; }
+.content li { margin: var(--sp-2) 0; line-height: 1.7; }
 li::marker { color: var(--accent); }
 
 hr {
   border: 0;
-  height: 1px;
-  background: var(--hairline);
+  height: 1.5px;
+  background: var(--rule-heavy);
   margin: var(--sp-7) 0;
 }
 
 blockquote {
-  margin: var(--sp-5) 0;
-  padding: 0.2rem 0 0.2rem var(--sp-4);
-  border: 0;
-  border-left: 2px solid var(--accent);
-  color: var(--text-muted);
+  margin: var(--sp-6) 0;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1.5px solid var(--rule-heavy);
+  border-left: 5px solid var(--accent);
+  background: var(--surface-1);
+  color: var(--text);
   font-style: italic;
 }
 blockquote::before { content: none; }
+blockquote p:last-child { margin-bottom: 0; }
 
-/* ---- Code ----------------------------------------------------------------- */
+/* ---- Code: dark carbon hardware wells on warm paper ----------------------- */
+code, kbd, pre {
+  font-family: var(--font-mono);
+  font-variant-ligatures: contextual;
+}
 code, kbd {
-  color: color-mix(in srgb, var(--foreground) 6%, var(--accent));
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  color: var(--text);
+  background: var(--surface-2);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-sm);
-  padding: 0.05em 0.4em;
-  font-size: 0.92em;
+  padding: 0.08em 0.36em;
+  font-size: 0.85em;
 }
 pre {
-  color: color-mix(in srgb, var(--foreground) 6%, var(--accent));
-  background: var(--surface-1) !important;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
+  color: var(--ink-text) !important;
+  background: var(--ink-surface) !important;
+  border: 1.5px solid var(--rule-heavy);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-4) var(--sp-5);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  box-shadow: 4px 4px 0 var(--surface-2);
 }
-pre code { border: 0; background: none; padding: 0; }
+pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
 
 /* ---- Media ---------------------------------------------------------------- */
 .content img {
-  height: auto; /* keep aspect ratio when max-width shrinks an image with width/height attrs */
+  height: auto;
   margin-inline: auto;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
+  border: 1.5px solid var(--rule-heavy);
+  border-radius: 0;
 }
 
 /* ---- Tables --------------------------------------------------------------- */
-table { border-collapse: collapse; width: 100%; }
-th, td { border: 1px solid var(--hairline); padding: var(--sp-2) var(--sp-3); text-align: left; }
-thead th { background: var(--accent-wash); letter-spacing: 0.03em; }
-/* The theme breaks words anywhere (* { word-break: break-word }, on every
-   element, so bold text and links in a cell need the reset too), which lets
-   auto table layout squeeze a short column down to two or three letters per
-   line ("ST / AG / E"). Cells break between words only; inline code in a cell
-   (a command, a skill name) stays on one line. */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.94rem;
+  background: var(--background);
+}
+th, td {
+  border: 1px solid var(--hairline-strong);
+  padding: var(--sp-3) var(--sp-4);
+  text-align: left;
+}
+thead th {
+  background: var(--surface-1);
+  border-bottom: 1.5px solid var(--rule-heavy);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text);
+}
 th, td, th *, td * { word-break: normal; overflow-wrap: normal; }
 td code, th code { white-space: nowrap; }
 
@@ -200,37 +242,38 @@ td code, th code { white-space: nowrap; }
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* Skip link — first focusable element, visible only when focused. */
 .skip-link {
   position: absolute;
   left: var(--sp-3);
   top: -3rem;
-  z-index: 100;
+  z-index: 200;
   padding: 0.5rem 0.9rem;
-  background: var(--accent);
+  background: var(--text);
   color: var(--background);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
   font-weight: 600;
   text-decoration: none;
   transition: top var(--dur) var(--ease);
 }
 .skip-link:focus { top: var(--sp-3); }
 
-/* Unified, high-visibility focus ring. */
 a:focus-visible, button:focus-visible, .button:focus-visible,
 input:focus-visible, textarea:focus-visible, select:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
-::selection { background: color-mix(in srgb, var(--accent) 80%, var(--background)); color: var(--background); }
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
 
 /* ---- Motion --------------------------------------------------------------- */
 @keyframes blink { 50% { opacity: 0; } }
-
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: none; }
 }
 

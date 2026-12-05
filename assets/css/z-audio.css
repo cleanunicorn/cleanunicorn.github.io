@@ -1,17 +1,15 @@
 /* =============================================================================
-   z-audio.css — Article narration player
-   -----------------------------------------------------------------------------
-   A terminal-style transport: emerald hairline frame, square controls, a flat
-   progress rule. js/audio.js swaps the native <audio controls> (the no-JS
-   fallback) for these controls.
+   z-audio.css — Swiss Braun-inspired Article Narration Transport
    ========================================================================== */
 
 .article-audio {
   margin: 0 0 var(--sp-6);
-  padding: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
   background: var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-left: 3px solid var(--accent);
+  border: 1.5px solid var(--rule-heavy);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0 var(--surface-2);
 }
 
 .article-audio__head {
@@ -24,19 +22,24 @@
 }
 .article-audio__title {
   margin: 0;
+  font-family: var(--font-mono);
   font-size: var(--fs-micro);
-  font-weight: 500;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+  color: var(--text);
+}
+.article-audio__title::before { content: none !important; display: none; }
+
+.article-audio__download {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--accent);
 }
-.article-audio__download {
-  font-size: var(--fs-small);
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--accent-line);
-}
-.article-audio__download:hover { color: var(--accent-bright); text-decoration-color: currentColor; }
+.article-audio__download:hover { color: var(--text); }
 
 .article-audio__native {
   display: block;
@@ -44,12 +47,11 @@
   margin: 0 0 var(--sp-3);
 }
 
-/* ---- Custom transport ----------------------------------------------------- */
 .article-audio__player {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  margin-bottom: var(--sp-3);
+  margin-bottom: var(--sp-2);
 }
 .article-audio__player[hidden] { display: none; }
 
@@ -58,31 +60,35 @@
   flex: 0 0 auto;
   min-width: 44px;
   min-height: 44px;
-  font: inherit;
-  color: var(--accent);
-  background: transparent;
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text);
+  background: var(--background);
+  border: 1.5px solid var(--rule-heavy);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--rule-heavy);
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease),
               background-color var(--dur-fast) var(--ease),
-              border-color var(--dur-fast) var(--ease);
+              border-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
 }
 .article-audio__play:hover,
-.article-audio__speed:hover { border-color: var(--accent); background: var(--accent-wash); }
+.article-audio__speed:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .article-audio__play[aria-pressed="true"] {
-  color: var(--background);
+  color: #ffffff;
   background: var(--accent);
   border-color: var(--accent);
 }
-.article-audio__play[aria-pressed="true"]:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
 .article-audio__speed {
   min-width: 4.5ch;
   padding: 0 var(--sp-2);
-  font-size: var(--fs-small);
 }
 
-/* Flat 2px rule; the filled part is painted from --progress set by JS. */
 .article-audio__seek {
   --progress: 0%;
   flex: 1 1 auto;
@@ -90,53 +96,54 @@
   height: 44px;
   margin: 0;
   padding: 0;
-  border: 0; /* the theme frames every input */
+  border: 0;
   background: transparent;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
 }
 .article-audio__seek::-webkit-slider-runnable-track {
-  height: 2px;
+  height: 3px;
   background: linear-gradient(var(--accent), var(--accent)) 0 / var(--progress) 100% no-repeat,
               var(--hairline-strong);
 }
-.article-audio__seek::-moz-range-track { height: 2px; background: var(--hairline-strong); }
-.article-audio__seek::-moz-range-progress { height: 2px; background: var(--accent); }
+.article-audio__seek::-moz-range-track { height: 3px; background: var(--hairline-strong); }
+.article-audio__seek::-moz-range-progress { height: 3px; background: var(--accent); }
 .article-audio__seek::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 10px;
-  height: 14px;
-  margin-top: -6px;
-  background: var(--accent);
+  width: 12px;
+  height: 16px;
+  margin-top: -6.5px;
+  background: var(--text);
   border: 0;
   border-radius: 0;
 }
 .article-audio__seek::-moz-range-thumb {
-  width: 10px;
-  height: 14px;
-  background: var(--accent);
+  width: 12px;
+  height: 16px;
+  background: var(--text);
   border: 0;
   border-radius: 0;
 }
-.article-audio__seek:hover::-webkit-slider-thumb { background: var(--accent-bright); }
-.article-audio__seek:hover::-moz-range-thumb { background: var(--accent-bright); }
+.article-audio__seek:hover::-webkit-slider-thumb { background: var(--accent); }
+.article-audio__seek:hover::-moz-range-thumb { background: var(--accent); }
 
 .article-audio__time {
   flex: 0 0 auto;
-  font-size: var(--fs-small);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
-.article-audio__current { color: var(--text); }
+.article-audio__current { color: var(--text); font-weight: 600; }
 
 .article-audio__note {
   margin: 0;
+  font-family: var(--font-mono);
   font-size: var(--fs-micro);
   color: var(--text-faint);
 }
 
-/* Match the menu breakpoint (z-layout.css): time drops under the rule. */
 @media (max-width: 684px) {
   .article-audio__player { flex-wrap: wrap; }
   .article-audio__seek { order: 3; flex-basis: 100%; height: 28px; }

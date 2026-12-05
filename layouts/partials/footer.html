@@ -17,7 +17,8 @@
 {{ $menu := resources.Get "js/menu.js" | js.Build }}
 {{ $cp := resources.Get "js/code.js" | js.Build }}
 {{ $audio := resources.Get "js/audio.js" | js.Build }}
-{{ $bundle := slice $menu $cp $audio | resources.Concat "bundle.js" | resources.Minify }}
+{{ $reading := resources.Get "js/reading.js" | js.Build }}
+{{ $bundle := slice $menu $cp $audio $reading | resources.Concat "bundle.js" | resources.Minify }}
 <script type="text/javascript" src="{{ $bundle.RelPermalink }}"></script>
 
 {{ partial "extended_footer.html" . }}
