@@ -28,7 +28,7 @@ Worked closely with portfolio companies such as:
 - [Gensyn](https://www.gensyn.ai/) — helped launch their testnet
 - [Biconomy](https://www.biconomy.io/)
 - [Fair](https://fair.xyz/)
-- [Hypurrfi](https://app.hypurr.fi/)
+- [Hypurrfi](https://app.hypurrfi.com/)
 - [Novel Labs](https://www.novellabs.xyz/)
 - [Nym](https://nym.com/)
 - [Vega Protocol](https://web.archive.org/web/20230106143424/https://vega.xyz/)
@@ -91,7 +91,7 @@ Developed and held a series of long format workshops which cover the basics of b
 
 *May 2016 – December 2017*
 
-Fitpass is platform for fitness studios and classes based in Bucharest, Romania. Cofounded and built the product, backend and frontend.
+Fitpass is a platform for fitness studios and classes based in Bucharest, Romania. Cofounded and built the product, backend and frontend.
 
 ---
 

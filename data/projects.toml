@@ -31,8 +31,8 @@ decision = "Transcription and cleanup run in-process by default, avoiding a sepa
 name = "Earheart"
 tagline = "Talk to your coding agents."
 summary = "Press a hotkey, say what you want, press again — the prompt lands in Claude Code, Codex, Cursor or whatever has focus. With the default local models, transcription and cleanup stay on your machine."
-repo = "https://github.com/cleanunicorn/earheart"
-meta = ["Windows · macOS · Linux", "Parakeet + Qwen3 on-device", "MIT"]
+repo = "https://github.com/earheart-hq/earheart"
+meta = ["Windows · macOS · Linux", "Parakeet + Granite on-device", "Apache-2.0"]
 image = "/images/projects/earheart-overlay.png"
 imageWidth = 500
 imageHeight = 152
@@ -45,7 +45,7 @@ why = [
   "Install and go — a wizard downloads the models once; after that transcription runs faster than realtime, even on CPU.",
 ]
 cool = [
-  "Both models run in-process — NVIDIA Parakeet TDT 0.6B v3 (25 languages) through sherpa-onnx, Qwen3 4B Instruct for cleanup — with no sidecar server, no Python and no localhost socket.",
+  "Both models run in-process — NVIDIA Parakeet TDT 0.6B v3 (25 languages) through sherpa-onnx, Granite 4.0 Micro for cleanup — with no sidecar server, no Python and no localhost socket.",
   "Live transcript: the overlay fills in words as you speak and a cleaned-up version settles in behind them on pauses, without ever stealing focus from the app you are dictating into.",
   "Every stage is modular and OpenAI-compatible, so you can mix local STT with a hosted LLM, point it at Ollama, Groq or OpenRouter, or run its `earheart-stt` server for other tools.",
   "Signed releases that update themselves in place on all three platforms, with a checksum-verified download and a changelog on the dictation bar.",
@@ -56,8 +56,8 @@ install = """# Download the installer for your OS, run it, finish the wizard.
 Ctrl/Cmd + Shift + Space    # speak…
 Ctrl/Cmd + Shift + Space    # …and the prompt is pasted"""
 links = [
-  { label = "Download", url = "https://github.com/cleanunicorn/earheart/releases/latest" },
-  { label = "Agent recipes", url = "https://github.com/cleanunicorn/earheart/blob/main/docs/agents.md" },
+  { label = "Download", url = "https://github.com/earheart-hq/earheart/releases/latest" },
+  { label = "Agent recipes", url = "https://github.com/earheart-hq/earheart/blob/main/docs/agents.md" },
 ]
 
 [[featured]]
@@ -71,12 +71,12 @@ imageCaption = "Terminal status exported by drove."
 decision = "Idle models unload to free memory while their prompt cache survives sleep. This trades an always-ready model for shared GPU capacity: the next request must wait for the model to wake."
 name = "drove"
 tagline = "Local models on demand."
-summary = "One OpenAI-compatible endpoint in front of llama.cpp and a built-in ONNX speech worker. drove wakes a model on the first request, streams the answer, and puts it back to sleep when it goes idle — so your GPU is never pinned by something you used an hour ago."
+summary = "One OpenAI-compatible endpoint in front of llama.cpp, a built-in ONNX speech worker, and local text-to-speech engines. drove wakes a model on the first request, streams the answer, and puts it back to sleep when it goes idle — so your GPU is never pinned by something you used an hour ago."
 repo = "https://github.com/cleanunicorn/drove"
-meta = ["Python · llama.cpp · ONNX", "Text · vision · speech-to-text", "OpenAI-compatible"]
+meta = ["Python · llama.cpp · ONNX", "Text · vision · STT · TTS", "OpenAI-compatible"]
 why = [
   "Point any OpenAI SDK at `localhost:8080/v1` and ask for a model by name. It loads on first use and unloads itself — no daemon per model, no remembering flags, no idle VRAM.",
-  "Text, vision and speech-to-text models share one port and one lifecycle. Earheart, scripts and chat clients all talk to the same endpoint.",
+  "Text, vision, speech-to-text and text-to-speech models share one port and one lifecycle. Earheart, scripts and chat clients all talk to the same endpoint.",
   "A memory budget you set: keep several models hot, and the least-recently-used idle one is evicted to make room.",
   "Smart downloads from HuggingFace — a quantization picker, sharded models, projector files auto-detected for vision models, partial downloads resumed.",
   "A terminal chat client with sessions and themes, and a request/response log browser (TUI and web) for when you need to see exactly what a model was sent.",
@@ -108,18 +108,18 @@ imageCaption = "Manager workflow from the Agents Library documentation."
 decision = "Agents hand work back as reviewable pull requests with lint and test results. Human review remains part of the workflow; passing checks alone does not establish that a change is correct."
 name = "Agents Library"
 tagline = "Coding agents that open reviewable pull requests."
-summary = "Eight single-purpose agents and ten orchestrator skills for Claude Code, Codex, opencode and Kilo Code. Each agent picks one problem, fixes every instance of it in the repository, runs the linter and tests, and opens a pull request — never a commit to main."
+summary = "Eight single-purpose agents and ten orchestrator skills for Claude Code, Codex, Antigravity, opencode and Kilo Code. Each agent picks one problem, fixes every instance of it in the repository, runs the linter and tests, and opens a pull request — never a commit to main."
 repo = "https://github.com/cleanunicorn/agents-library"
-meta = ["Claude Code · Codex · opencode · Kilo", "8 agents · 10 skills", "Stack-agnostic"]
+meta = ["Claude Code · Codex · Antigravity · opencode · Kilo", "8 agents · 10 skills", "Stack-agnostic"]
 why = [
-  "Install it as a plugin in two commands and get `architect`, `deadwood`, `docbot`, `refactor`, `sentinel`, `testforge`, `uidesigner` and `uxpolish` as subagents, plus skills like `/review-pr`, `/triage-issues` and `/plan-feature`.",
+  "Install it with `./install.py` or as a plugin and get `architect`, `deadwood`, `docbot`, `refactor`, `sentinel`, `testforge`, `uidesigner` and `uxpolish` as subagents, plus workflow skills like `/define`, `/plan`, `/build`, `/verify`, `/review`, `/ship` and `/manager`.",
   "Every run is a PR you can read: one primary problem, a sweep that fixes the other instances in the same PR, and an \"also spotted\" list of what it left alone.",
   "Written against roles — the linter, the test suite, the auth model — not a language or framework, so the same agent works on a Go service and a React app.",
   "Numbers, not adjectives: each PR body carries what was measured, the threshold, and the command that produced it, and names the guardrail that would now fail if the problem came back.",
-  "Schedule them: `/install-agents` sets the agents up as weekly periodic agents in any project.",
+  "Hands-off delivery when you want it: `/manager` launches a coordinator per work item to plan, build, review and test through to a ready pull request.",
 ]
 cool = [
-  "One source of truth for four hosts — the Claude Code and Codex plugin manifests, and the opencode and Kilo directories, all symlink to the same `agents/` and `skills/` files.",
+  "One source of truth for five hosts — the Claude Code, Codex and Antigravity plugins, plus the opencode and Kilo directories, all draw from the same `agents/` and `skills/` files.",
   "Agents journal durable, codebase-specific learnings per project, so the second run on a repo is sharper than the first.",
   "The PR body reports the exact search run for other instances and its count — `N found · N fixed · N left` — so a reviewer can rerun it.",
   "Orchestrator skills like `/manager` and `/batch-merge-prs` dispatch the agents as subagents, turning one prompt into a team.",

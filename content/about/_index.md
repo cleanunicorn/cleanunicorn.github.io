@@ -20,7 +20,7 @@ I care about open source, security, and getting the details right. I favour trus
 
 **Technical Partner at [Eden Block](https://edenblock.com)** — I build and improve our internal processes — we are tech driven in this approach — and run the technical evaluation behind early-stage investments.
 
-**Open-source projects** — tools people run: [Earheart](https://github.com/cleanunicorn/earheart) for private, on-device dictation, [Agents Library](https://github.com/cleanunicorn/agents-library) for coding agents that open reviewable pull requests, [drove](https://github.com/cleanunicorn/drove) for running local LLMs, [Karl](https://github.com/cleanunicorn/karl) for hunting live smart-contract exploits, and the [RL-Swarm contracts](https://github.com/gensyn-ai/rl-swarm-contracts) behind [Gensyn](https://www.gensyn.ai/)'s first public launch. The full list is [below](#projects).
+**Open-source projects** — tools people run: [Earheart](https://github.com/earheart-hq/earheart) for private, on-device dictation, [Agents Library](https://github.com/cleanunicorn/agents-library) for coding agents that open reviewable pull requests, [drove](https://github.com/cleanunicorn/drove) for running local LLMs, [Karl](https://github.com/cleanunicorn/karl) for hunting live smart-contract exploits, and the [RL-Swarm contracts](https://github.com/gensyn-ai/rl-swarm-contracts) behind [Gensyn](https://www.gensyn.ai/)'s first public launch. The full list is [below](#projects).
 
 **Security research** — I audit Ethereum smart contracts through [Akira Tech](https://github.com/akiratechhq), and before that at [ConsenSys Diligence](https://diligence.security/) on Uniswap, Aave, Filecoin and Polygon.
 
@@ -32,7 +32,7 @@ Whether I'm writing a contract, breaking one or evaluating a seed round, **the l
 
 ## Highlights
 
-- **I build open-source tools people run** — [Earheart](https://github.com/cleanunicorn/earheart), [Agents Library](https://github.com/cleanunicorn/agents-library) and [drove](https://github.com/cleanunicorn/drove), plus the [RL-Swarm smart contracts](https://github.com/gensyn-ai/rl-swarm-contracts) behind [Gensyn](https://www.gensyn.ai/)'s first public launch.
+- **I build open-source tools people run** — [Earheart](https://github.com/earheart-hq/earheart), [Agents Library](https://github.com/cleanunicorn/agents-library) and [drove](https://github.com/cleanunicorn/drove), plus the [RL-Swarm smart contracts](https://github.com/gensyn-ai/rl-swarm-contracts) behind [Gensyn](https://www.gensyn.ai/)'s first public launch.
 - **Audited some of Ethereum's most-used protocols** — including [Uniswap](https://uniswap.org/), [Aave](https://aave.com/), [Filecoin](https://filecoin.io/) and [Polygon](https://polygon.technology/) — at [ConsenSys Diligence](https://diligence.security/).
 - **Spoke at [DEF CON 27](https://youtu.be/Qd9ubry-c_M), [EthCC](https://youtu.be/ZPoqwAbMWTE) and [ETHPrague](https://youtu.be/WUm34CV2s1I)** on exploits, honeypots and developer experience in Web3.
 - **Featured in [Code Is Law (2025)](https://www.imdb.com/title/tt35931420/)** — a feature documentary on the DAO hack, the Indexed Finance heist and the "code is law" philosophy in crypto.
@@ -43,11 +43,11 @@ Whether I'm writing a contract, breaking one or evaluating a seed round, **the l
 
 I build and ship — here are a few things I'm proud of. [The ones I work on most have their own page](/projects/) with why to use them and why they are cool. There's more on [GitHub](https://github.com/cleanunicorn).
 
-### [Earheart](https://github.com/cleanunicorn/earheart)
+### [Earheart](https://github.com/earheart-hq/earheart)
 Private, hotkey-driven voice dictation for Windows, macOS and Linux — with the default local models, speech-to-text and LLM cleanup run in-process on your own machine. Hosted providers are optional.
 
 ### [Agents Library](https://github.com/cleanunicorn/agents-library)
-Stack-agnostic coding agents and review skills for Claude Code and Codex — each one makes a single focused change per run and opens a reviewable pull request.
+Stack-agnostic coding agents and workflow skills for Claude Code, Codex, Antigravity, opencode and Kilo Code — each one makes a single focused change per run and opens a reviewable pull request.
 
 ### [drove](https://github.com/cleanunicorn/drove)
 Local LLM infrastructure in one tool — a llama.cpp server manager, chat interface, observability proxy and model manager.
@@ -56,23 +56,25 @@ Local LLM infrastructure in one tool — a llama.cpp server manager, chat interf
 My security research, productized: it monitors live Ethereum smart contracts and tests them against vulnerabilities with Mythril, forking the chain to confirm real exploits and cut false positives.
 
 ### [RL-Swarm Smart Contracts](https://github.com/gensyn-ai/rl-swarm-contracts)
-The smart contracts powering [Gensyn](https://www.gensyn.ai/)'s [RL Swarm](https://www.gensyn.ai/RLSwarm) — a distributed reinforcement-learning system that lets anyone, anywhere, join and train models that learn faster together than alone. Built for their first public launch.
+The smart contracts powering [Gensyn](https://www.gensyn.ai/)'s [RL Swarm](https://www.gensyn.ai/news/rl-swarm-a-framework-for-collaborative-rl) — a distributed reinforcement-learning system that lets anyone, anywhere, join and train models that learn faster together than alone. Built for their first public launch.
 
 ### More projects
 
+- [Chief of Staff](https://github.com/cleanunicorn/bb-plugin-chief-of-staff) — a bb plugin that moves GitHub issues and tasks through visual agent workflows and tracks which tasks need your attention.
+- [Power Mode](https://github.com/cleanunicorn/bb-plugin-power-mode) — a bb plugin that adds caret particles, typing combos, paste explosions and agent-reply effects across six visual themes.
 - [AtlasPA](https://github.com/cleanunicorn/atlasPA) — AI-powered personal assistant for private use.
 - [dispatch](https://github.com/cleanunicorn/dispatch) — orchestrate coding agents from Slack: one Go binary runs each task as a Claude Code session locally, in Docker or over SSH, and keeps every event so restarts resume the work.
 - [Quill](https://github.com/cleanunicorn/quill) — CLI tool for transcribing audio files, YouTube videos and podcasts using Faster Whisper.
 - [Multistream](https://github.com/cleanunicorn/multistream) — Node.js RTMP server that restreams OBS to Twitch, YouTube and Kick, with auto-record, transcription and clip detection.
-- [Ethereum Smart Contract Template](https://github.com/cleanunicorn/ethereum-smartcontract-template) — a Foundry-based dapp quick-start, inspired by [Georgios's template](https://github.com/gakonst/dapptools-template).
+- [Ethereum Smart Contract Template](https://github.com/cleanunicorn/ethereum-smartcontract-template) — a Foundry-based dapp quick-start, inspired by [Georgios's template](https://github.com/foundry-rs/forge-template).
 - [Hitomi](https://github.com/cleanunicorn/hitomi) — an Ethereum web3 console for any node.
 - [Santoku](https://github.com/cleanunicorn/santoku) — decodes ABI-encoded hex strings into their original types.
 - [Mythos](https://github.com/cleanunicorn/mythos) — CLI client for the [MythX](https://mythx.io) API.
 - [Flaterra](https://github.com/cleanunicorn/flaterra) — flattens a Solidity file and its `imports` into one source for verification or analysis (Remix, MythX, Mythril).
-- [Midas](https://gitlab.com/cleanunicorn/eth-tipper) — a [Discord](https://discordapp.com) bot that acts as an Ethereum wallet and sends Ether between users.
+- [Midas](https://gitlab.com/cleanunicorn/eth-tipper) — a [Discord](https://discord.com/) bot that acts as an Ethereum wallet and sends Ether between users.
 - [abi2signature](https://github.com/cleanunicorn/abi2signature) — generates the Ethereum ABI 4-byte signature.
 - [ranploy](https://github.com/cleanunicorn/ranploy) — generates the EVM code to deploy a given runtime bytecode.
-- [artifaqt](https://github.com/consensys/artifaqt) — social token collectible IRL game from the [DevCon4](https://devcon4.ethereum.org/) Ethereum conference.
+- [artifaqt](https://github.com/ConsenSysMesh/artifaqt) — social token collectible IRL game from the [DevCon4](https://devcon.org/en/) Ethereum conference.
 
 ---
 
@@ -98,7 +100,7 @@ Sometimes, I give talks about things that I find interesting.
 - [2020 EthCC - The Ether Wars: Exploits, counter-exploits and honeypots on Ethereum part 2](https://youtu.be/Qm0i3fd9UKc)
 - [2019 DefCon 27 - The Ether Wars: Exploits, counter-exploits and honeypots on Ethereum](https://youtu.be/Qd9ubry-c_M)
   - [Slides](/presentations/defcon27/DEFCON-27-Bernhard-Mueller-The-Ether-Wars.pdf)
-- [BlockchainHackers IV - Mastering Ethereum CTFs](/presentations//blockchainhackers-iv/Mastering-Ethereum-CTFs.pdf)
+- [BlockchainHackers IV - Mastering Ethereum CTFs](/presentations/blockchainhackers-iv/Mastering-Ethereum-CTFs.pdf)
 - [The Bitcoin Podcast: #283 Daniel Luca - ConsenSys Diligence](https://web.archive.org/web/20191224133408/https://thebitcoinpodcast.com/the-bitcoin-podcast-283/)
 - [Security Espresso Meetup 0x13 - Ethereum the Hacker's Paradise](https://youtu.be/c-5r4-5rxCA?t=5339)
 

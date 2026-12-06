@@ -155,7 +155,7 @@ I am in the process of contacting the explorers that have this problem to help t
 
 - [BlockChair](https://blockchair.com/ethereum)  
 2019–02–12: Discussed with the lead developer and outlined the issue. They fixed the issue really quickly in just a few hours.
-- [BlockScout](https://blockscout.com/eth/mainnet/)  
+- [BlockScout](https://eth.blockscout.com/)  
 2019–02–12: Contacted the people in charge and created [an issue on their GitHub](https://web.archive.org/web/20191115210638/https://github.com/poanetwork/blockscout/issues/1438).  
 2019–02–14: There is a 300 DAI bounty to fix the bug.
 

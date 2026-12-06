@@ -303,7 +303,7 @@ If something fails, it reads the failing test IDs, fixes them in the worktree, p
 
 This will not get you to the full setup. It gets you to the point where an agent opens a pane, starts another agent in it, and reads the answer.
 
-You need two coding agents installed, from different vendors: [Claude Code](https://claude.com/claude-code) and [Codex](https://github.com/openai/codex) are the pair I use, and [opencode](https://opencode.ai) works too. You also need Node.js, because one command below uses `npx`.
+You need two coding agents installed, from different vendors: [Claude Code](https://claude.com/product/claude-code) and [Codex](https://github.com/openai/codex) are the pair I use, and [opencode](https://opencode.ai) works too. You also need Node.js, because one command below uses `npx`.
 
 ### 1. Install Herdr
 
@@ -313,7 +313,7 @@ You need two coding agents installed, from different vendors: [Claude Code](http
 curl -fsSL https://herdr.dev/install.sh | sh
 ```
 
-If you would rather read a script before piping it into a shell, [it is here](https://herdr.dev/install.sh), and the [install page](https://herdr.dev/docs/install/) lists the alternatives:
+If you would rather read a script before piping it into a shell, [it is here](https://herdr.dev/install.sh), and the [install page](https://herdr.dev/tui/docs/install/) lists the alternatives:
 
 ```bash
 brew install herdr
@@ -338,7 +338,7 @@ Herdr runs as a background server, so closing your terminal does not kill your a
 | New workspace | `ctrl+b` then `shift+n` |
 | Detach, leaving everything running | `ctrl+b` then `q` |
 
-The mouse works too: click to focus a pane, drag a border to resize it. The [quick start](https://herdr.dev/docs/quick-start/) has the rest.
+The mouse works too: click to focus a pane, drag a border to resize it. The [quick start](https://herdr.dev/tui/docs/quick-start/) has the rest.
 
 ### 3. Teach your agent to drive Herdr
 
@@ -348,7 +348,7 @@ Herdr ships a skill that explains its CLI to an agent: how to split panes, run c
 npx skills add herdrdev/herdr --skill herdr -g
 ```
 
-The skill only activates inside a Herdr pane, where `HERDR_ENV=1` is set, so the agent cannot touch a terminal that is not Herdr's. More detail on the [agent skill page](https://herdr.dev/docs/agent-skill/).
+The skill only activates inside a Herdr pane, where `HERDR_ENV=1` is set, so the agent cannot touch a terminal that is not Herdr's. More detail on the [agent skill page](https://herdr.dev/tui/docs/agent-skill/).
 
 ### 4. Run your agent inside Herdr and check it can see Herdr
 
@@ -441,6 +441,6 @@ Everything above, in one place:
 
 Install Herdr, open a pane, and ask your agent to run the tests in it. That is the first ten minutes.
 
-*P.S. I did not type most of those 730 prompts. I speak them into [Earheart](https://github.com/cleanunicorn/earheart), a small local dictation app I built, and send the transcription as it is, mistakes included. The longer the prompt, the more likely I spoke it. That is a different article, and I will write it.*
+*P.S. I did not type most of those 730 prompts. I speak them into [Earheart](https://github.com/earheart-hq/earheart), a small local dictation app I built, and send the transcription as it is, mistakes included. The longer the prompt, the more likely I spoke it. That is a different article, and I will write it.*
 
 ![Earheart's overlay mid-recording: a live transcript of a spoken prompt above a waveform and a timer](earheart-overlay.png)

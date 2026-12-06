@@ -122,8 +122,8 @@ Looking forward, Doppelganger Networks could revolutionize how we approach block
 
 ## Resources
 
-- [https://www.shadow.xyz/](https://www.shadow.xyz/)
-- [https://jobs.ashbyhq.com/shadow](https://jobs.ashbyhq.com/shadow)
+- [https://www.shadow.xyz/](https://web.archive.org/web/20240110154115/https://www.shadow.xyz/)
+- [https://jobs.ashbyhq.com/shadow](https://web.archive.org/web/20240602210624/https://jobs.ashbyhq.com/shadow)
 - [https://ethereum-magicians.org/t/erc-7571-shadow-events/17134/1](https://ethereum-magicians.org/t/erc-7571-shadow-events/17134/1)
 - [https://github.com/shadow-hq/ERCs/blob/erc-7571-shadow-events/ERCS/erc-7571.md](https://github.com/shadow-hq/ERCs/blob/erc-7571-shadow-events/ERCS/erc-7571.md)
 - [https://dailybruin.com/2012/10/11/ucla-students-create-scene-shot-an-app-with-live-photo-streams-of-local-hot-spots](https://dailybruin.com/2012/10/11/ucla-students-create-scene-shot-an-app-with-live-photo-streams-of-local-hot-spots)

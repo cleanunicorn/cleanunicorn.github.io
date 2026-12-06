@@ -45,6 +45,8 @@
       "Earheart — talk to your coding agents. Local STT + cleanup, pastes anywhere.",
       "drove — local models on demand behind one OpenAI-compatible endpoint.",
       "Agents Library — coding agents that open reviewable PRs.",
+      "Power Mode — particles, typing combos and agent-reply effects for bb.",
+      "Chief of Staff — move GitHub issues through visual agent workflows in bb.",
       "dispatch — orchestrate coding agents from Slack.",
       "Quill — transcribe audio, YouTube and podcasts locally.",
       "Why they're cool: /projects/  (or just type: projects)",

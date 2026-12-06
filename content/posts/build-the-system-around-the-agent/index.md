@@ -43,19 +43,19 @@ The tools and habits below are how I apply those principles today. Green boxes m
 
 ## Follow one change
 
-Here is one change, start to finish. It is from [Earheart](https://github.com/cleanunicorn/earheart), my open-source dictation app: search the History of what you dictated, and delete a single entry. Everything below is public, so you can open each step.
+Here is one change, start to finish. It is from [Earheart](https://github.com/earheart-hq/earheart), my open-source dictation app: search the History of what you dictated, and delete a single entry. Everything below is public, so you can open each step.
 
 {{< diagram src="trail.svg" alt="One change through six stages with its real numbers: Define on 30 October, issue 342 with 4 acceptance criteria; Plan on 4 November, 7 milestones and 2 flaws caught; Build, 6 commits in 17 files; Verify, 1,343 tests and 7 CI checks; Review, 2 findings, both fixed; Ship on 5 November, version 0.46.0" >}}
 
-The trail is open to inspect: [the request and its acceptance criteria](https://github.com/cleanunicorn/earheart/issues/342), [the plan](https://github.com/cleanunicorn/earheart/issues/342#issuecomment-6624077247), [the code and test results](https://github.com/cleanunicorn/earheart/pull/355), [the review](https://github.com/cleanunicorn/earheart/issues/342#issuecomment-6624311900), and [the release](https://github.com/cleanunicorn/earheart/releases/tag/v0.46.0).
+The trail is open to inspect: [the request and its acceptance criteria](https://github.com/earheart-hq/earheart/issues/342), [the plan](https://github.com/earheart-hq/earheart/issues/342#issuecomment-6624077247), [the code and test results](https://github.com/earheart-hq/earheart/pull/355), [the review](https://github.com/earheart-hq/earheart/issues/342#issuecomment-6624311900), and [the release](https://github.com/earheart-hq/earheart/releases/tag/v0.46.0).
 
 Three moments in that trail are the reason I work this way.
 
-**A bug was caught before any code existed.** The plan said: when an entry is deleted, also drop the saved copy of a dictation if its text is the same. A second agent, whose only job was to attack the plan, [pointed out](https://github.com/cleanunicorn/earheart/issues/342#issuecomment-6624124456) that the same words are not the same dictation. Deleting an old entry would have thrown away a newer one that happened to say the same thing. The plan changed to match by identity, and the bug was never written.
+**A bug was caught before any code existed.** The plan said: when an entry is deleted, also drop the saved copy of a dictation if its text is the same. A second agent, whose only job was to attack the plan, [pointed out](https://github.com/earheart-hq/earheart/issues/342#issuecomment-6624124456) that the same words are not the same dictation. Deleting an old entry would have thrown away a newer one that happened to say the same thing. The plan changed to match by identity, and the bug was never written.
 
 **A test was proven to fail.** The agent wrote a check for a slow, outdated search answer arriving late and replacing the newer one. Then it removed its own fix, ran the check, and watched it fail: 145 of 146. Then it put the fix back. That shows the check can detect the bug it was written for.
 
-**A reviewer refused to review.** When the fixes came back for a second look, the commit named in the reviewer's brief did not match the commit in front of it. It [stopped and said so](https://github.com/cleanunicorn/earheart/issues/342#issuecomment-6624385892), and marked nothing as fixed. It ran again once the commit was right.
+**A reviewer refused to review.** When the fixes came back for a second look, the commit named in the reviewer's brief did not match the commit in front of it. It [stopped and said so](https://github.com/earheart-hq/earheart/issues/342#issuecomment-6624385892), and marked nothing as fixed. It ran again once the commit was right.
 
 **The useful result is what the process caught:** a mistake in the plan, a regression the test could detect, and a review aimed at the wrong commit. Here is the structure that made those catches possible.
 
@@ -322,7 +322,7 @@ Take them, change them, or write your own. Other people's skills combine well, b
 ### The rest
 
 - [Chief of Staff](https://github.com/cleanunicorn/bb-plugin-chief-of-staff) is the same lifecycle drawn as a workflow. It is a plugin for [BB](https://getbb.app) that takes GitHub issues, or tasks I describe, through steps I draw: plan, my approval, build, review, ship. Each step can name one of the skills above, and a board shows where every task is and whether an agent or I have to act next.
-- [Earheart](https://github.com/cleanunicorn/earheart) is the dictation app from "Follow one change". It is also how I speak my prompts.
+- [Earheart](https://github.com/earheart-hq/earheart) is the dictation app from "Follow one change". It is also how I speak my prompts.
 
 ![Chief of Staff's Pipeline tab in BB: six tasks, each on a card with its repository and issue, its current step such as Build, Review and Docs, or CI running, a row of workflow progress marks, token use and cost; one card is highlighted because its plan needs my approval](chief-of-staff-pipeline.png)
 
