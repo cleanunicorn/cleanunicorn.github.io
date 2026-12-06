@@ -16,8 +16,8 @@
   margin: 0 calc(50% - 50vw) var(--sp-6);
   padding: 0;
   background: var(--glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 2px solid var(--rule-heavy);
 }
 
@@ -26,7 +26,7 @@
   max-width: 74rem;
   margin-inline: auto;
   padding: 0 var(--sp-6);
-  min-height: 3.6rem;
+  min-height: 3.75rem;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -57,83 +57,128 @@
   flex: 0 0 auto;
   display: flex;
   align-items: center;
+  gap: var(--sp-3);
   padding-right: var(--sp-5);
   border-right: 1px solid var(--hairline-strong);
 }
-.header__logo::after { content: none !important; display: none; }
+.header__logo::after {
+  content: "// CLEANUNICORN" !important;
+  display: inline-block;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
 
 .logo {
   background: transparent;
   color: var(--text);
   padding: 0;
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .logo::before {
-  content: "■ ";
+  content: "■";
+  display: inline-block;
   color: var(--accent);
   font-size: 0.78em;
   vertical-align: 0.08em;
-  margin-right: 0.25ch;
+  margin-right: 0.45ch;
 }
 .header__logo a {
   text-decoration: none;
-  transition: opacity var(--dur-fast) var(--ease);
+  transition: color var(--dur-fast) var(--ease);
 }
-.header__logo a:hover { opacity: 0.72; }
+.header__logo a:hover .logo { color: var(--accent); }
 
 /* ---- Primary desktop navigation ------------------------------------------- */
 .navigation-menu {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   margin: 0;
 }
 .navigation-menu__inner {
   display: flex;
-  align-items: center;
-  gap: var(--sp-5);
+  align-items: stretch;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: nav-idx;
 }
-.navigation-menu__inner > li { margin: 0; }
+.navigation-menu__inner > li {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  counter-increment: nav-idx;
+  border-left: 1px solid var(--hairline);
+}
+.navigation-menu__inner > li:last-of-type {
+  border-right: 1px solid var(--hairline);
+}
 .navigation-menu__inner > li:not(:last-of-type) { margin-right: 0; }
 
-.navigation-menu a {
+.navigation-menu:not(.navigation-menu--mobile) a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.45ch;
+  gap: 0.55ch;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--text-muted);
   text-decoration: none;
-  padding: 0.4rem 0;
+  padding: 0 1.05rem;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.navigation-menu:not(.navigation-menu--mobile) a::before {
+  content: "0" counter(nav-idx);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
   transition: color var(--dur-fast) var(--ease);
 }
-.navigation-menu a::after {
+.navigation-menu:not(.navigation-menu--mobile) a::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: 3px;
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur-fast) var(--ease);
 }
-.navigation-menu a:hover { color: var(--text); }
-.navigation-menu a:hover::after,
-.navigation-menu a[aria-current="page"]::after { transform: scaleX(1); }
-.navigation-menu a[aria-current="page"] { color: var(--text); }
+.navigation-menu:not(.navigation-menu--mobile) a:hover {
+  color: var(--text);
+  background: rgba(20, 19, 17, 0.03);
+}
+.navigation-menu:not(.navigation-menu--mobile) a:hover::before,
+.navigation-menu:not(.navigation-menu--mobile) a[aria-current="page"]::before {
+  color: var(--accent);
+}
+.navigation-menu:not(.navigation-menu--mobile) a:hover::after,
+.navigation-menu:not(.navigation-menu--mobile) a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.navigation-menu:not(.navigation-menu--mobile) a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface-1);
+}
 
 /* ---- Mobile navigation ---------------------------------------------------- */
 .navigation-menu--mobile { display: none; }
@@ -147,37 +192,67 @@
   background: var(--surface-1);
   border: 1.5px solid var(--rule-heavy);
   border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--rule-heavy);
   font-family: var(--font-mono);
   font-size: var(--fs-small);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   min-height: 44px;
   padding: 0 var(--sp-4);
   cursor: pointer;
 }
-.mobile-nav__toggle:hover {
+.mobile-nav__toggle:hover,
+.mobile-nav__toggle[aria-expanded="true"] {
   background: var(--text);
   color: var(--background);
 }
 
 .mobile-nav__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
   list-style: none;
-  margin: var(--sp-3) 0 0;
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-1);
+  margin: var(--sp-3) 0 var(--sp-2);
+  padding: 0;
+  background: var(--hairline-strong);
   border: 1.5px solid var(--rule-heavy);
+  box-shadow: 4px 4px 0 var(--surface-2);
 }
-.mobile-nav__links li { margin: 0; white-space: nowrap; }
+.mobile-nav__links li {
+  margin: 0;
+  background: var(--background);
+  white-space: nowrap;
+}
+.mobile-nav__links li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.mobile-nav__links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-decoration: none;
+}
+.mobile-nav__links a[aria-current="page"] {
+  background: var(--surface-1);
+  color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
 
-/* ---- Footer colophon + connect strip -------------------------------------- */
+/* ---- Unified Swiss Broadsheet Colophon Ledger ----------------------------- */
 .footer {
   margin-top: var(--sp-8);
-  padding: var(--sp-5) 0 var(--sp-3);
-  border-top: 2px solid var(--rule-heavy);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface-1);
+  border: 1.5px solid var(--rule-heavy);
+  border-bottom: 0;
   opacity: 1;
 }
 .footer__inner {
@@ -198,20 +273,29 @@
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
 }
-.colophon a { color: var(--text); text-decoration: none; font-weight: 600; }
+.colophon a {
+  margin-left: auto;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
 .colophon a:hover { color: var(--accent); }
 .colophon__sep { color: var(--hairline-strong); }
 
 .connect-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--sp-2) var(--sp-5);
-  margin: 0;
-  padding: var(--sp-2) 0 var(--sp-7);
+  margin: 0 0 var(--sp-7);
+  padding: 0.75rem var(--sp-5);
+  background: var(--background);
+  border: 1.5px solid var(--rule-heavy);
+  box-shadow: 4px 4px 0 var(--surface-2);
 }
 .connect-footer__label {
   font-family: var(--font-mono);
@@ -234,14 +318,18 @@
 .connect-footer__links a {
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+  letter-spacing: 0.07em;
+  color: var(--text);
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease);
 }
 .connect-footer__links a:hover { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .header__logo::after { display: none; }
+}
 
 @media (max-width: 684px) {
   .container.center { padding: 0 var(--sp-4); }
@@ -259,4 +347,5 @@
     width: 100%;
     flex-basis: 100%;
   }
+  .colophon a { margin-left: 0; }
 }

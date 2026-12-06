@@ -1,26 +1,41 @@
 {{ define "main" }}
+  {{ $section := .Section }}
   {{ if not .IsHome }}
-    <header class="page-head">
-      <h1 class="page-title">{{ .Title }}</h1>
-      {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
+    <header class="page-head{{ if eq $section "posts" }} page-head--row{{ end }}">
+      <div class="page-head__main">
+        {{- if eq $section "about" -}}
+          <span class="section-kicker" aria-hidden="true">01 // Profile &amp; Output</span>
+        {{- else if eq $section "posts" -}}
+          <span class="section-kicker" aria-hidden="true">04 // Essays &amp; Research</span>
+        {{- end -}}
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
+      </div>
       {{- if eq .Section "posts" }}{{ with site.Home.OutputFormats.Get "rss" }}
       <p class="page-feed"><a href="{{ .Permalink }}" type="application/rss+xml">Subscribe via RSS</a></p>
       {{- end }}{{ end }}
     </header>
   {{ end }}
 
-  {{ $section := .Section }}
   {{ with .Content }}
     <div class="index-content index-content--{{ $section }}">
       {{ . }}
     </div>
   {{ end }}
 
-  <div class="posts">
-    {{ range .Paginator.Pages }}
-      {{ partial "post-card.html" (dict "page" . "heading" "h2" "compact" false) }}
-    {{ end }}
-
+  {{- if gt (len .Paginator.Pages) 0 }}
+    {{- if eq $section "posts" }}
+      <div class="writing__table-head" aria-hidden="true">
+        <span>Published</span>
+        <span>Article &amp; Abstract</span>
+        <span>Read</span>
+      </div>
+    {{- end }}
+    <div class="posts{{ if eq $section "posts" }} posts--home posts--archive{{ end }}">
+      {{ range .Paginator.Pages }}
+        {{ partial "post-card.html" (dict "page" . "heading" "h2" "compact" false) }}
+      {{ end }}
+    </div>
     {{ partial "pagination.html" . }}
-  </div>
+  {{- end }}
 {{ end }}

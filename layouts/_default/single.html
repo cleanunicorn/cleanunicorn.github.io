@@ -5,6 +5,7 @@
   <header class="page-head">
     {{- if eq .Type "posts" }}
       <div class="post-meta">
+        <a class="post-meta__back" href="{{ "posts/" | relLangURL }}">← All essays</a>
         {{- if .Date -}}
           <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
             {{- partial "post-date" . -}}
@@ -15,6 +16,10 @@
           <span class="post-author">{{ . }}</span>
         {{- end -}}
       </div>
+    {{- else if eq .Params.class "page-work" }}
+      <span class="section-kicker" aria-hidden="true">03 // Career &amp; Audits</span>
+    {{- else if eq .Params.class "page-contact" }}
+      <span class="section-kicker" aria-hidden="true">05 // Channels &amp; Collaboration</span>
     {{- end }}
     <h1 class="page-title">{{ .Title | markdownify }}</h1>
     {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
