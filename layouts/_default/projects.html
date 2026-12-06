@@ -5,22 +5,31 @@
 {{ $projects := $.Site.Data.projects }}
 <article class="post {{ with .Params.class }}{{ . }}{{ end }}">
   <header class="page-head">
+    <span class="section-kicker" aria-hidden="true">02 // Open-Source Catalog</span>
     <h1 class="page-title">{{ .Title | markdownify }}</h1>
     {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
   </header>
 
   <nav class="projects-toc" aria-label="Featured projects">
+    <div class="projects-toc__head" aria-hidden="true">
+      <span>Directory // {{ len $projects.featured }} Featured Systems</span>
+      <span>Jump to spec ↓</span>
+    </div>
     <ul>
-      {{ range $projects.featured }}
-        <li><a href="#{{ .slug }}">{{ .name }}</a><span class="projects-toc__tag">{{ .tagline }}</span></li>
+      {{ range $i, $proj := $projects.featured }}
+        <li>
+          <span class="projects-toc__idx" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <a href="#{{ .slug }}">{{ .name }}</a><span class="projects-toc__tag">{{ .tagline }}</span>
+        </li>
       {{ end }}
     </ul>
   </nav>
 
   <div class="post-content">
-    {{ range $projects.featured }}
+    {{ range $i, $proj := $projects.featured }}
       <section class="project" id="{{ .slug }}" aria-labelledby="{{ .slug }}-title">
         <header class="project__head">
+          <span class="project__index" aria-hidden="true">SPEC {{ printf "%02d" (add $i 1) }} // {{ upper .slug }}</span>
           <h2 class="project__name" id="{{ .slug }}-title">
             <a href="{{ .repo }}" target="_blank" rel="noopener">{{ .name }}</a>
             <a href="#{{ .slug }}" class="hanchor" aria-label="Link to this section">#</a>
@@ -35,11 +44,15 @@
 
         <p class="project__summary">{{ .summary | markdownify }}</p>
 
-        {{ with .decision }}<p><strong>Engineering decision:</strong> {{ . }}</p>{{ end }}
+        {{ with .decision }}<p class="project__decision"><strong class="project__decision-label">Engineering decision</strong> {{ . }}</p>{{ end }}
 
         {{ $p := . }}
         {{ if .video }}
           <figure class="project__figure">
+            <div class="project__chrome" aria-hidden="true">
+              <span class="featured__dots"><i></i><i></i><i></i></span>
+              <span class="featured__slug">{{ $p.slug }} // demo.mp4</span>
+            </div>
             <video controls playsinline preload="none" poster="{{ .image | relURL }}" width="{{ .videoWidth }}" height="{{ .videoHeight }}" aria-label="{{ .name }} demo" aria-describedby="{{ .slug }}-video-caption">
               <source src="{{ .video | relURL }}" type="video/mp4">
               Your browser does not support embedded video. <a href="{{ .video | relURL }}">Watch the {{ .name }} demo</a>.
@@ -49,6 +62,10 @@
         {{ else }}
         {{ with .image }}
           <figure class="project__figure">
+            <div class="project__chrome" aria-hidden="true">
+              <span class="featured__dots"><i></i><i></i><i></i></span>
+              <span class="featured__slug">{{ $p.slug }}</span>
+            </div>
             <img src="{{ . | relURL }}" alt="{{ $p.imageAlt }}"{{ with $p.imageWidth }} width="{{ . }}"{{ end }}{{ with $p.imageHeight }} height="{{ . }}"{{ end }} loading="lazy">
             {{ with $p.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
           </figure>
@@ -57,6 +74,10 @@
 
         {{ range .screenshots }}
           <figure class="project__figure">
+            <div class="project__chrome" aria-hidden="true">
+              <span class="featured__dots"><i></i><i></i><i></i></span>
+              <span class="featured__slug">{{ $p.slug }} // capture</span>
+            </div>
             <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">
             {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
           </figure>

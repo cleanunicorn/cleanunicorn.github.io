@@ -60,51 +60,98 @@
    tight description — like well-kept `ls` output. */
 .index-content--about h3 {
   margin: var(--sp-5) 0 var(--sp-1);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
-.index-content--about h3 a { color: var(--accent); text-decoration: none; }
-.index-content--about h3 a:hover { color: var(--accent-bright); }
+.index-content--about h3 a { color: var(--text); text-decoration: none; border-bottom: 2px solid var(--accent); }
+.index-content--about h3 a:hover { color: var(--accent); }
 .index-content--about h3 + p {
   margin: 0;
-  max-width: var(--measure);
+  max-width: 100%;
+  padding-left: var(--sp-4);
+  border-left: 2px solid var(--hairline-strong);
   color: var(--text-muted);
-  font-size: var(--fs-small);
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.62;
 }
 
-/* ---- About: fill the column ----------------------------------------------- */
-/* Like blog posts, About's long-form prose runs the full column so it lines up
-   with the headings and the multi-column Talks/Books lists. Direct children
-   only, so the .cols lists keep their own column geometry. */
+/* ---- About: calibrated readable Swiss column ------------------------------ */
+/* Constrains About to an optimal 50rem dossier column while keeping direct
+   children at 100% of .index-content--about's box (tested in mobile_nav.test.cjs). */
+.index-content--about {
+  max-width: 50rem;
+}
 .index-content.index-content--about > p,
 .index-content.index-content--about > ul,
-.index-content.index-content--about > ol { max-width: 100%; }
+.index-content.index-content--about > ol {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+.index-content.index-content--about > ul {
+  padding-left: 1.35rem;
+}
 
 /* ---- Work: timeline ------------------------------------------------------- */
-.page-work .post-content { margin-top: var(--sp-6); }
+.page-work .post-content { margin-top: var(--sp-6); max-width: 50rem; }
 
 /* Continuous rail down the experience. */
 .page-work .post-content > div {
   position: relative;
   padding-left: var(--sp-6);
-  border-left: 1.5px solid var(--rule-heavy);
+  border-left: 2px solid var(--rule-heavy);
 }
 .page-work hr { display: none; }      /* role headings provide the rhythm */
 
-/* Each role = a node on the rail. */
+/* Style the opening CV download paragraph as a tactile Swiss button */
+.page-work .post-content > div > p:first-child {
+  margin-bottom: var(--sp-6);
+}
+.page-work .post-content > div > p:first-child a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  padding: 0.55rem 1rem;
+  background: var(--text);
+  border: 1.5px solid var(--rule-heavy);
+  box-shadow: 3px 3px 0 var(--surface-2);
+  color: var(--background) !important;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none !important;
+  transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.page-work .post-content > div > p:first-child a::after {
+  content: "↓";
+  color: var(--ink-accent);
+}
+.page-work .post-content > div > p:first-child a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff !important;
+  box-shadow: 3px 3px 0 var(--rule-heavy);
+}
+.page-work .post-content > div > p:first-child a:hover::after { color: #ffffff; }
+
+/* Each role = a precision Swiss square node centered on the rail. */
 .page-work .post-content h2 {
   position: relative;
   margin-top: var(--sp-7);
-  font-size: 1.24rem;
+  font-size: 1.32rem;
 }
-.page-work .post-content h2:first-child { margin-top: 0; }
+.page-work .post-content h2:first-of-type { margin-top: 0; }
+.content .page-work .post-content h2:not(.page-title):not(.post-title)::before,
 .page-work .post-content h2::before {
   content: "";
   position: absolute;
-  left: calc(var(--sp-6) * -1 - 0.75px);
-  top: 0.45em;
-  width: 10px; height: 10px;
+  left: calc(var(--sp-6) * -1 - 1px);
+  top: 0.42em;
+  width: 11px;
+  height: 11px;
   margin: 0;
+  vertical-align: baseline;
   transform: translateX(-50%);
   background: var(--accent);
   border: 1.5px solid var(--rule-heavy);
@@ -112,31 +159,55 @@
   box-shadow: 0 0 0 4px var(--background);
 }
 
-/* The italic date line directly under a role → a quiet meta label. */
+/* The italic date line directly under a role → a crisp monospace spec badge. */
 .page-work .post-content h2 + p > em:only-child {
   display: inline-block;
   margin: 0.1rem 0 var(--sp-2);
+  padding: 0.18rem 0.55rem;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
   font-style: normal;
-  font-size: var(--fs-small);
-  letter-spacing: 0.03em;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
   color: var(--text-muted);
 }
 .page-work .post-content p,
 .page-work .post-content ul { max-width: var(--measure); color: var(--text-body); }
-.page-work .post-content ul { margin-top: var(--sp-2); }
+.page-work .post-content ul {
+  margin: var(--sp-2) 0 var(--sp-5);
+  padding-left: 1.25rem;
+}
+.page-work .post-content ul li:not(:empty)::before {
+  left: -1.15rem;
+  content: "▪";
+}
 
 /* ---- Contact -------------------------------------------------------------- */
-.page-contact .post-content { margin-top: var(--sp-5); }
+.page-contact .post-content { margin-top: var(--sp-5); max-width: 52rem; }
 .page-contact .post-content h2 { margin-top: var(--sp-7); }
 .page-contact .post-content h3 {
-  margin: var(--sp-5) 0 var(--sp-2);
-  font-size: 1.05rem;
+  margin: var(--sp-6) 0 var(--sp-2);
+  padding-left: var(--sp-4);
+  border-left: 3px solid var(--accent);
+  font-size: 1.15rem;
   color: var(--text);
 }
-.page-contact .post-content h3 + p { max-width: var(--measure); color: var(--text-body); }
+.page-contact .post-content h3 + p {
+  max-width: var(--measure);
+  padding-left: var(--sp-4);
+  color: var(--text-body);
+}
 
 /* The "→ Best via …" routing line. */
-.page-contact .post-content p:has(a) + p { margin-top: var(--sp-1); }
+.page-contact .post-content p:has(a) + p {
+  margin-top: var(--sp-1);
+  padding-left: var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
 
 /* "Find me" link list → quiet, tappable rows. */
 .page-contact .post-content h2:last-of-type + ul {

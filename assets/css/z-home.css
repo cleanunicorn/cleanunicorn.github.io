@@ -159,29 +159,31 @@
 
 .hero__alias {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  color: var(--accent);
-  padding: 0.2rem 0.55rem;
-  background: var(--accent-wash);
-  border: 1.5px solid var(--accent);
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  padding: 0.22rem 0.6rem;
+  background: var(--surface-1);
+  border: 1.5px solid var(--rule-heavy);
+  border-left: 4px solid var(--accent);
+  border-radius: 0;
 }
 
 .hero__headline {
   margin: 0 0 var(--sp-4);
   max-width: 30ch;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.12rem + 0.75vw, 1.68rem);
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.35rem, 1.15rem + 0.78vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
   color: var(--text);
 }
 
 .hero__tagline {
   margin: 0 0 var(--sp-5);
-  max-width: 52ch;
+  max-width: 54ch;
   font-size: 0.98rem;
   line-height: 1.65;
   color: var(--text-muted);
@@ -199,22 +201,41 @@
 .hero__tty {
   margin: 0 0 var(--sp-5);
   width: 100%;
-  max-width: min(100%, 36rem);
   border: 1.5px solid var(--rule-heavy);
   background: var(--ink-surface);
+  box-shadow: 4px 4px 0 var(--surface-2);
   overflow: hidden;
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.hero__tty:hover,
+.hero__tty:focus-within {
+  box-shadow: 4px 4px 0 var(--accent);
 }
 .hero__tty-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.32rem 0.75rem;
+  gap: var(--sp-3);
+  padding: 0.38rem 0.85rem;
   background: var(--ink-surface-2);
-  border-bottom: 1px solid rgba(243, 240, 232, 0.12);
+  border-bottom: 1px solid var(--ink-border);
   font-family: var(--font-mono);
   font-size: 0.64rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  color: rgba(243, 240, 232, 0.56);
+  color: var(--ink-muted);
+}
+.hero__tty-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55ch;
+  color: var(--ink-text);
+}
+.hero__tty-led {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-accent);
 }
 .hero__tty .poster__eyebrow {
   display: flex;
@@ -223,7 +244,7 @@
   border: 0;
   border-left: 3px solid var(--ink-accent);
   border-radius: 0;
-  padding: 0.55rem 0.8rem;
+  padding: 0.65rem 0.85rem;
 }
 
 .hero__roles {
@@ -231,10 +252,16 @@
   padding-top: var(--sp-4);
   border-top: 1px solid var(--hairline-strong);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.01em;
+  font-size: 0.74rem;
+  letter-spacing: 0.015em;
   line-height: 1.65;
   color: var(--text-muted);
+}
+.hero__roles-kicker {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-right: 0.35ch;
 }
 
 /* ---- Right Cell: Optical Specimen Portrait Plate -------------------------- */
@@ -283,45 +310,86 @@
 }
 
 .hero__photo-frame {
-  position: relative;
   flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--sp-5);
   background: var(--surface-1);
+  background-image: radial-gradient(rgba(20, 19, 17, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Calibrated mat hugging the portrait so optical crosshairs never float */
+.hero__photo-mat {
+  position: relative;
+  width: 100%;
+  max-width: 268px;
+  padding: 12px;
+  background: var(--paper-elevated);
+  border: 1px solid var(--hairline-strong);
 }
 
 /* Precision optical viewfinder corner crosshairs */
 .hero__crop {
   position: absolute;
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   pointer-events: none;
 }
-.hero__crop--tl { top: 10px; left: 10px; border-top: 1.5px solid var(--rule-heavy); border-left: 1.5px solid var(--rule-heavy); }
-.hero__crop--tr { top: 10px; right: 10px; border-top: 1.5px solid var(--rule-heavy); border-right: 1.5px solid var(--rule-heavy); }
-.hero__crop--bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid var(--rule-heavy); border-left: 1.5px solid var(--rule-heavy); }
-.hero__crop--br { bottom: 10px; right: 10px; border-bottom: 1.5px solid var(--rule-heavy); border-right: 1.5px solid var(--rule-heavy); }
+.hero__crop--tl { top: 4px; left: 4px; border-top: 1.5px solid var(--accent); border-left: 1.5px solid var(--accent); }
+.hero__crop--tr { top: 4px; right: 4px; border-top: 1.5px solid var(--accent); border-right: 1.5px solid var(--accent); }
+.hero__crop--bl { bottom: 4px; left: 4px; border-bottom: 1.5px solid var(--accent); border-left: 1.5px solid var(--accent); }
+.hero__crop--br { bottom: 4px; right: 4px; border-bottom: 1.5px solid var(--accent); border-right: 1.5px solid var(--accent); }
 
 .content .hero__photo,
 .hero__portrait .hero__photo,
 .hero__photo {
   display: block;
   width: 100%;
-  max-width: 280px;
   aspect-ratio: 1 / 1;
   height: auto;
+  padding: 0 !important;
   margin: 0 !important;
   object-fit: cover;
   object-position: 50% 20%;
   border: 1.5px solid var(--rule-heavy) !important;
   border-radius: 0 !important;
-  filter: grayscale(0.24) contrast(1.08);
+  filter: grayscale(0.22) contrast(1.06);
   transition: filter var(--dur) var(--ease);
 }
 .hero__dossier:hover .hero__photo {
-  filter: grayscale(0) contrast(1.04);
+  filter: grayscale(0) contrast(1.03);
+}
+
+/* Specimen telemetry strip under the portrait */
+.hero__specs {
+  margin: 0;
+  border-top: 1.5px solid var(--rule-heavy);
+  background: var(--background);
+}
+.hero__spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0.48rem 0.9rem;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+.hero__spec-row:last-child { border-bottom: 0; }
+.hero__spec-row dt {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+.hero__spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
 }
 
 .hero__dossier-foot {
@@ -404,9 +472,25 @@
   color: inherit;
   transition: background var(--dur-fast) var(--ease);
 }
+.stats__item--link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease);
+}
 .stats__item--link:hover,
 .stats__item--link:focus-visible {
   background: var(--surface-1);
+}
+.stats__item--link:hover::before,
+.stats__item--link:focus-visible::before {
+  transform: scaleX(1);
 }
 .stats__item--link:hover .stats__value,
 .stats__item--link:hover .stats__idx { color: var(--accent); }
@@ -431,7 +515,7 @@
 .proof__items {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-5);
+  gap: var(--sp-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -439,23 +523,37 @@
 
 .proof__items li {
   margin: 0;
-  padding-left: var(--sp-4);
-  border-left: 2px solid var(--rule-heavy);
   font-size: 0.92rem;
   line-height: 1.5;
 }
 .proof__items li::before { content: none; }
 .proof__items a {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
   gap: var(--sp-3);
+  height: 100%;
+  padding: var(--sp-4);
+  background: var(--background);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--rule-heavy);
   color: var(--text);
   text-decoration: none !important;
   font-weight: 500;
-  transition: color var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.proof__items a:hover { color: var(--accent); }
+.proof__items a:hover {
+  background: var(--paper-elevated);
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+.proof__idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.proof__text { min-width: 0; }
 .proof__arrow {
   flex: none;
   font-family: var(--font-mono);
@@ -639,9 +737,8 @@
 /* ---- Responsive ----------------------------------------------------------- */
 @media (max-width: 900px) {
   .hero__frame { grid-template-columns: 1fr; }
-  .hero__copy { border-right: 0; border-top: 1.5px solid var(--rule-heavy); padding: var(--sp-5); }
-  .hero__portrait { order: -1; }
-  .hero__photo { max-width: 240px; }
+  .hero__copy { border-right: 0; border-bottom: 1.5px solid var(--rule-heavy); padding: var(--sp-5); }
+  .hero__photo-mat { max-width: 220px; }
   .proof__items { grid-template-columns: 1fr; }
   .closing__grid { grid-template-columns: 1fr; }
   .writing__table-head { display: none; }

@@ -4,9 +4,9 @@
   {{/* ---- SWISS TECHNICAL BROADSHEET HERO ----------------------------------- */}}
   <section class="hero" aria-label="Daniel Luca — introduction">
     <div class="hero__meta-bar" aria-hidden="true">
-      <span>SPEC // {{ now.Year }}</span>
-      <span>44.43° N, 26.10° E</span>
-      <span>OPEN SOURCE · AGENTS · SECURITY</span>
+      <span>EDITION // {{ now.Year }}</span>
+      <span>BUCHAREST · 44.43° N, 26.10° E</span>
+      <span>OPEN SOURCE · AI AGENTS · SECURITY</span>
     </div>
 
     <div class="hero__frame">
@@ -28,8 +28,8 @@
         {{ $book := index (where $home.connect.links "net" "calendar") 0 -}}
         <div class="hero__tty">
           <div class="hero__tty-bar" aria-hidden="true">
-            <span>TTY0 // INTERACTIVE</span>
-            <span>CLICK TO TYPE</span>
+            <span class="hero__tty-label"><i class="hero__tty-led"></i>TTY0 // INTERACTIVE SHELL</span>
+            <span>CLICK TO RUN 'HELP'</span>
           </div>
           <div class="poster__eyebrow"{{ with $book }} data-book-url="{{ .url }}"{{ end }}>
             <span class="poster__prompt" aria-hidden="true">~$ whoami</span>
@@ -43,7 +43,9 @@
           </div>
         </div>
 
-        {{ with $.Site.Params.Subtitle }}<p class="hero__roles">{{ . }}</p>{{ end }}
+        {{ with $.Site.Params.Subtitle }}
+          <p class="hero__roles"><span class="hero__roles-kicker" aria-hidden="true">ROLES //</span> {{ . }}</p>
+        {{ end }}
       </div>
 
       {{ with $home.photo }}
@@ -54,12 +56,24 @@
               <span class="hero__dossier-status"><span class="hero__status-dot"></span>ACTIVE</span>
             </div>
             <div class="hero__photo-frame">
-              <span class="hero__crop hero__crop--tl" aria-hidden="true"></span>
-              <span class="hero__crop hero__crop--tr" aria-hidden="true"></span>
-              <span class="hero__crop hero__crop--bl" aria-hidden="true"></span>
-              <span class="hero__crop hero__crop--br" aria-hidden="true"></span>
-              <img class="hero__photo" src="{{ . | relURL }}" alt="{{ $home.photoAlt | default $.Site.Title }}" width="400" height="400" loading="eager" fetchpriority="high">
+              <div class="hero__photo-mat">
+                <span class="hero__crop hero__crop--tl" aria-hidden="true"></span>
+                <span class="hero__crop hero__crop--tr" aria-hidden="true"></span>
+                <span class="hero__crop hero__crop--bl" aria-hidden="true"></span>
+                <span class="hero__crop hero__crop--br" aria-hidden="true"></span>
+                <img class="hero__photo" src="{{ . | relURL }}" alt="{{ $home.photoAlt | default $.Site.Title }}" width="400" height="400" loading="eager" fetchpriority="high">
+              </div>
             </div>
+            <dl class="hero__specs" aria-hidden="true">
+              <div class="hero__spec-row">
+                <dt>FOCUS</dt>
+                <dd>Dev Tooling &amp; Security</dd>
+              </div>
+              <div class="hero__spec-row">
+                <dt>SYSTEMS</dt>
+                <dd>Coding Agents · Local AI · EVM</dd>
+              </div>
+            </dl>
             <figcaption class="hero__dossier-foot" aria-hidden="true">
               <span>{{ site.Data.cv.location }}</span>
               <span>EST. 2008</span>
@@ -151,8 +165,14 @@
       <div class="proof">
         <span class="proof__label">{{ .label | default "Selected work" }}</span>
         <ul class="proof__items">
-          {{ range .items }}
-            <li><a href="{{ .url }}"><span>{{ .text }}</span><span class="proof__arrow" aria-hidden="true">↗</span></a></li>
+          {{ range $i, $item := .items }}
+            <li>
+              <a href="{{ .url }}">
+                <span class="proof__idx" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+                <span class="proof__text">{{ .text }}</span>
+                <span class="proof__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
           {{ end }}
         </ul>
       </div>
