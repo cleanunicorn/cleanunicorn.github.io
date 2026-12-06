@@ -13,7 +13,7 @@ showFullContent = true
 ## I'd love to hear from you if…
 
 ### You use something I built — or want to
-[Earheart](https://github.com/cleanunicorn/earheart) for private, on-device dictation, [Agents Library](https://github.com/cleanunicorn/agents-library) for coding agents that open reviewable pull requests, [drove](https://github.com/cleanunicorn/drove) for running local LLMs, [Karl](https://github.com/cleanunicorn/karl) for hunting live smart-contract exploits. Bug reports, questions and "could it also do X" are all welcome.
+[Earheart](https://github.com/earheart-hq/earheart) for private, on-device dictation, [Agents Library](https://github.com/cleanunicorn/agents-library) for coding agents that open reviewable pull requests, [drove](https://github.com/cleanunicorn/drove) for running local LLMs, [Karl](https://github.com/cleanunicorn/karl) for hunting live smart-contract exploits. Bug reports, questions and "could it also do X" are all welcome.
 
 → Find the relevant repository on the [projects page](/projects/), then open an issue or discussion there.
 

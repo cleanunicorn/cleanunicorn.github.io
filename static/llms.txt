@@ -11,14 +11,16 @@ pages it links to. Prose for humans starts at /about/.
 
 ## What he builds
 
-- [Earheart](https://github.com/cleanunicorn/earheart): private, hotkey-driven voice dictation for Windows, macOS and Linux — speech-to-text and LLM cleanup run in-process on your own machine.
-- [Agents Library](https://github.com/cleanunicorn/agents-library): stack-agnostic coding agents and review skills for Claude Code and Codex — each makes a single focused change per run and opens a reviewable pull request.
-- [drove](https://github.com/cleanunicorn/drove): local LLM infrastructure in one tool — llama.cpp server manager, chat interface, observability proxy and model manager.
+- [Earheart](https://github.com/earheart-hq/earheart): private, hotkey-driven voice dictation for Windows, macOS and Linux — speech-to-text and LLM cleanup run in-process on your own machine.
+- [Agents Library](https://github.com/cleanunicorn/agents-library): stack-agnostic coding agents and workflow skills for Claude Code, Codex, Antigravity, opencode and Kilo Code — each makes a single focused change per run and opens a reviewable pull request.
+- [drove](https://github.com/cleanunicorn/drove): local LLM infrastructure in one tool — llama.cpp server manager, speech-to-text and text-to-speech worker, chat interface, observability proxy and model manager.
+- [Power Mode](https://github.com/cleanunicorn/bb-plugin-power-mode): a bb plugin that adds caret particles, typing combos, paste explosions and agent-reply effects across six visual themes.
+- [Chief of Staff](https://github.com/cleanunicorn/bb-plugin-chief-of-staff): a bb plugin that moves GitHub issues and tasks through visual agent workflows and tracks which tasks need your attention.
 - [Karl](https://github.com/cleanunicorn/karl): monitors live Ethereum smart contracts and tests them against vulnerabilities with Mythril, forking the chain to confirm real exploits.
 - [RL-Swarm Smart Contracts](https://github.com/gensyn-ai/rl-swarm-contracts): the contracts powering Gensyn's RL Swarm, built for their first public launch.
 - [dispatch](https://github.com/cleanunicorn/dispatch): orchestrates coding agents from Slack — a Go binary that runs each task as a Claude Code session locally, in Docker or over SSH, with permission prompts as buttons and an event log that survives restarts.
 - [Quill](https://github.com/cleanunicorn/quill): command-line transcription of audio files, YouTube videos and podcasts with faster-whisper, on your own machine.
-- The featured projects — Earheart, drove, Agents Library, dispatch and Quill — are the ones he spends most of his time on: https://cleanunicorn.github.io/projects/
+- The featured projects — Earheart, drove, Agents Library, Power Mode, Chief of Staff, dispatch and Quill — are the ones he spends most of his time on: https://cleanunicorn.github.io/projects/
 - More: https://github.com/cleanunicorn
 
 ## Roles
@@ -33,7 +35,7 @@ pages it links to. Prose for humans starts at /about/.
 
 ## Pages
 
-- https://cleanunicorn.github.io/projects/ — the featured tools, Earheart, drove, Agents Library, dispatch and Quill: why to use them, why they are cool, how to install.
+- https://cleanunicorn.github.io/projects/ — the featured tools, Earheart, drove, Agents Library, Power Mode, Chief of Staff, dispatch and Quill: why to use them, why they are cool, how to install.
 - https://cleanunicorn.github.io/about/ — bio, highlights, the full project list, talks, podcasts, books.
 - https://cleanunicorn.github.io/work/ — the full role history with dates.
 - https://cleanunicorn.github.io/posts/ — essays on security, EVM internals and applied AI.

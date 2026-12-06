@@ -97,8 +97,8 @@ As we forge ahead, time remains a critical factor. The changes are not just tech
 - [https://mainnet.beaconcha.in/](https://mainnet.beaconcha.in/)
 - [https://etherscan.io/address/0x00000000219ab540356cBB839Cbe05303d7705Fa#code](https://etherscan.io/address/0x00000000219ab540356cBB839Cbe05303d7705Fa#code)
 - [https://asecuritysite.com/principles/numbers01](https://asecuritysite.com/principles/numbers01)
-- [https://ethereum.org/en/staking/withdrawals/](https://ethereum.org/en/staking/withdrawals/)
-- [https://ethereum.org/en/staking/deposit-contract/](https://ethereum.org/en/staking/deposit-contract/)
+- [https://ethereum.org/staking/withdrawals/](https://ethereum.org/staking/withdrawals/)
+- [https://ethereum.org/staking/deposit-contract/](https://ethereum.org/staking/deposit-contract/)
 ```
 
 [1](https://www.notion.so/edenblock/EIP-7514-Balancing-Urgency-with-Long-Term-Vision-c460260d50c847ecb42fee41f7303779)

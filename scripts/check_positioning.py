@@ -203,7 +203,7 @@ MIRROR_FIXTURES = [
 # its italic date line, which is the shape parse_roles() reads.
 MIRRORED_PROJECTS = [
     # (name in llms.txt, the About card heading that must still exist)
-    ("Earheart", "### [Earheart](https://github.com/cleanunicorn/earheart)"),
+    ("Earheart", "### [Earheart](https://github.com/earheart-hq/earheart)"),
     ("Agents Library", "### [Agents Library](https://github.com/cleanunicorn/agents-library)"),
     ("drove", "### [drove](https://github.com/cleanunicorn/drove)"),
     ("Karl", "### [Karl](https://github.com/cleanunicorn/karl)"),

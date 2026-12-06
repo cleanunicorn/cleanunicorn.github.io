@@ -39,7 +39,7 @@ Following the theme of simplicity, the optimization principle in an Intent syste
 When the user expresses their intent to acquire an NFT, the system doesn’t just execute the trade; it optimizes the transaction to use the least amount of the user’s assets while still fulfilling the desired outcome. This optimization is crucial as it adds significant value to the user’s experience and assets.
 
 > The occasions on which MEV negatively impacts user execution generally arise due to high degrees of freedom that transactions give up to their executors (e.g. slippage limits). It is thus no great leap in logic to assert that intent-based applications which surrender greater degrees of freedom should design their systems for execution with greater caution.  
-> — [Paradigm article](https://www.paradigm.xyz/2023/06/intents)
+> — [Paradigm article](https://www.paradigm.xyz/writing/intents)
 
 An intent-based solution has the potential to make things easier by reducing fees while providing better prices or quite the opposite. By integrating this optimization principle, the intent system becomes more than just a facilitator of transactions; it becomes a steward of the user's assets, safeguarding their interests and maximizing their value.
 
@@ -178,7 +178,7 @@ The question of incentives also looms large in this space. While incentivization
 
 ## Resources
 
-- [https://www.paradigm.xyz/2023/06/intents](https://www.paradigm.xyz/2023/06/intents)
+- [https://www.paradigm.xyz/writing/intents](https://www.paradigm.xyz/writing/intents)
 - [https://hackernoon.com/why-intent-centric-is-blockchains-next-big-thing](https://hackernoon.com/why-intent-centric-is-blockchains-next-big-thing)
 - [https://flagship.fyi/outposts/market-insights/navigating-intents-unveiling-a-user-centric-pathway-in-blockchain-transactions/](https://web.archive.org/web/20250804041216/https://flagship.fyi/outposts/market-insights/navigating-intents-unveiling-a-user-centric-pathway-in-blockchain-transactions/)
 - [https://medium.com/alliancedao/intents-are-just-7deaeb4336be](https://medium.com/alliancedao/intents-are-just-7deaeb4336be)
@@ -186,9 +186,9 @@ The question of incentives also looms large in this space. While incentivization
 - [https://www.eip4844.com/](https://www.eip4844.com/)
 - [https://eips.ethereum.org/EIPS/eip-4844](https://eips.ethereum.org/EIPS/eip-4844)
 - [https://ethereum-magicians.org/t/eip-4844-shard-blob-transactions/8430](https://ethereum-magicians.org/t/eip-4844-shard-blob-transactions/8430)
-- [https://members.delphidigital.io/reports/wtf-is-anoma-part-1-wtf-are-intents](https://members.delphidigital.io/reports/wtf-is-anoma-part-1-wtf-are-intents)
-- [https://members.delphidigital.io/reports/wtf-is-anoma-part-2-wtf-are-intent-based-apps](https://members.delphidigital.io/reports/wtf-is-anoma-part-2-wtf-are-intent-based-apps)
-- [https://members.delphidigital.io/reports/wtf-is-anoma-part-3-wtf-is-typhon](https://members.delphidigital.io/reports/wtf-is-anoma-part-3-wtf-is-typhon)
+- [https://delphidigital.io/research/wtf-is-anoma-part-1-wtf-are-intents](https://delphidigital.io/research/wtf-is-anoma-part-1-wtf-are-intents)
+- [https://delphidigital.io/research/wtf-is-anoma-part-2-wtf-are-intent-based-apps](https://delphidigital.io/research/wtf-is-anoma-part-2-wtf-are-intent-based-apps)
+- [https://delphidigital.io/research/wtf-is-anoma-part-3-wtf-is-typhon](https://delphidigital.io/research/wtf-is-anoma-part-3-wtf-is-typhon)
 - [https://www.youtube.com/watch?v=Cs7TJjZ-RMQ](https://www.youtube.com/watch?v=Cs7TJjZ-RMQ)
 - [https://www.youtube.com/watch?v=ALBc3ck7p2Y](https://www.youtube.com/watch?v=ALBc3ck7p2Y)
 - [https://youtu.be/4Nh4EOpvKMY](https://youtu.be/4Nh4EOpvKMY)

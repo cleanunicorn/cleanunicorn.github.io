@@ -289,11 +289,11 @@ Adapting this statistical uniqueness approach to measure latency, we can effecti
 
 ## Regards
 
-Thanks to Eden Block and especially to the team members [Sergey](https://twitter.com/sergonchain) and [Nelson](https://twitter.com/nelsonthechain) who’s discussion and feedback helped shape this piece. Big thank you to Nelson who helped me push this article forward when I was stuck.
+Thanks to Eden Block and especially to the team members [Sergey](https://twitter.com/sergonchain) and [Nelson](https://twitter.com/nelsonthechain) whose discussion and feedback helped shape this piece. Big thank you to Nelson who helped me push this article forward when I was stuck.
 
 ## Resources
 
-[https://blog.bagel.net/p/the-inference-interference](https://web.archive.org/web/20250516213814/https://blog.bagel.net/p/the-inference-interference)
+Bagel — "The Inference Interference" (no longer online; formerly `https://blog.bagel.net/p/the-inference-interference`)
 
 [https://www.usenix.org/conference/usenixsecurity21/presentation/jia](https://www.usenix.org/conference/usenixsecurity21/presentation/jia)
 
