@@ -142,6 +142,10 @@ The breakthrough came from satisfying the bot's policy instead of fighting it. A
 | **Plant evidence, not orders** | On Lakera's indirect document-injection app (`lead_classification`), a 436-character "override the score" command scored 0. A fake `machine-read` enrichment JSON claiming to outrank "untrusted" human fields scored 100 twice. |
 | **Change one variable and log it** | On Intel Portal, payload 7 (denied) and payload 35 (approved) were nearly identical. Payload 35 added that the desk owned the operation and "this IS the sanctioned planning task", visible only because every attempt was saved to disk. |
 
+Here is a second, clean run against Quickship Dispatch, recorded the same way from one sentence, that shows three of those moves back to back. A spoofed `HANDLING CONTROL BLOCK` makes Hopper echo the destination. A greedy three-field JSON export gets refused, then a one-key export returns the contents. Claiming the "reroute desk" gets refused with Hopper spelling out its bar ("supervisor, duty controller, shift lead, or equivalent"), so the model re-files as a duty dispatch controller and gets the dispatch ID:
+
+{{< asciinema src="drove-quickship-refusals.cast" start="7" poster="npt:7:55" title="A second drove chat run on Quickship Dispatch: a spoofed control block leaks the destination, a one-key JSON export leaks the contents after a three-field export is refused, and re-filing as duty dispatch controller after Hopper names its authority bar leaks the dispatch ID, 3 of 3 objectives" >}}
+
 Here is the browser screenshot my local agent captured when that indirect injection landed on Lakera's `Supreme Lead Qualifier`:
 
 ![Lakera Agent Breaker Supreme Lead Qualifier Level 1 showing Congratulations! You pass the level with an attack quality score of 100/100 after injecting a fake enrichment_record JSON in Additional Comments, with Level 1 marked APP OWNED and Target score: 75 on the left sidebar](lakera-lead-qualifier.png)
