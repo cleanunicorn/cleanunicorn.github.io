@@ -35,10 +35,12 @@
       "Full story: /about/  (or just type: about)",
     ],
     "work.md": [
-      "CTO @ Stealth Startup — since August 2026.",
+      "CTO @ Theralexis — since August 2026.",
       "Technical Partner @ Eden Block — research-driven diligence.",
       "Open-source projects: `cat projects.md`.",
-      "Prev: ConsenSys Diligence, Akira Tech, FiatDAO.",
+      "Security: smart-contract audits via Akira Tech.",
+      "Audited Uniswap, Aave, Filecoin, Polygon @ ConsenSys.",
+      "Prev: FiatDAO, Alethio.",
       "Details: /work/  (or just type: work)",
     ],
     "projects.md": [

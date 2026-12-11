@@ -77,6 +77,12 @@ text = "Send me a repository, a technical question, or a problem you're trying t
 label = "Talk about your project"
 url = "/contact/"
 
+[[cta]]
+title = "Need a security review?"
+text = "Shipping a smart-contract system that will hold real value? I've audited Uniswap, Aave, Filecoin and Polygon, and still take on reviews."
+label = "Ask about an audit"
+url = "/contact/#you-need-a-security-review"
+
 # -----------------------------------------------------------------------------
 # Connect — personal quick links, front and centre on the homepage. Each entry
 # is rendered in the visual style of its network (icons live in

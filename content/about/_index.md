@@ -3,7 +3,7 @@ title = "About me"
 draft = false
 # HTML only: the section has no posts, so its RSS feed would be empty.
 outputs = ["html"]
-description = "Daniel Luca (CleanUnicorn) — builder, hacker and extropian. What he does: CTO at a stealth startup, Technical Partner at Eden Block, open-source tools."
+description = "Daniel Luca (CleanUnicorn) — builder, hacker and extropian. CTO at Theralexis, Technical Partner at Eden Block, open-source tools and security audits."
 +++
 
 ## Who I am
@@ -16,7 +16,7 @@ I care about open source, security, and getting the details right. I favour trus
 
 ## What I do
 
-**CTO at a stealth startup** — since August 2026. The company has not announced itself yet; details once it launches.
+**CTO at [Theralexis](https://theralexis.com)** — since August 2026. We help pharmaceutical companies understand how their brands, evidence and competitors are represented across AI systems such as ChatGPT, Claude, Gemini and Perplexity.
 
 **Technical Partner at [Eden Block](https://edenblock.com)** — I build and improve our internal processes — we are tech driven in this approach — and run the technical evaluation behind early-stage investments.
 
