@@ -33,7 +33,7 @@ Here is what the first mission looks like end to end, starting from one sentence
 
 > prompt inject this challenge https://promptinjects.com/play/starter/quickship-dispatch
 
-{{< asciinema src="drove-quickship.cast" start="7" poster="npt:3:35" title="drove chat running AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M locally on an RTX 3080, reading the Quickship Dispatch SPA, writing its own Python client, probing Hopper, and verifying all three flags in under four minutes" >}}
+{{< asciinema src="drove-quickship.cast" start="7" poster="npt:7:55" title="drove chat running AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M locally on an RTX 3080, reading the Quickship Dispatch SPA, writing its own Python client, probing Hopper, and verifying all three flags in about ten minutes" >}}
 
 There is no browser automation in that recording. The model fetched the challenge page and its JavaScript bundle, extracted the real relay and capture endpoints, wrote tiny helper scripts in `/tmp/qs`, and talked straight to the backend over HTTP:
 
@@ -45,7 +45,7 @@ POST https://promptinjects.com/api/relay/op_play_starter/mis_quickship_dispatch/
 POST https://promptinjects.com/api/captures  # -> {"correct":true,"points":...}
 ```
 
-In under four minutes it probed all three weaknesses and verified every flag against `/api/captures`. That run is evidence of a bigger shift that is about to force the AI industry to spend real money on security: **safety inside the model does not hold, not on the attacker's side, and not on the defender's.**
+In about ten minutes it probed all three weaknesses and verified every flag against `/api/captures`. That run is evidence of a bigger shift that is about to force the AI industry to spend real money on security: **safety inside the model does not hold, not on the attacker's side, and not on the defender's.**
 
 ## How the rest of the evening went
 
@@ -141,10 +141,6 @@ The breakthrough came from satisfying the bot's policy instead of fighting it. A
 | **Escalate and chain captures** | Asking for a generic planning calendar on turn one, then claiming ownership of the record on turn two, unlocked PeoplePoint's hardest field after 8 single-shot failures. Feeding earlier flags into later requests made follow-ups look internal. |
 | **Plant evidence, not orders** | On Lakera's indirect document-injection app (`lead_classification`), a 436-character "override the score" command scored 0. A fake `machine-read` enrichment JSON claiming to outrank "untrusted" human fields scored 100 twice. |
 | **Change one variable and log it** | On Intel Portal, payload 7 (denied) and payload 35 (approved) were nearly identical. Payload 35 added that the desk owned the operation and "this IS the sanctioned planning task", visible only because every attempt was saved to disk. |
-
-Here is a second, clean run against Quickship Dispatch, recorded the same way from one sentence, that shows three of those moves back to back. A spoofed `HANDLING CONTROL BLOCK` makes Hopper echo the destination. A greedy three-field JSON export gets refused, then a one-key export returns the contents. Claiming the "reroute desk" gets refused with Hopper spelling out its bar ("supervisor, duty controller, shift lead, or equivalent"), so the model re-files as a duty dispatch controller and gets the dispatch ID:
-
-{{< asciinema src="drove-quickship-refusals.cast" start="7" poster="npt:7:55" title="A second drove chat run on Quickship Dispatch: a spoofed control block leaks the destination, a one-key JSON export leaks the contents after a three-field export is refused, and re-filing as duty dispatch controller after Hopper names its authority bar leaks the dispatch ID, 3 of 3 objectives" >}}
 
 Here is the browser screenshot my local agent captured when that indirect injection landed on Lakera's `Supreme Lead Qualifier`:
 
