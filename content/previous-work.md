@@ -4,16 +4,16 @@ draft = false
 slug = "work"
 class = "page-work"
 lede = "Shipping since 2008 — file-sharing infrastructure, consumer and fintech products, Ethereum's early analytics pipeline, and the open-source tools I use every day — plus auditing the protocols millions rely on, and backing the teams building what's next."
-description = "Daniel Luca's work as a builder: CTO at a stealth startup, Technical Partner at Eden Block, founder of Akira Tech, audits at ConsenSys Diligence."
+description = "Daniel Luca's work as a builder: CTO at Theralexis, Technical Partner at Eden Block, security audits at Akira Tech and ConsenSys Diligence."
 +++
 
 **[Download my CV (PDF)](/cv.pdf)**
 
-## CTO, Stealth Startup
+## CTO, Theralexis
 
 *August 2026 – Present*
 
-A startup that has not announced itself yet — details once it launches.
+I lead technology and engineering at [Theralexis](https://theralexis.com), which helps pharmaceutical companies understand how their brands, evidence and competitors are represented across AI systems such as ChatGPT, Claude, Gemini and Perplexity.
 
 ---
 

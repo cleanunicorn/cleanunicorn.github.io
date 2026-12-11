@@ -219,7 +219,7 @@ MIRRORED_ROLES = [
     # states no title — it describes the role instead — the field is the
     # heading's `, Organisation` tail: there is no title to mirror, and pinning
     # one would mean retyping a job title this branch may not add.
-    ("stealth startup", "## CTO, Stealth Startup", "*August 2026 \u2013 Present*", "August 2026"),
+    ("Theralexis", "## CTO, Theralexis", "*August 2026 \u2013 Present*", "August 2026"),
     ("Eden Block", "## Technical Partner, Eden Block", "*November 2022 \u2013 Present*", "November 2022"),
     ("FiatDAO", "## Co-Founder, FiatDAO", "*November 2021 \u00b7 Deployed April 2022*", "November 2021"),
     ("Akira Tech", "## Founder, Security Researcher, Akira Tech", "*October 2020 \u2013 Present*", "October 2020"),
