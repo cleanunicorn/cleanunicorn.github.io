@@ -162,7 +162,7 @@ a.read-more:hover { color: var(--text); }
 }
 .article-main { min-width: 0; }
 
-.article-toc { min-width: 0; }
+.article-toc { min-width: 0; align-self: stretch; }
 .article-toc__sticky {
   position: sticky;
   top: 5.5rem;
