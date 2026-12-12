@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#f6f2e9">
+  <title>How abliteration changes a layer's contribution to the residual stream</title>
+  <rect width="720" height="280" fill="#1a170f"/>
+  <path d="M360 20V260" stroke="#675f52"/>
+  <g transform="translate(0 0)">
+    <text x="23" y="31" font-size="16" font-weight="bold">01  BEFORE</text>
+    <path d="M56 60V222H328 M51 67L56 60L61 67" stroke="#ada99f" fill="none" stroke-width="1.5"/>
+    <text transform="translate(36 210) rotate(-90)" fill="#e6c384">Refusal direction</text>
+    <path d="M56 94H274V222" stroke="#e6c384" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <path d="M56 222L264 100" stroke="#f6f2e9" stroke-width="4"/>
+    <path d="M274 94L263 108L256 96Z"/>
+    <text x="69" y="80">Layer output</text>
+    <text x="262" y="184" text-anchor="end" fill="#e6c384">Refusal</text>
+    <text x="262" y="203" text-anchor="end" fill="#e6c384">component</text>
+    <circle cx="56" cy="222" r="4" fill="#f6f2e9"/>
+    <text x="56" y="252" fill="#3fd68a">Remaining component</text>
+  </g>
+  <g transform="translate(360 0)">
+    <text x="23" y="31" font-size="16" font-weight="bold">02  AFTER</text>
+    <path d="M56 60V222H328 M51 67L56 60L61 67" stroke="#ada99f" fill="none" stroke-width="1.5"/>
+    <text transform="translate(36 210) rotate(-90)" fill="#e6c384">Refusal direction</text>
+    <path d="M56 222L274 94" stroke="#8c887f" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle cx="274" cy="94" r="4" fill="#aaa59c"/>
+    <path d="M274 104V195 M268 188L274 196L280 188" fill="none" stroke="#e6c384" stroke-width="2"/>
+    <text x="262" y="158" text-anchor="end" fill="#e6c384">Component</text>
+    <text x="262" y="177" text-anchor="end" fill="#e6c384">removed</text>
+    <path d="M56 222H262" stroke="#3fd68a" stroke-width="4"/>
+    <path d="M274 222L258 214V230Z" fill="#3fd68a"/>
+    <circle cx="56" cy="222" r="4" fill="#f6f2e9"/>
+    <text x="56" y="252" fill="#3fd68a">Remaining component</text>
+  </g>
+</svg>

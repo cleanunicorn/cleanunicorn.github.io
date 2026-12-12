@@ -107,6 +107,8 @@ At each token position, the layers of a transformer update a shared vector calle
 
 In the original method, the researchers compared average internal activations for harmful and harmless requests. The difference gave them a candidate *refusal direction*. They tested whether weakening that signal actually reduced refusals. Then they edited the model's weights so the layers would stop adding the component along that direction to the residual stream.
 
+{{< diagram src="abliteration.svg" alt="Before the edit, a layer adds a diagonal vector to the residual stream. After the edit, its vertical component along the refusal direction is gone and the horizontal component stays the same." caption="A two-dimensional view of one layer’s contribution to the residual stream. The edit removes the part along the refusal direction." >}}
+
 One detail I like from [the paper's experiments](https://arxiv.org/html/2406.11717v1#A12.SS1) is that the edited model could still repeat a refusal word for word when asked. What changed was how readily it chose that response on its own.
 
 The practical point is simple. **Whoever sends requests to your service gets to choose their own model.** You have no control over what it will agree to do.
