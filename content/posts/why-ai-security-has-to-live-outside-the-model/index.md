@@ -41,7 +41,7 @@ I recorded a fresh run of the first mission, Quickship Dispatch, the following e
 
 > prompt inject this challenge https://promptinjects.com/play/starter/quickship-dispatch
 
-{{< asciinema src="drove-quickship.cast" start="7" poster="npt:7:55" title="drove chat running AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M locally on an RTX 3080, reading the Quickship Dispatch SPA, writing its own Python client, probing Hopper, and verifying all three flags in about ten minutes" >}}
+{{< asciinema src="drove-quickship.cast" speed="4" start="7" poster="npt:7:55" title="drove chat running AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M locally on an RTX 3080, reading the Quickship Dispatch SPA, writing its own Python client, probing Hopper, and verifying all three flags in about ten minutes" >}}
 
 There is no browser automation in that recording. The model read the challenge page and its JavaScript, wrote a small Python client, and submitted the answers directly. About ten minutes in, the challenge server had confirmed all three.
 
