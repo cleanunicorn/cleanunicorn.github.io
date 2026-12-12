@@ -30,7 +30,7 @@ shortSummary = "Dictate prompts into any app, with transcription and cleanup on 
 decision = "Transcription and cleanup run in-process by default, avoiding a separate model server. The tradeoff is downloading and running the models on your own hardware; hosted providers remain optional."
 name = "Earheart"
 tagline = "Talk to your coding agents."
-summary = "Press a hotkey, say what you want, press again — the prompt lands in Claude Code, Codex, Cursor or whatever has focus. With the default local models, transcription and cleanup stay on your machine."
+summary = "Press a hotkey, say what you want, then press it again to paste the prompt into Claude Code, Codex, Cursor or whichever app has focus. With the default local models, transcription and cleanup stay on your machine."
 repo = "https://github.com/earheart-hq/earheart"
 meta = ["Windows · macOS · Linux", "Parakeet + Granite on-device", "Apache-2.0"]
 image = "/images/projects/earheart-overlay.png"
@@ -38,18 +38,18 @@ imageWidth = 500
 imageHeight = 152
 imageAlt = "Earheart's overlay bar transcribing a spoken coding-agent prompt live, with a status dot, waveform and timer"
 why = [
-  "The prompts that work with an agent are long — context, constraints, the three things you tried. Speaking them is faster than typing, so you send the whole thought instead of a one-liner and three corrections.",
+  "A useful prompt can get long once you include the context, constraints and three things you've already tried. Dictating it is faster than typing it.",
   "With the default local models, audio and text stay on your machine. If you configure a hosted provider, the data for that stage goes to that provider.",
-  "Works in any app with no integration — a terminal running Claude Code, Cursor's chat, a GitHub issue, an email. It pastes; you review and press Enter.",
+  "Earheart pastes into a terminal running Claude Code, Cursor's chat, a GitHub issue or an email without any special integration. You review the text and press Enter.",
   "Cleanup made for spoken prompts: ums and false starts go, your wording and intent stay. A dictionary teaches it `pnpm`, `kubectl`, `useEffect` and your teammates' names.",
-  "Install and go — a wizard downloads the models once; after that transcription runs faster than realtime, even on CPU.",
+  "The setup wizard downloads the models once. After that, transcription runs faster than real time, even on a CPU.",
 ]
 cool = [
-  "Both models run in-process — NVIDIA Parakeet TDT 0.6B v3 (25 languages) through sherpa-onnx, Granite 4.0 Micro for cleanup — with no sidecar server, no Python and no localhost socket.",
+  "NVIDIA Parakeet TDT 0.6B v3 transcribes 25 languages through sherpa-onnx, and Granite 4.0 Micro cleans up the text. Both run in-process without a sidecar server, Python or a localhost socket.",
   "Live transcript: the overlay fills in words as you speak and a cleaned-up version settles in behind them on pauses, without ever stealing focus from the app you are dictating into.",
   "Every stage is modular and OpenAI-compatible, so you can mix local STT with a hosted LLM, point it at Ollama, Groq or OpenRouter, or run its `earheart-stt` server for other tools.",
   "Signed releases that update themselves in place on all three platforms, with a checksum-verified download and a changelog on the dictation bar.",
-  "Plain JavaScript, no bundler, two runtime dependencies — easy to read, easy to hack on.",
+  "Plain JavaScript with two runtime dependencies and no bundler keeps the code easy to read and modify.",
 ]
 install = """# Download the installer for your OS, run it, finish the wizard.
 # Then, with the cursor in your agent's input:
@@ -71,21 +71,21 @@ imageCaption = "Terminal status exported by drove."
 decision = "Idle models unload to free memory while their prompt cache survives sleep. This trades an always-ready model for shared GPU capacity: the next request must wait for the model to wake."
 name = "drove"
 tagline = "Local models on demand."
-summary = "One OpenAI-compatible endpoint in front of llama.cpp, a built-in ONNX speech worker, and local text-to-speech engines. drove wakes a model on the first request, streams the answer, and puts it back to sleep when it goes idle — so your GPU is never pinned by something you used an hour ago."
+summary = "One OpenAI-compatible endpoint in front of llama.cpp, a built-in ONNX speech worker, and local text-to-speech engines. drove wakes a model on the first request, streams the answer, and puts it back to sleep when it goes idle to free up GPU memory."
 repo = "https://github.com/cleanunicorn/drove"
 meta = ["Python · llama.cpp · ONNX", "Text · vision · STT · TTS", "OpenAI-compatible"]
 why = [
-  "Point any OpenAI SDK at `localhost:8080/v1` and ask for a model by name. It loads on first use and unloads itself — no daemon per model, no remembering flags, no idle VRAM.",
+  "Point any OpenAI SDK at `localhost:8080/v1` and ask for a model by name. drove loads it on first use and frees its VRAM when idle. You don't need a separate daemon or launch flags for each model.",
   "Text, vision, speech-to-text and text-to-speech models share one port and one lifecycle. Earheart, scripts and chat clients all talk to the same endpoint.",
   "A memory budget you set: keep several models hot, and the least-recently-used idle one is evicted to make room.",
-  "Smart downloads from HuggingFace — a quantization picker, sharded models, projector files auto-detected for vision models, partial downloads resumed.",
+  "Choose a quantization when downloading from Hugging Face. drove handles sharded models, detects projector files for vision models and resumes interrupted downloads.",
   "A terminal chat client with sessions and themes, and a request/response log browser (TUI and web) for when you need to see exactly what a model was sent.",
 ]
 cool = [
   "The prompt cache survives sleep: a woken model picks up the KV cache it had before it went idle instead of re-processing the whole prompt.",
-  "Backends are chosen per model from the file type — `.gguf` starts `llama-server`, `.onnx` starts the built-in ASR worker — so adding a kind of model never touches the proxy.",
+  "The file type determines the backend. A `.gguf` file starts `llama-server` and an `.onnx` file starts the built-in ASR worker. Adding a new model type requires no changes to the proxy.",
   "Hot config reload: edit the TOML while the server runs and the change is picked up, with per-model llama.cpp flags layered over global defaults.",
-  "Live status with tokens per second, time-to-first-token and idle timers — the numbers you actually tune a local setup by.",
+  "Tune your local setup with live readings for tokens per second, time to first token and idle timers.",
   "Direct llama.cpp underneath, not a fork: new quantizations, kernels and flags work the day llama.cpp ships them.",
 ]
 install = """uv tool install 'drove[asr] @ git+https://github.com/cleanunicorn/drove'
@@ -108,20 +108,20 @@ imageCaption = "Manager workflow from the Agents Library documentation."
 decision = "Agents hand work back as reviewable pull requests with lint and test results. Human review remains part of the workflow; passing checks alone does not establish that a change is correct."
 name = "Agents Library"
 tagline = "Coding agents that open reviewable pull requests."
-summary = "Eight single-purpose agents and ten orchestrator skills for Claude Code, Codex, Antigravity, opencode and Kilo Code. Each agent picks one problem, fixes every instance of it in the repository, runs the linter and tests, and opens a pull request — never a commit to main."
+summary = "Eight single-purpose agents and ten orchestrator skills for Claude Code, Codex, Antigravity, opencode and Kilo Code. Each agent picks one problem, fixes every instance of it in the repository, runs the linter and tests, and opens a pull request without committing directly to main."
 repo = "https://github.com/cleanunicorn/agents-library"
 meta = ["Claude Code · Codex · Antigravity · opencode · Kilo", "8 agents · 10 skills", "Stack-agnostic"]
 why = [
   "Install it with `./install.py` or as a plugin and get `architect`, `deadwood`, `docbot`, `refactor`, `sentinel`, `testforge`, `uidesigner` and `uxpolish` as subagents, plus workflow skills like `/define`, `/plan`, `/build`, `/verify`, `/review`, `/ship` and `/manager`.",
   "Every run is a PR you can read: one primary problem, a sweep that fixes the other instances in the same PR, and an \"also spotted\" list of what it left alone.",
-  "Written against roles — the linter, the test suite, the auth model — not a language or framework, so the same agent works on a Go service and a React app.",
+  "The agents use each project's linter, test suite and auth model, so the same agent can work on a Go service and a React app.",
   "Numbers, not adjectives: each PR body carries what was measured, the threshold, and the command that produced it, and names the guardrail that would now fail if the problem came back.",
   "Hands-off delivery when you want it: `/manager` launches a coordinator per work item to plan, build, review and test through to a ready pull request.",
 ]
 cool = [
-  "One source of truth for five hosts — the Claude Code, Codex and Antigravity plugins, plus the opencode and Kilo directories, all draw from the same `agents/` and `skills/` files.",
+  "The Claude Code, Codex and Antigravity plugins and the opencode and Kilo directories all use the same `agents/` and `skills/` files.",
   "Agents journal durable, codebase-specific learnings per project, so the second run on a repo is sharper than the first.",
-  "The PR body reports the exact search run for other instances and its count — `N found · N fixed · N left` — so a reviewer can rerun it.",
+  "The PR body includes the exact search command and its results (`N found · N fixed · N left`) so a reviewer can rerun it.",
   "Orchestrator skills like `/manager` and `/batch-merge-prs` dispatch the agents as subagents, turning one prompt into a team.",
   "Releases are versioned and the changes written up, so an update is a diff you can read, not a surprise.",
 ]
@@ -208,18 +208,18 @@ summary = "A single Go binary that turns Slack messages into tasks, runs each on
 repo = "https://github.com/cleanunicorn/dispatch"
 meta = ["Go · single binary", "Slack · web UI · terminal", "local · Docker · SSH"]
 why = [
-  "Mention `@dispatch` with what you want and the work happens in a thread under your message — a live status line while the agent runs, buttons when it needs permission, a summary and the cost when it is done.",
+  "Mention `@dispatch` with your request. The thread under your message shows live status and permission buttons while the agent works, then a summary and the cost when it finishes.",
   "Run agents where the code is: a local directory, a throwaway Docker container, or a machine over SSH, with named agent definitions for model, tools and permission mode.",
   "`review` opens a second thread where a fresh session reads the pull request from the diff alone; `merge` asks the agent to push, resolve conflicts and squash-merge, and only closes the thread when gh confirms it.",
-  "Workflows: multi-step runs where each step is a real agent turn and dispatch decides whether it happened from the records the step produced — a PR opened, a branch pushed, a merge confirmed — never from the agent's say-so.",
+  "Each workflow step runs as an agent turn. Before moving on, dispatch checks for a record of the expected action, such as a pull request, a branch push or a confirmed merge.",
   "Nothing public to expose: Slack Socket Mode needs no URL, and the web UI and terminal share the same threads.",
 ]
 cool = [
-  "Everything is an event in SQLite — transports and the web UI are projections of the log, so a crash mid-task is resumed, not lost.",
+  "The web UI and messaging clients read from the same SQLite event log, so dispatch can resume a task after a crash.",
   "The permission handshake rides Claude Code's stream-json protocol, so a Bash call becomes an Allow/Deny button in Slack and the answer flows straight back.",
   "On a subscription it reads the plan's usage windows after each turn and draws a meter, with the reset time once a window passes 80%.",
   "`plan` hands the ask to a planner agent that composes a workflow from the agents that exist, validates it like a config-defined one, and starts nothing until you say yes.",
-  "Drivers speak one tool vocabulary, so `allowed_tools` will mean the same whatever runs the task — Claude Code today, with Codex and opencode drivers on the way.",
+  "The shared tool names in `allowed_tools` apply to Claude Code today and will carry over to the planned Codex and opencode drivers.",
 ]
 install = """make build
 bin/dispatch setup      # wizard: paths, claude check, Slack tokens, first agent
@@ -242,9 +242,9 @@ summary = "One command turns an audio file, a YouTube link or a podcast URL into
 repo = "https://github.com/cleanunicorn/quill"
 meta = ["macOS · Linux · Windows", "faster-whisper", "Apache-2.0"]
 why = [
-  "Point it at a file, a YouTube URL or a direct audio link and get a text file back — the output name comes from the input or the video title if you leave it out.",
+  "Point Quill at a file, a YouTube URL or a direct audio link to get a text transcript. By default, Quill names it after the input file or video title.",
   "Private by construction: the audio never leaves your machine, and the model is downloaded once on first run.",
-  "Timestamps, language pinning and model choice are flags — `tiny` to `large-v3` and `turbo`, or any faster-whisper identifier.",
+  "Use flags to add timestamps, set the language and select a model. Quill accepts `tiny` through `large-v3`, `turbo` or any other faster-whisper identifier.",
   "Two prerequisites, `uv` and `ffmpeg`, and the README walks each OS through both.",
 ]
 cool = [

@@ -56,7 +56,7 @@ enableGitInfo = true
       # Schema.org Person metadata — consumed by partials/structured_data.html.
       alternateName = "CleanUnicorn"
       jobTitle = "CTO & Technical Partner"
-      personDescription = "Builder, hacker and extropian — open-source tools like Earheart and the Agents Library, plus Ethereum smart contracts and security research since 2017. CTO at Theralexis and Technical Partner at Eden Block."
+      personDescription = "Builder, hacker and extropian. Daniel builds open-source tools including Earheart and the Agents Library. He has worked on Ethereum smart contracts and security research since 2017. CTO at Theralexis and Technical Partner at Eden Block."
       # Profiles beyond the X / LinkedIn / GitHub links, which come from
       # data/home.toml `connect.links` via partials/profile-links.html.
       sameAsExtra = ["https://www.imdb.com/title/tt35931420/"]

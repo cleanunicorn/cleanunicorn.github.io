@@ -5,7 +5,7 @@
 
 # Short identity shown in the poster hero.
 name = "Daniel Luca"
-headline = "I build tools for developers—and investigate how systems break."
+headline = "I build tools for developers and investigate how systems break."
 nickname = "CleanUnicorn"
 # Printed as the output of `~$ whoami` in the hero terminal eyebrow. This is
 # WHO he is — traits only. WHAT he does (roles, employers) is the `subtitle`

@@ -3,7 +3,7 @@ title = "Work"
 draft = false
 slug = "work"
 class = "page-work"
-lede = "Shipping since 2008 — file-sharing infrastructure, consumer and fintech products, Ethereum's early analytics pipeline, and the open-source tools I use every day — plus auditing the protocols millions rely on, and backing the teams building what's next."
+lede = "Since 2008 I've built file-sharing infrastructure, consumer and fintech products, an early Ethereum analytics pipeline and the open-source tools I use every day. I also audit protocols and back early-stage teams."
 description = "Daniel Luca's work as a builder: CTO at Theralexis, Technical Partner at Eden Block, security audits at Akira Tech and ConsenSys Diligence."
 +++
 
@@ -21,11 +21,11 @@ I lead technology and engineering at [Theralexis](https://theralexis.com), which
 
 *November 2022 – Present*
 
-Technical diligence and research partner at [Eden Block](https://edenblock.com), an early-stage VC backing blockchain, Web3 infrastructure and decentralized AI. I run the technical evaluation behind investment decisions and work hands-on with founders on architecture, security and product — from first check through scaling — helping shape the firm's research-driven approach.
+Technical diligence and research partner at [Eden Block](https://edenblock.com), an early-stage VC backing blockchain, Web3 infrastructure and decentralized AI. I lead the technical evaluation behind investment decisions and help shape the firm's research. From the first check through scaling, I work with founders on architecture, security and product.
 
 Worked closely with portfolio companies such as:
 
-- [Gensyn](https://www.gensyn.ai/) — helped launch their testnet
+- [Gensyn](https://www.gensyn.ai/) (helped launch their testnet)
 - [Biconomy](https://www.biconomy.io/)
 - [Fair](https://fair.xyz/)
 - [Hypurrfi](https://app.hypurrfi.com/)
@@ -56,7 +56,7 @@ Founded [Akira Tech](https://github.com/akiratechhq) as a specialized security s
 
 *November 2018 – August 2020*
 
-As part of [ConsenSys Diligence](https://diligence.security/) — a leading smart-contract audit and Ethereum security team — I delivered security audits and consulting for some of the most widely used protocols on Ethereum, and pursued security research and conference talks alongside the engagements.
+At [ConsenSys Diligence](https://diligence.security/) I audited smart contracts and advised teams behind some of the most widely used protocols on Ethereum. I also conducted security research and presented it at conferences.
 
 Selected audits:
 - [Uniswap](https://uniswap.org/) - popular DEX (decentralized exchange) platform written in Vyper
@@ -74,7 +74,7 @@ Selected audits:
 
 *February 2017 – November 2018 · ConsenSys*
 
-Alethio was a ConsenSys spoke building analytics for the Ethereum blockchain. I built most of the data pipeline that extracts on-chain data, applies an [ontology](https://web.archive.org/web/20231202140732/https://ethon.consensys.net/) and imports it into multiple databases — the foundation powering Alethio's analytics products.
+Alethio was a ConsenSys spoke building analytics for the Ethereum blockchain. I built most of the data pipeline that extracts on-chain data, applies an [ontology](https://web.archive.org/web/20231202140732/https://ethon.consensys.net/) and imports it into the databases behind Alethio's analytics products.
 
 
 ---

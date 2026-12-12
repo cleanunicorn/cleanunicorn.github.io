@@ -202,7 +202,7 @@ def parse_about() -> dict:
         ) if part
     )
 
-    # The intro carries a one-line "Download my CV — or find me on …" row.
+    # The intro carries a one-line "Download my CV or find me on …" row.
     # Pull the social links out of it for the header, and drop the line from
     # the bio (a "download this CV" link is meaningless inside the CV itself).
     contact: list[tuple[str, str]] = []
@@ -382,7 +382,7 @@ def build_earlier(roles: list[dict]) -> str:
         # One line each: these roles predate the work the CV is really about,
         # so keep what he did and drop the sentence introducing the company.
         desc = role_summary(r["desc"].split("\n\n")[0] if r["desc"] else "", r["org"])
-        desc = f" — {inline_md(desc, WORK_URL)}" if desc else ""
+        desc = f" · {inline_md(desc, WORK_URL)}" if desc else ""
         rows.append(
             f'<div class="earlier-entry">'
             f'<div><strong>{inline_md(r["title"], WORK_URL)}</strong>{org}{desc}</div>'
@@ -421,7 +421,7 @@ def build_projects(projects_md: str) -> str:
         desc = re.sub(r"\n---+\s*$", "", m.group(3)).strip().replace("\n", " ")
         entries.append(
             f'<li><a href="{html.escape(resolve_href(url, ABOUT_URL))}">'
-            f'{html.escape(name)}</a> &mdash; {inline_md(desc, ABOUT_URL)}</li>'
+            f'{html.escape(name)}</a> · {inline_md(desc, ABOUT_URL)}</li>'
         )
     return "<ul>\n" + "\n".join(entries) + "\n</ul>" if entries else ""
 
@@ -434,7 +434,7 @@ def build_media(md: str, with_venue: bool) -> str:
         if not entry.strip():
             continue
         year, venue, title = split_media(entry, with_venue)
-        venue_html = f'<span class="media-venue">{venue}</span> &mdash; ' if venue else ""
+        venue_html = f'<span class="media-venue">{venue}</span> · ' if venue else ""
         rows.append(
             f'<div class="media-entry">'
             f'<div class="media-year">{html.escape(year)}</div>'
@@ -448,7 +448,7 @@ def build_education(notes: list[dict], roles: list[dict]) -> str:
     parts = []
     for note in notes:
         parts.append(
-            f'<p><strong>{html.escape(str(note.get("title", "")))}</strong> &mdash; '
+            f'<p><strong>{html.escape(str(note.get("title", "")))}</strong> · '
             f'{inline_md(str(note.get("body", "")))}</p>'
         )
     for r in roles:
@@ -456,7 +456,7 @@ def build_education(notes: list[dict], roles: list[dict]) -> str:
         dates = f' <em>({html.escape(r["dates"])})</em>' if r["dates"] else ""
         desc = r["desc"].split("\n\n")[0] if r["desc"] else ""
         parts.append(
-            f'<p><strong>{inline_md(heading, WORK_URL)}</strong>{dates} &mdash; '
+            f'<p><strong>{inline_md(heading, WORK_URL)}</strong>{dates} · '
             f'{inline_md(desc, WORK_URL)}</p>'
         )
     return "\n".join(parts)
@@ -580,7 +580,7 @@ def generate_html(output: Path) -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV &mdash; {html.escape(config["name"])}</title>
+  <title>{html.escape(config["name"])} | CV</title>
   <style>
 {css}
   </style>
