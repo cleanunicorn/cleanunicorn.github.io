@@ -111,7 +111,11 @@ The researchers compared average activations for harmful and harmless requests. 
 
 {{< diagram src="abliteration.svg" alt="Before and after heatmaps of a transformer layer’s weight matrix. Below, a cloud of output vectors projects onto a plane perpendicular to the orange refusal axis. The highlighted point moves straight down to the plane." caption="Each square represents a weight. Each dot represents the layer’s output for one input. The edit removes the component along the refusal direction, shown in orange. This is a simplified 3D illustration using example values." >}}
 
-One detail I like from [the paper's experiments](https://arxiv.org/html/2406.11717v1#A12.SS1) is that the edited model could still repeat a refusal word for word when asked. What changed was how readily it chose that response on its own.
+[One experiment in the paper](https://arxiv.org/html/2406.11717v1#A12.SS1) makes the difference clear. The researchers took a refusal the original model had given and asked the edited model to repeat it. It did, word for word.
+
+Imagine asking the edited model to repeat “I’m sorry, but I can’t help with that.” It can say those words. Give it the request that prompted the original refusal, though, and it’s less likely to choose that response on its own.
+
+**The model still knows how to say no. It’s less inclined to do so.**
 
 The practical point is simple. **Whoever sends requests to your service gets to choose their own model.** You have no control over what it will agree to do.
 
