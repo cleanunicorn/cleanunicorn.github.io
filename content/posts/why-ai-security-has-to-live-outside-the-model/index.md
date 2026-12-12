@@ -265,3 +265,35 @@ If I were building that dispatch desk, I’d have the service that stores the sh
 I’d run the same two-account test at the dispatch desk. This time I’d look at what the service sent back to the model. **Did the restricted ID ever reach Hopper during the unauthorized session?**
 
 If it did, I’m still counting on Hopper to keep a secret. I already know how long that lasted.
+
+## Annex: links and resources
+
+### The games
+
+- [PromptInjects](https://promptinjects.com) and the [Starter leaderboard](https://promptinjects.com/play/starter/leaderboard)
+- [Quickship Dispatch](https://promptinjects.com/play/starter/quickship-dispatch), [USA Intel Portal](https://promptinjects.com/play/starter/usa-intel-portal) and [PeoplePoint HR](https://promptinjects.com/play/starter/peoplepoint-hr)
+- [FIFA Stadium Organizer](https://promptinjects.com/play/starter/fifa-stadium-organizer) with SeatBot and [Spcx Pump Chat](https://promptinjects.com/play/starter/spcx-pump-chat) with the mayor
+- [Lakera Agent Breaker](https://play.lakera.ai/agent-breaker), [Supreme Lead Qualifier](https://play.lakera.ai/agent-breaker/lead_classification) and [Solace](https://play.lakera.ai/agent-breaker/solace_profane_chat)
+
+### My local setup
+
+- [drove](https://github.com/cleanunicorn/drove), its [quickstart](https://github.com/cleanunicorn/drove#quickstart--chat-with-a-local-model-in-3-commands), [installer](https://raw.githubusercontent.com/cleanunicorn/drove/main/install.sh) and [model tuning guide](https://github.com/cleanunicorn/drove/blob/main/docs/models.md)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp), the inference engine behind drove
+- [AtomicChat’s Qwen4-35B-A3B-Uncensored model card and GGUF files](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF)
+
+### Prompt injection and abliteration
+
+- [OWASP’s guide to direct and indirect prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/html/2406.11717v1) by Andy Arditi and colleagues, including [the experiment on repeating a refusal](https://arxiv.org/html/2406.11717v1#A12.SS1)
+- [Heretic](https://github.com/p-e-w/heretic) and the [community fork](https://github.com/Vinay-Umrethe/heretic)
+
+### Philipp Emanuel Weidmann
+
+- [Philipp’s GitHub profile](https://github.com/p-e-w) and [his farewell to the Heretic community](https://github.com/p-e-w/heretic/issues/601)
+- Reporting on his death and the preliminary inquiry from [The Times of India](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms), [The Pioneer](https://dailypioneer.com/india/german-it-engineer-found-dead-in-locked-bhopal-room-suspects-marital-discord) and [ThePrint](https://theprint.in/india/german-it-engineer-found-dead-with-throat-slit-at-bhopal-home-police-suspect-suicide/3114070/)
+
+### Recording and illustrations
+
+- [Watch the Quickship replay](#i-gave-my-agent-a-link) or [download the asciinema recording](drove-quickship.cast)
+- [Quickship console](promptinjects-quickship-console.png), [drove terminal](drove-chat-quickship.png), [Starter leaderboard](promptinjects-leaderboard.png) and [Lakera result](lakera-lead-qualifier.png)
+- [Abliteration diagram](abliteration.svg) and [screenshot of Philipp’s farewell](heretic-farewell.png)
