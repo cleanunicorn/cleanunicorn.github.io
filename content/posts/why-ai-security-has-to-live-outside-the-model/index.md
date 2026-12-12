@@ -101,11 +101,9 @@ Police suspected suicide. When I read that [he and his wife had reportedly discu
 
 In his farewell, Philipp left it to the community to decide whether to continue Heretic. I'm now one of the contributors to [the community fork](https://github.com/Vinay-Umrethe/heretic).
 
-I don't know whether the authors of my Qwen build used Heretic. Their [model card](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) calls the technique **abliteration**. What does that mean?
+I don't know whether the authors of my Qwen build used Heretic. Their [model card](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) describes **abliteration**, a technique that modifies a model's weights to make it less likely to refuse requests.
 
-**The five-year-old version.** Imagine a robot with a little bell inside its head. When the bell rings loudly, the robot usually says, “I can't help with that.” Abliteration makes the bell quieter. The robot still knows how to say no, but it's less likely to. And a quieter bell doesn't make the robot any better at answering the question.
-
-**The technical version.** The bell is a pattern spread across many numbers. Each layer of a transformer adds information to a running list of numbers called the *residual stream*. Think of that list as a vector. In [a study of 13 models](https://arxiv.org/abs/2406.11717), researchers found that a single direction in that vector space played a large role in whether each model refused a request.
+At each token position, the layers of a transformer update a shared vector called the *residual stream*. In [a study of 13 models](https://arxiv.org/abs/2406.11717), researchers found that a single direction in that vector space played a large role in whether each model refused a request.
 
 In the original method, the researchers compared average internal activations for harmful and harmless requests. The difference gave them a candidate *refusal direction*. They tested whether weakening that signal actually reduced refusals. Then they edited the model's weights so the layers would stop adding the component along that direction to the residual stream.
 
