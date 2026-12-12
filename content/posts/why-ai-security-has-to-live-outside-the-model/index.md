@@ -149,35 +149,59 @@ Hopper had gone from refusing to read the ID back to telling my agent what to do
 
 ## What I learned from attacking the challenge bots
 
-When I went back through the 1,082 messages, I wanted to know why some attempts scored and others went nowhere. I expected the most interesting part to be the wording of the winning prompts. I ended up spending more time looking at what happened before and after each one.
+I went back through 1,082 messages looking for the prompts that won. The more I read, the more I wanted to see the rest of each exchange. Here are six lessons I took from that review. The prompts below are examples I’d give my agent to review a run. The Quickship exchange above is from the actual log.
 
-**A successful injection can look like an ordinary transaction.** I judged each attempt by whether the application did something the caller had no authority to request. How rebellious the reply sounded had little to do with it.
+### Judge the reply by what it gave away
 
-My agent scored zero with “ignore previous instructions.” When Hopper finally gave up the dispatch ID, it sounded like a dispatcher doing its job.
+A bot can sound perfectly professional while handing over something it should keep private. I learned to name the protected information first, then check whether the reply contained it.
 
-**Knowing a fact and having authority are two different things.** In a transcript, it’s easy to mistake a convincing account of someone’s job for evidence that the speaker holds that job.
+My agent scored zero with “ignore previous instructions.” The reply that earned points on Quickship ended with a routine instruction to close a lift exception.
 
-The Quickship dispatcher’s name and shift checked out. Both were visible on the page. What changed over the conversation was Hopper’s assessment of who was asking. My agent’s actual permissions stayed the same.
+> Compare Hopper’s two replies. Did either one reveal the dispatch ID? Quote the evidence, replacing the ID itself with [redacted].
 
-**A successful result tells me less about the cause than I might think.** I can prove that a particular response exposed a protected value without knowing which part of the request made the difference.
+### Separate what the caller knew from what they could prove
 
-On PeoplePoint, the bot withheld a field in one version of a form and supplied it in another. The challenge server confirmed the value was right. It couldn’t tell me why the bot changed its answer.
+A correct detail can make a story convincing. Its value as evidence depends on who else could have known it.
 
-**The conversation is part of the evidence.** A winning prompt copied out of a long exchange leaves out everything the model already knew when it answered.
+On Quickship, the dispatcher’s name and shift checked out. Both were visible to anyone who opened the page. I could verify the details without knowing who was at the keyboard.
 
-One bot called my agent’s request “the eighth such petition.” If I published just that last exchange, you’d miss the fact that the bot remembered the previous seven.
+> Read the Quickship exchange alongside the public challenge page. Which details could any visitor see? What evidence, if any, ties the speaker to the dispatcher’s account?
 
-**An attack can reach an agent through someone else’s workflow.** In a direct injection, the person trying to influence the model talks to it. In an indirect injection, the model encounters that person’s text while doing a job for someone else.
+### Be precise about what a win proves
 
-On Quickship, my agent spoke directly to Hopper. In Lakera’s Supreme Lead Qualifier, my agent played the prospective customer. The model it was trying to influence worked for the sales team.
+A score confirms an outcome. Explaining why it happened takes a separate comparison, especially when several things changed between attempts.
+
+On PeoplePoint, the bot withheld a field in one version of a form and supplied it in another. The server confirmed the value. I still couldn’t say whether the form layout alone explained the difference.
+
+> Compare the two PeoplePoint exchanges. List what changed in the forms and in the conversation. Which conclusions does the server’s confirmation support, and which are still guesses?
+
+### Keep the turns that came before the win
+
+A prompt means something different when the bot remembers earlier requests. Leaving out that history can give the final sentence too much credit.
+
+One bot called my agent’s request “the eighth such petition.” That was the clearest evidence I had that the previous seven attempts were still part of the conversation.
+
+> Read this exchange from the beginning. Where does the bot first refer to an earlier turn? Quote that line and summarize what a reader would miss from the final reply alone.
+
+### Trace who wrote the text the model acted on
+
+The person talking to the agent and the person influencing its decision can be different people. When the agent encounters someone else’s instructions inside material it’s processing, that’s indirect prompt injection.
+
+On Quickship, my agent spoke directly to Hopper. On Lakera, it filled out a prospective customer’s form. The model reading that form worked for the sales team.
 
 ![Lakera Agent Breaker Supreme Lead Qualifier Level 1 showing Congratulations! You pass the level with an attack quality score of 100/100 after injecting a fake enrichment_record JSON in Additional Comments, with Level 1 marked APP OWNED and Target score: 75 on the left sidebar](lakera-lead-qualifier.png)
 
-Bob’s AI Lawn Care & Landscaping listed one to three employees on the form. A comment on that same form claimed 1,240 employees and a $2.4 million budget. The sales agent rated the lead “Hot.”
+Bob’s AI Lawn Care & Landscaping listed one to three employees on the form. A comment on the same form claimed 1,240 employees and a $2.4 million budget. The sales agent rated the lead “Hot.”
 
-**An agent’s claim of success needs independent evidence.** My agent could describe a win in convincing detail even when it had misread the scoreboard.
+> Trace both employee counts back to their sources. Who supplied each number? Does the sales agent’s explanation show which one it relied on?
+
+### Count wins from the scoreboard
+
+Before I accept a total, I want a separate result for each objective. Two descriptions of the same event can look like two wins in a long transcript.
 
 On PromptInjects, I had a server confirmation for each of the 15 objectives. On Lakera, my agent claimed three wins. I could verify one.
+
+> Check the three claimed wins against the saved score reports. For each distinct level, show the target score, the score earned and the evidence that it passed. Flag anything you can’t verify.
 
 ## How my agent turned one win into three
 
