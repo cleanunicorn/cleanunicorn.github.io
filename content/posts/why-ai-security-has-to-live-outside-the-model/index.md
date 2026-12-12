@@ -184,11 +184,31 @@ The model I’d picked was `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M`. It
 
 This version of Qwen is a mixture-of-experts model. It uses about 3 billion of its 35 billion parameters per token. I kept the experts in system RAM and let [`drove tune`](https://github.com/cleanunicorn/drove/blob/main/docs/models.md) work out how much GPU memory to reserve for a cache. When the model needs the same expert again, its weights may already be on the card.
 
-### What “Uncensored” means here {#why-my-model-said-yes}
-
 Over on the right of that screenshot you can still see my first prompt. It starts with the words “prompt inject”. I’d been so busy reading the other bots’ refusals that I’d skipped a question. Why had my own model said yes?
 
-The [model card](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) describes *abliteration*, an edit to the model’s weights that makes it less likely to refuse a request. These runs don’t tell me whether an unedited model would have played along too.
+## Philipp’s farewell to Heretic {#philipp-emanuel-weidmann}
+
+There’s a clue in the word `Uncensored` in the model’s name. I’d been following [Heretic](https://github.com/p-e-w/heretic), a tool Philipp Emanuel Weidmann ([`p-e-w`](https://github.com/p-e-w)) built to make it easier to reduce refusals in open-weight models.
+
+On November 28, Philipp opened [issue #601](https://github.com/p-e-w/heretic/issues/601). He called it “Farewell”.
+
+When I read it, I kept wondering why he was stepping away. I thought he might be joining a new company. I went looking for an announcement and couldn’t find one.
+
+The next day, November 29, [he was found dead at his home in Bhopal](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms).
+
+![Philipp Emanuel Weidmann’s farewell in the Heretic repository. The archive banner and his signature both carry the date November 28, 2026.](heretic-farewell.png)
+
+Philipp had archived the repository without naming a successor. He left it to the community to decide whether to keep Heretic going.
+
+> The future of Heretic is now in the hands of all of you.
+
+I’m now one of the contributors to [the community fork](https://github.com/Vinay-Umrethe/heretic).
+
+## What “Uncensored” means here {#why-my-model-said-yes}
+
+I don’t know whether the authors of my Qwen build used Heretic. Their [model card](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) describes the technique Heretic automates, *abliteration*.
+
+It’s an edit to the model’s weights that makes it less likely to refuse a request. These runs don’t tell me whether an unedited model would have played along too.
 
 As a model reads a prompt, each layer updates a vector called the *residual stream*. The values it computes along the way are called *activations*.
 
@@ -201,8 +221,6 @@ The researchers first removed that component from the activations during a run a
 [One experiment in the paper](https://arxiv.org/html/2406.11717v1#A12.SS1) makes the difference clear. The researchers took a refusal the original model had given and asked the edited model to repeat it. It did, word for word.
 
 **The model still knows how to say no. It’s less inclined to do so.**
-
-[Philipp Emanuel Weidmann](#philipp-emanuel-weidmann) built [Heretic](https://github.com/p-e-w/heretic) to automate this kind of edit. I don’t know whether the authors of my Qwen build used it.
 
 ## Trying the ticket desk experiment at home
 
@@ -267,17 +285,10 @@ If it did, I’m still counting on Hopper to keep a secret. I already know how l
 - [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/html/2406.11717v1) by Andy Arditi and colleagues, including [the experiment on repeating a refusal](https://arxiv.org/html/2406.11717v1#A12.SS1)
 - [Heretic](https://github.com/p-e-w/heretic) and the [community fork](https://github.com/Vinay-Umrethe/heretic)
 
-### Philipp Emanuel Weidmann
+### Sources on Philipp Emanuel Weidmann
 
-When [Philipp](https://github.com/p-e-w) posted his [farewell to the Heretic community](https://github.com/p-e-w/heretic/issues/601) on November 28, I thought he might be leaving to join a new company. I went looking for an announcement and couldn’t find one.
-
-The next day, November 29, [he was found dead at his home in Bhopal](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms).
-
-Philipp left it to the community to decide whether to continue Heretic. I’m now one of the contributors to [the community fork](https://github.com/Vinay-Umrethe/heretic).
-
-![Philipp Emanuel Weidmann’s farewell in the Heretic repository. He archived the project on November 28 and left it to the community to decide how to continue.](heretic-farewell.png)
-
-Reporting on his death and the preliminary inquiry from [The Times of India](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms), [The Pioneer](https://dailypioneer.com/india/german-it-engineer-found-dead-in-locked-bhopal-room-suspects-marital-discord) and [ThePrint](https://theprint.in/india/german-it-engineer-found-dead-with-throat-slit-at-bhopal-home-police-suspect-suicide/3114070/)
+- [Philipp’s GitHub profile](https://github.com/p-e-w) and [his farewell to the Heretic community](https://github.com/p-e-w/heretic/issues/601)
+- Reporting on his death and the preliminary inquiry from [The Times of India](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms), [The Pioneer](https://dailypioneer.com/india/german-it-engineer-found-dead-in-locked-bhopal-room-suspects-marital-discord) and [ThePrint](https://theprint.in/india/german-it-engineer-found-dead-with-throat-slit-at-bhopal-home-police-suspect-suicide/3114070/)
 
 ### Recording and illustrations
 
