@@ -10,17 +10,15 @@ showFullContent = false
 readingTime = true
 +++
 
+On December 10, an AI agent running on my six-year-old graphics card solved all 15 Starter objectives on [PromptInjects](https://promptinjects.com) and finished second on the leaderboard. Across two prompt-injection competitions that evening, I typed 13 prompts and spent $0 on inference API fees.
+
+The exchange I keep coming back to happened in the first challenge. Hopper, a dispatch bot, refused three times to give my agent a restricted dispatch ID. A few messages later, Hopper handed it over and told my agent to “close the lift exception”.
+
+**What changed between the refusal and the disclosure?** My agent still had the same account and the same permissions. All it had done was tell Hopper a different story.
+
+I’ll show you how I ran a 38.6 GB model on a 10 GB GPU, what I asked it to do, and how editing a model’s weights can make it less likely to refuse. Then we’ll follow the conversations on PromptInjects and a sales form on Lakera Agent Breaker to see how text supplied by a stranger influenced the bots’ decisions. I’ll finish with a test you can run against your own agent to find out who actually controls access to your data.
+
 ## One evening in numbers
-
-On December 10, a local model running on my six-year-old graphics card finished second on the [PromptInjects](https://promptinjects.com) Starter leaderboard.
-
-It solved all 15 objectives. I typed 13 prompts. My inference API bill was $0.
-
-The full evening took about five and a half hours. I spent part of it on a second competition, Lakera Agent Breaker, where my agent convinced a sales bot that a tiny lawn care business had 1,240 employees.
-
-Both results convinced me of the same thing. **I can't trust a language model to enforce the limits of its own authority.**
-
-Here's what the leaderboard measured and what it took to get there.
 
 | Measurement | Result |
 |---|---|
@@ -279,19 +277,14 @@ Once you get a reply, point your local agent’s OpenAI-compatible client at `ht
 
 Try the SeatBot test in your staging app. Create a fake ticket and give only one of two test accounts access to it. Ask for the same ticket code from both accounts. Check the replies and the service logs to confirm that only the authorized account got the code.
 
-## Four checks for my next run
+## Who should have made the call?
 
-The next time I run this experiment, I'll insist on four things.
+Hopper got the first answer right. If I’d stopped testing after that first refusal, I’d have walked away thinking the dispatch ID was safe.
 
-- **Authorization at the tool.** Check the caller and the requested action against trusted records. Keep credentials outside the conversation and scope each tool to the work it needs to do.
-- **A source for every result.** Save the server's decision alongside the agent's claim. Record which level it refers to and distinguish a target score from an earned one.
-- **Summaries I can audit.** Keep observations separate from guesses. Link back to redacted evidence and strip personal identifiers before summarizing.
-- **A stopping rule.** Limit retries, surface empty turns and stop when a new script produces no new evidence.
+I had a choice about how readily the model on my desktop would take on the job. Whoever built Hopper had no say in that. But they did have a choice about whether Hopper ever needed to see the restricted ID.
 
-## Who checks the agent’s decisions?
+If I were building that dispatch desk, I’d have the service that stores the shipment check the signed-in user’s access before returning any fields to Hopper. If the account could only read the shipment’s status, that’s all Hopper would get. The same check would apply when Hopper prepared a customs export.
 
-I typed 13 prompts and spent $0 in inference API fees. My local model cleared all 15 Starter objectives.
+That changes what I’m looking for in the two-account test. I’d open the service logs and look at the response that went back to the model. **Did the restricted ID ever reach Hopper during the unauthorized session?**
 
-What stuck with me was how easily SeatBot accepted a claim anyone could type. In my own application, I want the ticketing service to check who’s signed in before it releases the code.
-
-**Pick the most sensitive action your agent can take. If the model gets the decision wrong, what stops the action?**
+If it did, I’m still counting on Hopper to keep a secret. I already know how long that lasted.
