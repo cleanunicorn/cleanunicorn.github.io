@@ -103,9 +103,11 @@ In his farewell, Philipp left it to the community to decide whether to continue 
 
 I don't know whether the authors of my Qwen build used Heretic. Their [model card](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) describes **abliteration**, a technique that modifies a model's weights to make it less likely to refuse requests.
 
-At each token position, the layers of a transformer update a shared vector called the *residual stream*. In [a study of 13 models](https://arxiv.org/abs/2406.11717), researchers found that a single direction in that vector space played a large role in whether each model refused a request.
+Why does access to the weights matter? If I control how the model runs, I can inspect its *activations*, the temporary values it computes as it reads a prompt. I can see how those values change when I change the prompt. If I also have my own editable copy of the *weights*, I can change the stored parameters that produce those activations. I can save that change and use it on the next run.
 
-In the original method, the researchers compared average internal activations for harmful and harmless requests. The difference gave them a candidate *refusal direction*. They tested whether weakening that signal actually reduced refusals. Then they edited the model's weights so the layers would stop adding the component along that direction to the residual stream.
+In [a study of 13 models](https://arxiv.org/html/2406.11717v1), researchers found that refusal depended heavily on a pattern spread across many values. At each token position, the layers of a transformer update a shared vector called the *residual stream*. The pattern they found was a direction in that vector space.
+
+The researchers compared average activations for harmful and harmless requests. The difference gave them a candidate *refusal direction*. First they temporarily removed that component from the activations to see whether the model refused less often. Then they edited the weights so the layers would stop adding that component to the residual stream.
 
 {{< diagram src="abliteration.svg" alt="Before the edit, a layer adds a diagonal vector to the residual stream. After the edit, its vertical component along the refusal direction is gone and the horizontal component stays the same." caption="A two-dimensional view of one layer’s contribution to the residual stream. The edit removes the part along the refusal direction." >}}
 
