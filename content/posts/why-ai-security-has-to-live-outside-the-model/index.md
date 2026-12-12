@@ -95,7 +95,7 @@ When I saw his [farewell to the Heretic community](https://github.com/p-e-w/here
 
 The next day, November 29, [he was found dead at his home in Bhopal](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms).
 
-Police suspected suicide. When I read that [he and his wife had reportedly discussed divorce](https://dailypioneer.com/india/german-it-engineer-found-dead-in-locked-bhopal-room-suspects-marital-discord), I wondered whether the prospect of their marriage ending had weighed on him. I don't know what he was going through, or what role, if any, that conversation played in his death.
+Police suspected suicide. When I read that [he and his wife had reportedly discussed divorce](https://dailypioneer.com/india/german-it-engineer-found-dead-in-locked-bhopal-room-suspects-marital-discord), it seemed clear to me that the prospect of his marriage ending was the trigger. That was my reading of events. [The preliminary police inquiry](https://theprint.in/india/german-it-engineer-found-dead-with-throat-slit-at-bhopal-home-police-suspect-suicide/3114070/) identified it only as a possible factor.
 
 ![GitHub issue #601 titled Farewell in the archived p-e-w/heretic repository, showing the Nov 28, 2026 archive banner and Philipp Emanuel Weidmann's farewell message leaving the project in the community's hands](heretic-farewell.png)
 
