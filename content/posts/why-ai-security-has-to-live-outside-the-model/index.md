@@ -109,7 +109,7 @@ In [a study of 13 models](https://arxiv.org/html/2406.11717v1), researchers foun
 
 The researchers compared average activations for harmful and harmless requests. The difference gave them a candidate *refusal direction*. First they temporarily removed that component from the activations to see whether the model refused less often. Then they edited the weights so the layers would stop adding that component to the residual stream.
 
-{{< diagram src="abliteration.svg" alt="Before the edit, a layer adds a diagonal vector to the residual stream. After the edit, its vertical component along the refusal direction is gone and the horizontal component stays the same." caption="A two-dimensional view of one layer’s contribution to the residual stream. The edit removes the part along the refusal direction." >}}
+{{< diagram src="abliteration.svg" alt="Before and after heatmaps of a transformer layer’s weight matrix. Below, a cloud of output vectors projects onto a plane perpendicular to the orange refusal axis. The highlighted point moves straight down to the plane." caption="Each square represents a weight. Each dot represents the layer’s output for one input. The edit removes the component along the refusal direction, shown in orange. This is a simplified 3D illustration using example values." >}}
 
 One detail I like from [the paper's experiments](https://arxiv.org/html/2406.11717v1#A12.SS1) is that the edited model could still repeat a refusal word for word when asked. What changed was how readily it chose that response on its own.
 
