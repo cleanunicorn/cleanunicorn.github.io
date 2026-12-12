@@ -160,9 +160,9 @@ We already know this about people. Nobody ships the work of a single brilliant e
 
 The rest of this article is how I got to that structure, how you can get there, and what makes it fall apart.
 
-## Good, better, best
+## How I handed off code review {#good-better-best}
 
-### Good: one agent, and you
+### I reviewed every diff myself {#good-one-agent-and-you}
 
 ![Two buttons meme: a sweating man choosing between "read the whole diff yourself" and "LGTM"](read-the-diff-or-lgtm.jpg)
 
@@ -170,7 +170,7 @@ This is where everybody starts, and where I was for most of this year. One agent
 
 It works. Its ceiling is that **a model reviewing its own code is a student grading their own exam.** It makes a mistake, then confidently confirms the mistake is fine.
 
-### Better: a second agent reviews the first
+### A second agent reviewed the code {#better-a-second-agent-reviews-the-first}
 
 ![Obama awarding himself a medal, captioned "the agent reviewing" and "the code it just wrote"](agent-reviewing-its-own-code.jpg)
 
@@ -180,7 +180,7 @@ It also turned me into a clipboard. Copy the diff summary to Codex. Copy the fin
 
 The sub-agents built into these tools solve the clipboard problem. But they are the same model talking to itself, and all you see of them is a spinner and a summary.
 
-### Best: one agent runs the team, and you can watch
+### One agent coordinated the team {#best-one-agent-runs-the-team-and-you-can-watch}
 
 ![Two cats fighting, labelled "agents", above a cat sitting calmly next to a bucket of popcorn, labelled "human"](agents-fight-human-watches.jpg)
 
@@ -412,7 +412,7 @@ Do not live in the third prompt yet. I did not start with the manager, and it on
 4. **Only then add planners.** Two independent plans and a merge are worth it for work with real design choices. For a bug with one obvious home, one planner is enough.
 5. **Give the tests a sandbox.** `make branch-test` is specific to my project, but the idea is portable: one command that builds an isolated copy of the branch with its own databases, so agents can run the full suite without touching your environment or each other's.
 
-## It will not work unless
+## How I keep reviews independent {#it-will-not-work-unless}
 
 This is the best way I know to work with coding agents right now. It is also easy to build a version that looks the same and produces garbage faster. I skipped every item below once.
 
@@ -427,7 +427,7 @@ This is the best way I know to work with coding agents right now. It is also eas
 - **Never let an agent answer an approval for you, and never let it merge.** The manager relays the question and hands back a PR. "Unattended" has an asterisk, and it should.
 - **Keep it small.** At most five agents, and most of my prompts are still plain prompts. A one-line fix does not need a planner, and your weekly quota will remind you.
 
-## The short version
+## What I still do myself {#the-short-version}
 
 Everything above, in one place:
 
