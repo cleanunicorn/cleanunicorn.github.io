@@ -4,7 +4,7 @@ draft = false
 slug = "contact"
 class = "page-contact"
 lede = "Working on coding agents, local inference, or smart-contract security? Send me a repository, a technical question, or a problem you’re trying to solve. For tool feedback, use the relevant project’s repository; for collaboration, pick a channel below."
-description = "Get in touch with Daniel Luca — open-source tools and coding agents, smart-contract audits, technical diligence, investment, speaking and collaboration."
+description = "Get in touch with Daniel Luca about open-source tools and coding agents, smart-contract audits, technical diligence, investment, speaking and collaboration."
 showFullContent = true
 +++
 
@@ -12,7 +12,7 @@ showFullContent = true
 
 ## I'd love to hear from you if…
 
-### You use something I built — or want to
+### You use something I built or want to try it {#you-use-something-i-built--or-want-to}
 [Earheart](https://github.com/earheart-hq/earheart) for private, on-device dictation, [Agents Library](https://github.com/cleanunicorn/agents-library) for coding agents that open reviewable pull requests, [drove](https://github.com/cleanunicorn/drove) for running local LLMs, [Karl](https://github.com/cleanunicorn/karl) for hunting live smart-contract exploits. Bug reports, questions and "could it also do X" are all welcome.
 
 → Find the relevant repository on the [projects page](/projects/), then open an issue or discussion there.

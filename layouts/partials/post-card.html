@@ -31,7 +31,7 @@
     {{ if and (not $compact) .Params.showFullContent }}
       {{ .Content }}
     {{ else if .Description }}
-      <p>{{ .Description | markdownify }}</p>
+      <p>{{ index .CurrentSection.Params.cardDescriptions .File.ContentBaseName | default .Description | markdownify }}</p>
     {{ else }}
       {{ .Summary }}
     {{ end }}

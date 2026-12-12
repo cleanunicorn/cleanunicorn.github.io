@@ -1,4 +1,4 @@
-/* Hero terminal — turns the `~$ whoami` eyebrow into a small, real terminal.
+/* The hero terminal turns the `~$ whoami` eyebrow into a small, real terminal.
    Progressive enhancement: without JS the eyebrow stays a static prompt line.
    The prompt input appears once the whoami typewriter finishes (hero-type.js
    dispatches "hero-typed"), or after a fallback timeout.
@@ -18,7 +18,7 @@
   /* ---- A greeting for the view-source crowd -------------------------------- */
   try {
     console.log(
-      "%c~$ whoami%c\ncleanunicorn — builder, hacker, extropian." +
+      "%c~$ whoami%c\ncleanunicorn · builder, hacker, extropian." +
         "\n\nThe prompt on the homepage accepts input. `help` is a good start;" +
         "\n`ls -a` rewards the curious.\n",
       "color:#3fd68a;font-weight:bold", ""
@@ -29,14 +29,14 @@
   var FILES = {
     "about.md": [
       "# Daniel Luca (CleanUnicorn)",
-      "Builder, hacker, extropian — Bucharest, Romania.",
+      "Builder, hacker, extropian in Bucharest, Romania.",
       "Shipping software since 2008, on Ethereum since 2017.",
       "What I do: `cat work.md`.",
       "Full story: /about/  (or just type: about)",
     ],
     "work.md": [
-      "CTO @ Theralexis — since August 2026.",
-      "Technical Partner @ Eden Block — research-driven diligence.",
+      "CTO @ Theralexis since August 2026.",
+      "Technical Partner @ Eden Block · research-driven diligence.",
       "Open-source projects: `cat projects.md`.",
       "Security: smart-contract audits via Akira Tech.",
       "Audited Uniswap, Aave, Filecoin, Polygon @ ConsenSys.",
@@ -44,13 +44,13 @@
       "Details: /work/  (or just type: work)",
     ],
     "projects.md": [
-      "Earheart — talk to your coding agents. Local STT + cleanup, pastes anywhere.",
-      "drove — local models on demand behind one OpenAI-compatible endpoint.",
-      "Agents Library — coding agents that open reviewable PRs.",
-      "Power Mode — particles, typing combos and agent-reply effects for bb.",
-      "Chief of Staff — move GitHub issues through visual agent workflows in bb.",
-      "dispatch — orchestrate coding agents from Slack.",
-      "Quill — transcribe audio, YouTube and podcasts locally.",
+      "Earheart transcribes speech, cleans it up locally and pastes it into any app.",
+      "drove runs local models on demand behind one OpenAI-compatible endpoint.",
+      "Agents Library provides coding agents that open reviewable PRs.",
+      "Power Mode adds particles, typing combos and agent-reply effects to bb.",
+      "Chief of Staff moves GitHub issues through visual agent workflows in bb.",
+      "dispatch orchestrates coding agents from Slack.",
+      "Quill transcribes audio, YouTube and podcasts locally.",
       "Why they're cool: /projects/  (or just type: projects)",
       "Everything else I've shipped: /about/#projects",
     ],
@@ -58,13 +58,13 @@
       "Fastest: DM @cleanunicorn on X, or book 30 min (type: book).",
       "Everything else: /contact/",
     ],
-    "cv.pdf": null, // binary — handled specially by `cat`
+    "cv.pdf": null, // binary, handled specially by `cat`
     ".plan": [
       "secure the protocols.",
       "back the builders.",
       "ship the tools.",
     ],
-    // base64 (ASCII payload — atob is Latin-1 only) so the flag doesn't show
+    // base64 (ASCII payload because atob is Latin-1 only) so the flag doesn't show
     // up in a casual Ctrl+F of the source
     ".flag": ["ZmxhZ3t5MHVfcjM0ZF90aDNfczB1cmMzfSAtLSBETSBtZSB0aGlzIG9uIFg6IEBjbGVhbnVuaWNvcm4="],
   };
@@ -92,11 +92,11 @@
         "  cv         open the CV (pdf)",
         "  ls · cat · pwd · clear · exit",
         "this is a security researcher's",
-        "site — assume hidden surface.",
+        "site. Try looking around.",
       ];
     },
     whoami: function () {
-      return ["daniel — cleanunicorn. you, I don't know yet: type `contact`."];
+      return ["daniel (cleanunicorn). I don't know you yet. Try `contact`."];
     },
     pwd: function () {
       return ["/home/daniel"];
@@ -113,12 +113,12 @@
     },
     cat: function (args) {
       var name = args[0];
-      if (!name) return ["usage: cat <file> — try `ls`"];
+      if (!name) return ["usage: cat <file> (try `ls`)"];
       if (name === "cv.pdf") {
         go("/cv.pdf", true);
-        return ["cv.pdf: binary file — opening the rendered copy…"];
+        return ["cv.pdf: binary file. Opening the rendered copy…"];
       }
-      if (name.replace(/\/$/, "") === "posts") return ["cat: posts/: Is a directory — type `posts`"];
+      if (name.replace(/\/$/, "") === "posts") return ["cat: posts/: Is a directory. Type `posts`."];
       if (name === ".flag") {
         try { return [window.atob(FILES[".flag"][0])]; }
         catch (e) { return [FILES[".flag"][0]]; }
@@ -140,9 +140,9 @@
     contact: function () { go("/contact/"); return ["→ /contact/"]; },
     cv: function () { go("/cv.pdf", true); return ["opening cv.pdf…"]; },
     book: function () {
-      if (!BOOK_URL) return ["calendar unavailable — try `contact`."];
+      if (!BOOK_URL) return ["calendar unavailable. Try `contact`."];
       go(BOOK_URL, true);
-      return ["opening the calendar — see you soon."];
+      return ["opening the calendar. See you soon."];
     },
     sudo: function () {
       return [
@@ -152,7 +152,7 @@
     },
     rm: function (args) {
       if (args.join(" ").indexOf("-rf") !== -1) {
-        return ["rm: permission denied — this system has been audited."];
+        return ["rm: permission denied. This system has been audited."];
       }
       return ["rm: read-only filesystem"];
     },
@@ -190,7 +190,7 @@
   term.innerHTML =
     '<div class="term__out" role="log" aria-live="polite"></div>' +
     '<form class="term__form">' +
-    '<label class="sr-only" for="term-in">Terminal — type help and press enter</label>' +
+    '<label class="sr-only" for="term-in">Terminal. Type help and press Enter.</label>' +
     '<span class="term__ps1" aria-hidden="true">~$</span>' +
     '<input id="term-in" class="term__in" autocomplete="off" autocapitalize="none" ' +
     'autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder=\'try "help"\'>' +
@@ -227,7 +227,7 @@
       } else if (COMMANDS[name]) {
         COMMANDS[name](args).forEach(function (l) { print(l); });
       } else {
-        print("zsh: command not found: " + name + " — try `help`", "term__line--err");
+        print("zsh: command not found: " + name + ". Try `help`.", "term__line--err");
       }
     }
     // Trim scrollback and keep the latest output in view.
@@ -261,7 +261,7 @@
     if (revealed) return;
     revealed = true;
     eyebrow.appendChild(term);
-    // Hide the decorative block cursor — the input carries the caret now.
+    // Hide the decorative block cursor because the input carries the caret now.
     var cursor = eyebrow.querySelector(".poster__cursor");
     if (cursor) cursor.remove();
     eyebrow.classList.add("poster__eyebrow--term");

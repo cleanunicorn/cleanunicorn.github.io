@@ -92,11 +92,11 @@ HUMANS_ROLE = re.compile(r"^\s*Role:\s*(.+?)\s*$", re.MULTILINE)
 OG_SUB_TEXT = re.compile(r'^\s*sub_text\s*=\s*"(?!")((?:[^"\\\n]|\\.)*)"\s*$', re.MULTILINE)
 LLMS_SUMMARY = re.compile(r"^>\s*(.+?)\s*$", re.MULTILINE)
 # The hero terminal's identity strings. Each is a one-line literal in a fixed
-# position: the console greeting after `cleanunicorn — `, and the first entry
+# position: the console greeting after `cleanunicorn · `, and the first entry
 # of the about.md / work.md arrays that is not a markdown heading. A reworded
 # anchor makes the value go missing, which the presence rule reports, so the
 # guard never silently stops looking.
-TERMINAL_GREETING = re.compile(r'"%c~\$ whoami%c\\ncleanunicorn — ([^"]*?)\.?"')
+TERMINAL_GREETING = re.compile(r'"%c~\$ whoami%c\\ncleanunicorn · ([^"]*?)\.?"')
 TERMINAL_ARRAY = '"%s": ['
 TERMINAL_STRING = re.compile(r'^\s*"([^"]*)",?\s*$', re.MULTILINE)
 FRONT_MATTER = re.compile(r"\A\+\+\+\s*\n(.*?)\n\+\+\+\s*\n", re.DOTALL)
@@ -172,7 +172,7 @@ _FIXTURE_LLMS = (
     "> Builder.\n\n## What he builds\n\n"
     "- [drove](https://example.test/drove): local LLM infrastructure.\n\n"
     "## Roles\n\n"
-    "- Founder, Akira Tech \u2014 October 2020 to present.\n\n## Pages\n"
+    "- Founder, Akira Tech (October 2020 to present).\n\n## Pages\n"
 )
 _FIXTURE_ABOUT = "### [drove](https://example.test/drove)\nLocal LLM infrastructure.\n"
 _FIXTURE_WORK = "## Founder, Akira Tech\n\n*October 2020 \u2013 Present*\n\nFounded it.\n"

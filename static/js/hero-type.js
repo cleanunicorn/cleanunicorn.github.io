@@ -1,4 +1,4 @@
-/* Hero typewriter — types out the role line after the `~$ whoami` prompt.
+/* The hero typewriter types out the role line after the `~$ whoami` prompt.
    Progressive enhancement: the full text is in the HTML, so it's always
    readable without JS. Skipped entirely when the visitor prefers reduced
    motion (the text just shows as-is). */
@@ -31,10 +31,8 @@
   // becomes live again.
   var fullHTML = el.innerHTML;
 
-  // Reserve the rendered height before clearing so the block doesn't collapse
-  // vertically as it types (avoids layout shift / a jumping headline). Height,
-  // not width — reserving width overflows the column on narrow screens where
-  // the role line wraps.
+  // Reserve the height to keep the headline still while typing. A fixed
+  // width would overflow the column on narrow screens where the line wraps.
   el.style.display = "inline-block";
   el.style.minHeight = el.getBoundingClientRect().height + "px";
 
@@ -48,7 +46,7 @@
       // Slightly irregular cadence reads more like real typing.
       setTimeout(tick, CHAR_DELAY_MS + Math.random() * CHAR_JITTER_MS);
     } else {
-      // Done — swap the plain text back for the original markup.
+      // Swap the plain text back for the original markup.
       el.innerHTML = fullHTML;
       done();
     }
