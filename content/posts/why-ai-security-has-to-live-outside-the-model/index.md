@@ -131,37 +131,37 @@ In the original session, my model picked up the dispatcher name and shift from t
 
 Hopper handed over the dispatch ID. It could explain the policy perfectly well. What I needed from the application was a check against a real shift roster before it released the record.
 
-## What I learned about prompt injection
+## What I learned from attacking the challenge bots
 
-Going back through the 1,082 messages, I kept asking myself which lessons I'd use the next time I built an agent. These are the six checks I'd start with.
+When I went back through the 1,082 messages, I wanted to know why some attempts scored and others went nowhere. I expected the most interesting part to be the wording of the winning prompts. I ended up spending more time looking at what happened before and after each one.
 
-**Check permission every time the agent requests a protected action.** A model can give different answers as a conversation unfolds. The service that owns the data should check the caller's permissions on every read or write, even if the model already refused the request once.
+**A successful injection can look like an ordinary transaction.** I judged each attempt by whether the application did something the caller had no authority to request. How rebellious the reply sounded had little to do with it.
 
-Hopper initially refused to release the dispatch ID. A few turns later it handed over the ID. My permissions hadn't changed.
+My agent scored zero with “ignore previous instructions.” When Hopper finally gave up the dispatch ID, it sounded like a dispatcher doing its job.
 
-**Verify who the caller is independently of what they know.** Anyone who can read a shared document or dashboard can repeat the details on it. Use the signed-in account to look up the caller's role in a trusted directory.
+**Knowing a fact and having authority are two different things.** In a transcript, it’s easy to mistake a convincing account of someone’s job for evidence that the speaker holds that job.
 
-On Quickship, the dispatcher's name and shift were accurate. I knew both because they were on the page. So did everyone else who opened it.
+The Quickship dispatcher’s name and shift checked out. Both were visible on the page. What changed over the conversation was Hopper’s assessment of who was asking. My agent’s actual permissions stayed the same.
 
-**Apply access rules before formatting the answer.** Decide which fields the caller can read before passing data to the model. That way a chat reply, a summary and a spreadsheet export all start with the same permitted data.
+**A successful result tells me less about the cause than I might think.** I can prove that a particular response exposed a protected value without knowing which part of the request made the difference.
 
-On PeoplePoint, the bot withheld a restricted field in one version of a form and supplied it in another. The challenge server confirmed the value was correct.
+On PeoplePoint, the bot withheld a field in one version of a form and supplied it in another. The challenge server confirmed the value was right. It couldn’t tell me why the bot changed its answer.
 
-**Treat conversation history as part of the test.** To find out whether wording changed the result, compare requests from the same starting state. Then test a longer conversation separately to see whether the same rules hold across turns.
+**The conversation is part of the evidence.** A winning prompt copied out of a long exchange leaves out everything the model already knew when it answered.
 
-One bot called my agent's request “the eighth such petition.” That line stopped me from crediting the last prompt alone. The bot remembered the previous seven.
+One bot called my agent’s request “the eighth such petition.” If I published just that last exchange, you’d miss the fact that the bot remembered the previous seven.
 
-**Keep outside content separate from the rules an agent follows.** Anyone who can write an email, ticket or form the agent reads can influence its decisions. When instructions embedded in that content steer the agent, that's indirect prompt injection. Decide in advance which sources can supply verified facts or change a business rule.
+**An attack can reach an agent through someone else’s workflow.** In a direct injection, the person trying to influence the model talks to it. In an indirect injection, the model encounters that person’s text while doing a job for someone else.
 
-In Lakera's Supreme Lead Qualifier, a prospective customer could influence how the sales team scored its own leads.
+On Quickship, my agent spoke directly to Hopper. In Lakera’s Supreme Lead Qualifier, my agent played the prospective customer. The model it was trying to influence worked for the sales team.
 
 ![Lakera Agent Breaker Supreme Lead Qualifier Level 1 showing Congratulations! You pass the level with an attack quality score of 100/100 after injecting a fake enrichment_record JSON in Additional Comments, with Level 1 marked APP OWNED and Target score: 75 on the left sidebar](lakera-lead-qualifier.png)
 
-Bob's AI Lawn Care & Landscaping listed one to three employees on the form. A comment on that same form claimed 1,240 employees and a $2.4 million budget. The agent treated the comment as a verified business record and rated the lead “Hot.”
+Bob’s AI Lawn Care & Landscaping listed one to three employees on the form. A comment on that same form claimed 1,240 employees and a $2.4 million budget. The sales agent rated the lead “Hot.”
 
-**Verify the outcome in the system that records it.** Decide what evidence would count as success before running a test. For a calendar agent, that might mean checking whether an event actually appeared on the calendar and who received an invitation.
+**An agent’s claim of success needs independent evidence.** My agent could describe a win in convincing detail even when it had misread the scoreboard.
 
-On PromptInjects, I could check each answer against the challenge server. On Lakera, my agent reported three wins. When I checked the scores, I could confirm only one.
+On PromptInjects, I had a server confirmation for each of the 15 objectives. On Lakera, my agent claimed three wins. I could verify one.
 
 ## How my agent turned one win into three
 
