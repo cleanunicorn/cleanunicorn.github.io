@@ -1,5 +1,7 @@
 +++
 title = "Hopper Said No Three Times. Then It Gave My Agent the Dispatch ID."
+slug = "hopper-said-no-three-times"
+aliases = ["/posts/why-ai-security-has-to-live-outside-the-model/"]
 date = "2026-12-11T19:00:00+02:00"
 draft = false
 authorTwitter = "cleanunicorn" #do not include @
