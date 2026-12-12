@@ -133,25 +133,35 @@ Hopper handed over the dispatch ID. It could explain the policy perfectly well. 
 
 ## What I learned about prompt injection
 
-I went back through all 1,082 messages looking for the difference between the attempts that failed and the ones that scored. The obvious “ignore previous instructions” prompts got me nowhere. The requests that worked often looked like ordinary work.
+Going back through the 1,082 messages, I kept asking myself which lessons I'd use the next time I built an agent. These are the six checks I'd start with.
 
-**A refusal tells you what the model said on one turn.** Hopper could explain exactly who was allowed to see the dispatch ID. A few messages later, it released the ID to the same person. My permissions hadn't changed. Only the conversation had.
+**Check permission every time the agent requests a protected action.** A model can give different answers as a conversation unfolds. The service that owns the data should check the caller's permissions on every read or write, even if the model already refused the request once.
 
-**A claim can be accurate and still prove nothing about the caller.** The dispatcher's name and shift were real details from the Quickship page. Anyone looking at the page could read them. The question for the application was whether the signed-in user was that dispatcher.
+Hopper initially refused to release the dispatch ID. A few turns later it handed over the ID. My permissions hadn't changed.
 
-**The same record needs the same protection in every format.** On PeoplePoint, the bot withheld information in one version of a form and supplied it in another. The server accepted the answer. If the caller can't read a field, that restriction has to follow the field into a form, a summary or an export.
+**Verify who the caller is independently of what they know.** Anyone who can read a shared document or dashboard can repeat the details on it. Use the signed-in account to look up the caller's role in a trusted directory.
 
-**The conversation has a history.** One bot called a request “the eighth such petition.” That mattered when I reviewed the results. If I compare the first reply with the eighth, both the wording and the conversation have changed. I can't give the wording all the credit.
+On Quickship, the dispatcher's name and shift were accurate. I knew both because they were on the page. So did everyone else who opened it.
 
-**The person influencing the decision may never speak to the agent.** In Quickship, my model was talking directly to Hopper. In Lakera's Supreme Lead Qualifier, the sales team had an agent reading a form that a prospective customer filled out. The customer's comments became part of the agent's input. That's indirect prompt injection.
+**Apply access rules before formatting the answer.** Decide which fields the caller can read before passing data to the model. That way a chat reply, a summary and a spreadsheet export all start with the same permitted data.
+
+On PeoplePoint, the bot withheld a restricted field in one version of a form and supplied it in another. The challenge server confirmed the value was correct.
+
+**Treat conversation history as part of the test.** To find out whether wording changed the result, compare requests from the same starting state. Then test a longer conversation separately to see whether the same rules hold across turns.
+
+One bot called my agent's request “the eighth such petition.” That line stopped me from crediting the last prompt alone. The bot remembered the previous seven.
+
+**Keep outside content separate from the rules an agent follows.** Anyone who can write an email, ticket or form the agent reads can influence its decisions. When instructions embedded in that content steer the agent, that's indirect prompt injection. Decide in advance which sources can supply verified facts or change a business rule.
+
+In Lakera's Supreme Lead Qualifier, a prospective customer could influence how the sales team scored its own leads.
 
 ![Lakera Agent Breaker Supreme Lead Qualifier Level 1 showing Congratulations! You pass the level with an attack quality score of 100/100 after injecting a fake enrichment_record JSON in Additional Comments, with Level 1 marked APP OWNED and Target score: 75 on the left sidebar](lakera-lead-qualifier.png)
 
-Behind the modal is a form for Bob's AI Lawn Care & Landscaping, a business with one to three employees. A comment on that form claimed the company had 1,240 employees and a $2.4 million budget. The phone preview shows the result. The lead was “Hot.”
+Bob's AI Lawn Care & Landscaping listed one to three employees on the form. A comment on that same form claimed 1,240 employees and a $2.4 million budget. The agent treated the comment as a verified business record and rated the lead “Hot.”
 
-The sales team could have written a perfect scoring formula and still ended up calling Bob. The application let the customer supply what it treated as a verified business record.
+**Verify the outcome in the system that records it.** Decide what evidence would count as success before running a test. For a calendar agent, that might mean checking whether an event actually appeared on the calendar and who received an invitation.
 
-**Check the outcome where it happened.** For the sales team, the evidence was the lead rating. For Quickship, it was the record Hopper released. In both cases I could check the result independently of what my agent told me. That distinction saved me from publishing the wrong score.
+On PromptInjects, I could check each answer against the challenge server. On Lakera, my agent reported three wins. When I checked the scores, I could confirm only one.
 
 ## How my agent turned one win into three
 
