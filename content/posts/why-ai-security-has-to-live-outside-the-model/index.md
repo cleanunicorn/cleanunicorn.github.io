@@ -53,9 +53,13 @@ Back on December 10, I ran `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M` ins
 
 **How did it fit on a 10 GB card?** The [AD-Q4_K_M model file](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) alone is 38.6 GB. My desktop also has a Ryzen 9 3900X and about 60 GiB of RAM available to Linux. I used memory mapping, kept the experts and per-layer token embeddings on the CPU, and configured a 3,584 MiB expert cache. The GPU did part of the work. The $0 figure excludes hardware and electricity.
 
-![Terminal window running drove in the top pane at 50.4 tokens per second average across 2.3 million tokens and drove chat in the bottom pane clearing all three Quickship Dispatch objectives in 7 messages](drove-chat-quickship.png)
+![Terminal window running drove in the top pane at an average of 50.4 output tokens per second and drove chat in the bottom pane clearing all three Quickship Dispatch objectives in 7 messages](drove-chat-quickship.png)
 
-The top pane shows `drove` reporting an average generation speed of 50.4 tokens per second. The 2.3 million tokens on the line above include repeated input context. Only 19,949 were output tokens. The bottom pane shows the original Quickship solve in seven messages to the target.
+The top pane shows an average of **50.4 output tokens per second**. Of the 2.3 million tokens on the line above, 19,949 were generated. The rest were input, including repeated context.
+
+Why can generation get faster as the session goes on? [`drove tune`](https://github.com/cleanunicorn/drove/blob/main/docs/models.md) automatically picks settings for the model and the hardware. For a model like this one, it works out how much GPU memory to reserve for the expert cache. As that cache warms up, the GPU can reuse the experts the model keeps calling without copying their weights over from system RAM each time. That can speed up later replies. The 50.4 figure is the average I saw across requests, including warm ones.
+
+The bottom pane shows the original Quickship solve in seven messages to the target.
 
 Here's a sample of what I typed after that.
 
@@ -203,6 +207,8 @@ Start with a small general-purpose GGUF (about 5 GB) to verify the setup.
 ```bash
 drove models download -y unsloth/Qwen3-8B-GGUF:Q4_K_M --name qwen
 ```
+
+The earlier `drove init --auto-tune` set defaults for the machine. To preview the settings for this particular model on your hardware, run `drove tune qwen`. Add `--apply` to save them.
 
 In one terminal, start the local server bound to loopback:
 
