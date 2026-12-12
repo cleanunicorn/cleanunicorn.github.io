@@ -5,7 +5,7 @@
 {{ $projects := $.Site.Data.projects }}
 <article class="post {{ with .Params.class }}{{ . }}{{ end }}">
   <header class="page-head">
-    <span class="section-kicker" aria-hidden="true">02 // Open-Source Catalog</span>
+    <span class="section-kicker" aria-hidden="true">Open-Source Catalog</span>
     <h1 class="page-title">{{ .Title | markdownify }}</h1>
     {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
   </header>
@@ -16,9 +16,8 @@
       <span>Jump to spec ↓</span>
     </div>
     <ul>
-      {{ range $i, $proj := $projects.featured }}
+      {{ range $projects.featured }}
         <li>
-          <span class="projects-toc__idx" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
           <a href="#{{ .slug }}">{{ .name }}</a><span class="projects-toc__tag">{{ .tagline }}</span>
         </li>
       {{ end }}
@@ -26,10 +25,10 @@
   </nav>
 
   <div class="post-content">
-    {{ range $i, $proj := $projects.featured }}
+    {{ range $projects.featured }}
       <section class="project" id="{{ .slug }}" aria-labelledby="{{ .slug }}-title">
         <header class="project__head">
-          <span class="project__index" aria-hidden="true">SPEC {{ printf "%02d" (add $i 1) }} // {{ upper .slug }}</span>
+          <span class="project__slug" aria-hidden="true">{{ upper .slug }}</span>
           <h2 class="project__name" id="{{ .slug }}-title">
             <a href="{{ .repo }}" target="_blank" rel="noopener">{{ .name }}</a>
             <a href="#{{ .slug }}" class="hanchor" aria-label="Link to this section">#</a>

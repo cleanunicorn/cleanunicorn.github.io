@@ -4,9 +4,9 @@
     <header class="page-head{{ if eq $section "posts" }} page-head--row{{ end }}">
       <div class="page-head__main">
         {{- if eq $section "about" -}}
-          <span class="section-kicker" aria-hidden="true">01 // Profile &amp; Output</span>
+          <span class="section-kicker" aria-hidden="true">Profile &amp; Output</span>
         {{- else if eq $section "posts" -}}
-          <span class="section-kicker" aria-hidden="true">04 // Essays &amp; Research</span>
+          <span class="section-kicker" aria-hidden="true">Essays &amp; Research</span>
         {{- end -}}
         <h1 class="page-title">{{ .Title }}</h1>
         {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}

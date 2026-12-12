@@ -107,6 +107,10 @@ test("mobile disclosure and desktop navigation work in Chromium", { timeout: 300
     assert.equal(await desktop.locator(".navigation-menu--mobile").isVisible(), false);
     const desktopLinks = desktop.locator(".navigation-menu:not(.navigation-menu--mobile) a");
     assert.deepEqual(await desktopLinks.allTextContents(), expected);
+    // CSS counters are visible in the menu but absent from textContent.
+    const prefixes = await desktopLinks.evaluateAll(links =>
+      links.map(link => getComputedStyle(link, "::before").content));
+    for (const prefix of prefixes) assert.doesNotMatch(prefix, /\d|counter\(/);
     await desktopLinks.first().focus();
     const desktopFocused = [await desktop.evaluate(() => document.activeElement.textContent.trim())];
     for (let i = 1; i < expected.length; i++) {

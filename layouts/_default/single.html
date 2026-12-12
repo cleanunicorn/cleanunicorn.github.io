@@ -17,9 +17,9 @@
         {{- end -}}
       </div>
     {{- else if eq .Params.class "page-work" }}
-      <span class="section-kicker" aria-hidden="true">03 // Career &amp; Audits</span>
+      <span class="section-kicker" aria-hidden="true">Career &amp; Audits</span>
     {{- else if eq .Params.class "page-contact" }}
-      <span class="section-kicker" aria-hidden="true">05 // Channels &amp; Collaboration</span>
+      <span class="section-kicker" aria-hidden="true">Channels &amp; Collaboration</span>
     {{- end }}
     <h1 class="page-title">{{ .Title | markdownify }}</h1>
     {{ with .Params.lede }}<p class="page-lede">{{ . | markdownify }}</p>{{ end }}
