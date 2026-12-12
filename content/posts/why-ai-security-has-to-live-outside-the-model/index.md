@@ -89,11 +89,17 @@ My evening depended on both of those assumptions failing.
 
 ### What the local model would do
 
-Philipp Emanuel Weidmann ([`p-e-w`](https://github.com/p-e-w)) built [Heretic](https://github.com/p-e-w/heretic), a tool that makes it easier to reduce refusals in open-weight models. On November 28 he archived the repository and [asked the community to carry it forward](https://github.com/p-e-w/heretic/issues/601).
+Philipp Emanuel Weidmann ([`p-e-w`](https://github.com/p-e-w)) built [Heretic](https://github.com/p-e-w/heretic), a tool that makes it easier to reduce refusals in open-weight models.
+
+When I saw his [farewell to the Heretic community](https://github.com/p-e-w/heretic/issues/601) on November 28, I kept wondering why he was stepping away. I thought he might be joining a new company. I looked for an announcement and couldn't find one.
+
+The next day, November 29, [he was found dead at his home in Bhopal](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms).
 
 ![GitHub issue #601 titled Farewell in the archived p-e-w/heretic repository, showing the Nov 28, 2026 archive banner and Philipp Emanuel Weidmann's farewell message leaving the project in the community's hands](heretic-farewell.png)
 
-I'm a contributor to [the community fork](https://github.com/Vinay-Umrethe/heretic). I don't know whether the authors of my Qwen build used Heretic. Their model card describes abliteration, a technique that changes the weights to reduce the tendency to refuse requests.
+In his farewell, Philipp left it to the community to decide whether to continue Heretic. I'm now one of the contributors to [the community fork](https://github.com/Vinay-Umrethe/heretic).
+
+I don't know whether the authors of my Qwen build used Heretic. Their model card describes abliteration, a technique that changes the weights to reduce the tendency to refuse requests.
 
 The practical point is simple. **Whoever sends requests to your service gets to choose their own model.** You have no control over what it will agree to do.
 
