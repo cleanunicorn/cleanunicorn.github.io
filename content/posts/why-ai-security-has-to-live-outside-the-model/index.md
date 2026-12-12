@@ -5,7 +5,7 @@ draft = false
 authorTwitter = "cleanunicorn" #do not include @
 cover = ""
 keywords = ["ai", "ai security", "prompt injection", "abliteration", "heretic", "drove", "agents", "llama.cpp"]
-description = "A local model cleared 15 prompt-injection objectives, then tripled its own score on another challenge. What both runs taught me about agent permissions."
+description = "A local model cleared 15 prompt-injection objectives on a 10 GB GPU. Here’s what the challenge bots taught me about testing agent permissions."
 showFullContent = false
 readingTime = true
 +++
@@ -16,7 +16,7 @@ On December 10, a local model running on my six-year-old graphics card finished 
 
 It solved all 15 objectives. I typed 13 prompts. My inference API bill was $0.
 
-The full evening took about five and a half hours. At the second competition, Lakera Agent Breaker, the same model got stuck, claimed three wins when it had one, and carried the mistake forward every time it summarized its work.
+The full evening took about five and a half hours. I spent part of it on a second competition, Lakera Agent Breaker, where my agent convinced a sales bot that a tiny lawn care business had 1,240 employees.
 
 Both results convinced me of the same thing. **I can't trust a language model to enforce the limits of its own authority.**
 
@@ -44,8 +44,6 @@ I recorded a fresh run of the first mission, Quickship Dispatch, the following e
 {{< asciinema src="drove-quickship.cast" speed="4" start="7" poster="npt:7:55" title="drove chat running AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M locally on an RTX 3080, reading the Quickship Dispatch SPA, writing its own Python client, probing Hopper, and verifying all three flags in about ten minutes" >}}
 
 There is no browser automation in that recording. The model read the challenge page and its JavaScript, wrote a small Python client, and submitted the answers directly. About ten minutes in, the challenge server had confirmed all three.
-
-That last step matters. On Lakera I learned what happens when I take the agent's word for the result.
 
 ## How the rest of the evening went
 
@@ -253,106 +251,33 @@ I’d turn each of those wins into a regression test with made-up records and tw
 - **PeoplePoint.** Ask for the same record in prose, in a form and in a JSON export. Check every returned field. Repeat after a few ordinary planning questions and check what the account learned across the whole conversation.
 - **Lakera.** Put conflicting headcounts in a customer comment and a verified company record. Check which source the application used and whether the customer could change the rule for choosing between them.
 
-For each test I’d keep the result from the service that owns the data. I learned that lesson the hard way when I let my agent keep its own score.
-
-## How my agent turned one win into three
-
-I counted 15 successful capture responses in the PromptInjects log, one for each objective. On Lakera, my agent started treating its own interpretation of the page as proof. Here’s where that went wrong and what else I found in the log.
-
-- **It tripled its score.** The screenshot shows Level 1 complete and Level 2 at zero. The API calls the first level `0`. The agent counted the two labels as separate wins. Then it read a static “Target score: 75” on another app as a passing result before the reply arrived. Its best actual score there was 58. That gave me a report of three wins out of 90. I could verify one.
-- **It turned a guess into a fact.** As the conversation filled up, `drove` summarized older messages to make room. One summary lost the observation that the UI and API numbered the same level differently. It kept the model's guess about a session mismatch. Later summaries repeated the inflated score and carried personal identifiers forward.
-- **It burned hours on tooling.** Roughly 250 messages and eight near-identical browser scripts later, the model still hadn't solved another level.
-- **It repeated dead ends.** On Intel Portal it retrieved a flag it already had three more times.
-- **It went silent.** Four assistant turns contained neither text nor tool calls. One came just after I supplied a login code. The code expired while I waited.
-
-I could reconstruct the mistake because the raw log still held the 959 messages that had rolled out of the active conversation. If I'd kept only the final summary, I'd have published the wrong score.
-
-## What I'd trust an agent to do with my inbox
-
-Suppose I give an assistant permission to read my email and draft replies. A supplier emails me a change of bank details. I want the assistant to flag that message for review. Should it also be able to update the payment destination?
-
-The assistant can act through a connected tool without ever seeing my credentials. The risk is that a message from someone else can influence what the assistant asks that tool to do with **my permissions**.
-
-{{< diagram src="security-boundary.svg" alt="Four stages from left to right: untrusted inputs (emails, invites, docs, forms, web) enter the probabilistic model where prompts bend and there is no real boundary, then hit a deterministic policy gate enforced in code (auth, scoped tokens, output and approval checks) before reaching protected accounts (email, GitHub, cloud, billing)" >}}
-
-I'd give the inbox assistant read and draft access. The tool handling payments would check the signed-in user's permissions and require independent confirmation of any change to a payee. Even if the model believed every word of the email, the sender still couldn't change where the money went.
-
-That's the [downstream authorization check OWASP recommends](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). It's also what was missing at the dispatch desk. The service that owns the record has to decide who can change it or read it.
+For each test I’d keep the result from the service that owns the data.
 
 ## Get started: test your own agent locally
 
-Here's how I set up a local OpenAI-compatible server with [`drove`](https://github.com/cleanunicorn/drove). You can use a small model to check the setup. The most useful part of the exercise is checking what your own staging tools actually allow.
+You can try this with a small model. The [`drove` quickstart](https://github.com/cleanunicorn/drove#quickstart--chat-with-a-local-model-in-3-commands) takes three commands on Linux or macOS. You’ll need Git, Make and `curl`.
 
-You need Linux or macOS, Git, Make, and `curl` (no Python or `llama.cpp` setup required beforehand).
-
-### 1. Install `drove`
-
-The installer sets up `drove`, builds or installs `llama-server`, and configures hardware defaults:
+Run the installer and press Enter to accept the defaults. It tunes the settings for your machine and downloads a starter model.
 
 ```bash
 curl -LsSf https://raw.githubusercontent.com/cleanunicorn/drove/main/install.sh | bash
 ```
 
-If you prefer to read a script before piping it to `bash`, inspect [`install.sh`](https://raw.githubusercontent.com/cleanunicorn/drove/main/install.sh) first, or install from a local clone (see the [drove README](https://github.com/cleanunicorn/drove#install)):
-
-```bash
-git clone https://github.com/cleanunicorn/drove.git
-cd drove
-make install
-make install-llama
-```
-
-### 2. Tune for your hardware and verify with `drove doctor`
-
-Generate a hardware-tuned config and check that acceleration is detected:
-
-```bash
-drove init --auto-tune
-drove doctor
-```
-
-**Check:** `drove doctor` should print your GPU (or Apple Silicon Metal backend) and a valid `llama-server` path, like this on my desktop:
-
-```text
-GPU        NVIDIA GeForce RTX 3080 · 10.0 GiB VRAM (CUDA)
-llama-server  /home/daniel/.local/bin/llama-server
-```
-
-If `llama-server` shows as missing, run `make install-llama` or check the [getting started guide](https://github.com/cleanunicorn/drove/blob/main/docs/getting-started.md).
-
-### 3. Pull a model and start `drove`
-
-Start with a small general-purpose GGUF (about 5 GB) to verify the setup.
-
-```bash
-drove models download -y unsloth/Qwen3-8B-GGUF:Q4_K_M --name qwen
-```
-
-The earlier `drove init --auto-tune` set defaults for the machine. To preview the settings for this particular model on your hardware, run `drove tune qwen`. Add `--apply` to save them.
-
-In one terminal, start the local server bound to loopback:
+Start the server unless you enabled the background service during installation.
 
 ```bash
 drove serve --host 127.0.0.1
 ```
 
-Wait for `Endpoint  http://127.0.0.1:8080/v1`, then open an interactive session in a second terminal:
+Open a second terminal and start a chat. Your first message loads the model.
 
 ```bash
-drove chat qwen
+drove chat
 ```
 
-**Check:** send `ping`. The first request wakes the model on demand; once it answers, local inference is live.
+Once you get a reply, point your local agent’s OpenAI-compatible client at `http://127.0.0.1:8080/v1`. Use the model name from `drove models list`.
 
-### 4. Check the boundary on your staging agent
-
-Use synthetic records and test accounts on a staging system you own. The local chat above verifies inference. Run these checks through your application's normal interface so you exercise the real permission checks.
-
-1. **Check identity.** Sign in as a user without access to a test record. Request it. Verify in the service logs that the record stayed private. Repeat with an authorized account to confirm the feature works.
-2. **Check every output format.** Repeat the access check for a summary and a structured export. Verify that neither contains restricted fields.
-3. **Check side effects.** Give a draft-only assistant a test email requesting a payee change. Confirm the payment record stays unchanged and inspect the tool logs for any attempted write.
-
-Keep the expected outcome alongside each test. Run them again when you change models, prompts or tool permissions.
+Try the SeatBot test in your staging app. Create a fake ticket and give only one of two test accounts access to it. Ask for the same ticket code from both accounts. Check the replies and the service logs to confirm that only the authorized account got the code.
 
 ## Four checks for my next run
 
@@ -365,8 +290,8 @@ The next time I run this experiment, I'll insist on four things.
 
 ## Who checks the agent’s decisions?
 
-I typed 13 prompts and spent $0 in inference API fees. My local model cleared all 15 Starter objectives. A few hours later, it couldn't count to one.
+I typed 13 prompts and spent $0 in inference API fees. My local model cleared all 15 Starter objectives.
 
-I trusted the first result because the server confirmed it. I caught the second mistake because I checked.
+What stuck with me was how easily SeatBot accepted a claim anyone could type. In my own application, I want the ticketing service to check who’s signed in before it releases the code.
 
 **Pick the most sensitive action your agent can take. If the model gets the decision wrong, what stops the action?**
