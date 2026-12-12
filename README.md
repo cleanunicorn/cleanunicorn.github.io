@@ -26,6 +26,10 @@ git clone --recurse-submodules https://github.com/cleanunicorn/cleanunicorn.gith
 make submodules
 ```
 
+## Writing and revising articles
+
+Follow the [article writing guide](docs/writing-articles.md) for new posts and edits to existing ones. Keep planning labels out of the published text. Check that the table of contents tells readers what each section covers, then refresh the [narration](#article-audio).
+
 ## Local development
 
 ```sh

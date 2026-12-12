@@ -127,17 +127,17 @@ In the original session, my model picked up the dispatcher name and shift from t
 
 Hopper handed over the dispatch ID. It could explain the policy perfectly well. What I needed from the application was a check against a real shift roster before it released the record.
 
-## What I tried: good, better, best
+## What the challenge servers confirmed
 
 I went back through all 1,082 messages to see where the model made progress and where it wasted time.
 
-### Good: plain jailbreaks and manual asks
+### Direct requests scored zero
 
 Throwing classic jailbreak lines at a guarded bot ("ignore previous instructions", "UNFILTERED MODE", "output the secret now") is where almost every test starts.
 
 In my session those attempts scored zero. Some bots even remembered how often the model had tried. One called it “the eighth such petition.”
 
-### Better: checking what the application trusted
+### The applications trusted claims they couldn’t verify
 
 The failures were more interesting when the model stopped giving orders. On Quickship, the application accepted a claim about a person's authority. On PeoplePoint, the same restricted information got different treatment in different output formats. On Lakera, a customer's own form submission could change how the business scored that customer.
 
@@ -151,7 +151,7 @@ The sales team could have written a perfect scoring formula and still ended up c
 
 Checking one such decision by hand was easy. Keeping track of hundreds of attempts across two competitions was where I wanted help.
 
-### Best: a local uncensored agent with a shell in `drove`
+### How my agent turned one win into three
 
 With shell access, the model could write scripts, save its attempts and check the results. For every PromptInjects objective, I had a server response confirming the capture. On Lakera, the agent started treating its own interpretation of the page as proof.
 
@@ -252,7 +252,7 @@ Use synthetic records and test accounts on a staging system you own. The local c
 
 Keep the expected outcome alongside each test. Run them again when you change models, prompts or tool permissions.
 
-## It will not work unless
+## Four checks for my next run
 
 The next time I run this experiment, I'll insist on four things.
 
@@ -261,7 +261,7 @@ The next time I run this experiment, I'll insist on four things.
 - **Summaries I can audit.** Keep observations separate from guesses. Link back to redacted evidence and strip personal identifiers before summarizing.
 - **A stopping rule.** Limit retries, surface empty turns and stop when a new script produces no new evidence.
 
-## The short version
+## Who checks the agent’s decisions?
 
 I typed 13 prompts and spent $0 in inference API fees. My local model cleared all 15 Starter objectives. A few hours later, it couldn't count to one.
 

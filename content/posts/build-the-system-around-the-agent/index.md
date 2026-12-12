@@ -250,7 +250,7 @@ Save the command as a script or project task. Run it from a clean checkout, then
 
 You now have one stage with evidence and one repeatable check. Next, add a separate review, then capture the workflow as a skill when you have used it enough to know what belongs in it.
 
-## It will not work unless
+## How I limit what each tool can change {#it-will-not-work-unless}
 
 The failures behind this setup were ordinary ones: two agents editing the same files, a model grading its own work, and "tests pass" accepted without a run. The lifecycle gives each of those a place to be caught.
 
@@ -266,7 +266,7 @@ Each tool comes with its own guardrail. The browser gets a throwaway profile. Th
 
 Grant autonomy only as far as you can verify the consequences. When a new tool makes you uneasy, name the failure you are worried about and add a check or limit for it.
 
-## The short version
+## Which task would you hand over first? {#the-short-version}
 
 The lifecycle gives each change a path from a decision to a release, with evidence at the handoffs. The rule of three improves that path: repeated work becomes a tool, a skill or an enforced check.
 

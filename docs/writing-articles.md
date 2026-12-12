@@ -5,22 +5,23 @@ written down so the next article starts from it. Use it as the brief when drafti
 
 ## The structure
 
-Every article follows the same arc: **say what you will show, show it, then recap what you showed.**
-Inside that arc, these sections, in this order:
+Use this outline to plan the article and check for gaps. **Keep the outline labels and writing instructions out of published copy.** This applies to new articles and revisions of existing ones, including headings, subheadings, captions, and narration.
 
-| # | Section | Job | In the herdr article |
-|---|---------|-----|----------------------|
-| 1 | **Proof** | Open with numbers from real usage, so the reader knows this is not theory. | "Three weeks in numbers": prompts I wrote against prompts my agents wrote |
-| 2 | **Results** | Show the outcome working, before explaining anything. Demos first. | "Watch this first": two recordings and a diagram, then "What that adds up to" |
-| 3 | **Contradiction** | State the common belief, then contradict it: not A, not B, actually C. This is the reason to keep reading. | "It is not the model" (not the model, not the prompt, the structure) |
-| 4 | **What I did** | The path, as good / better / best. Each step names what it fixed and what it still got wrong. | "Good, better, best" |
-| 5 | **Re-hook** | Real, everyday use after the showpiece. Smaller and more frequent than the demo. | "What I actually do all day": real prompts from history |
-| 6 | **Get started** | Step by step, copiable commands, links. Gets the reader started, not all the way there. Ends with the order to learn things in. | "Get started in ten minutes" and "Where to go from there" |
-| 7 | **It will not work unless** | The non-negotiables. Each one is a mistake I made once. | "It will not work unless" |
-| 8 | **Recap** | Close by repeating what the article explained, then tie back to the opening. One call to action. | "The short version" |
-| 9 | **P.S.** *(optional)* | A teaser for a related topic. Short: two or three sentences and an image, never a section. | Earheart |
+For example, “good, better, best” is a private reminder to show how the approach evolved. Give each stage a heading that tells the reader what changed. In the Herdr article, “How I handed off code review” introduces three stages. “I reviewed every diff myself”, “A second agent reviewed the code”, and “One agent coordinated the team” tell the story even in the table of contents.
 
-Write the opening last-but-one and the recap last: the opening promises, the recap proves the promise was kept.
+| Order | Purpose in the draft | What the reader should learn |
+|---|---|---|
+| 1 | Proof | Open with numbers from real usage that establish the scale of the work. |
+| 2 | Results | Show the outcome in a demo before explaining how it works. |
+| 3 | Contradiction | Identify the assumption the evidence challenged and explain what changed your mind. |
+| 4 | Progression | Show what you tried, what each change fixed, and which problem remained. |
+| 5 | Re-hook | Follow the demo with a smaller example from everyday use. |
+| 6 | Getting started | Give readers commands, links, and a way to verify their first result. |
+| 7 | Constraints | Name the failures you encountered and the safeguards you now use. |
+| 8 | Recap | Return to the opening claim and leave the reader with one action. |
+| 9 | Optional postscript | Tease a related topic in two or three sentences. |
+
+Write the opening and closing last. Check that the evidence in the middle supports both.
 
 ## Principles
 
@@ -44,7 +45,7 @@ Write the opening last-but-one and the recap last: the opening promises, the rec
 - **Bold the one sentence per section that carries the point.** A skimmer reading only the bold should get the argument.
 - Short paragraphs. Plain words. One idea per paragraph.
 - Use a table when comparing options, roles or keys; use a list for rules.
-- **Break up long sections visually.** Good/better/best got one meme per step, each captioned to the exact point of that step (the Obama self-medal for "an agent reviewing its own code"). Memes go at the top of their sub-section.
+- **Break up long sections visually.** The Herdr article used one meme per stage of code review, each captioned to the exact point of that step (the Obama self-medal for "an agent reviewing its own code"). Memes go at the top of their sub-section.
 - Merge sections that say the same thing. Two lists of advice in different places become one.
 - Cut anything that does not serve the arc, however much I like it. The P.S. started as a section and became three sentences.
 
@@ -59,7 +60,7 @@ Write the opening last-but-one and the recap last: the opening promises, the rec
 ### Honesty
 
 - Do not overstate. "I don't type any of my prompts" became "I don't type most of them".
-- Say where it breaks. The "it will not work unless" list comes from real failures, told as such ("I skipped every item below once").
+- Say where it breaks. Explain which failure led you to adopt each safeguard.
 - Mark limits on the claim: "Unattended has an asterisk, and it should."
 
 ## Titles
@@ -80,7 +81,7 @@ Write the opening last-but-one and the recap last: the opening promises, the rec
 
 1. Agent drafts the whole article against the structure above, with placeholders for recordings.
 2. Record demos; agent writes the explanation around each one.
-3. **Check the draft against the structure** explicitly, section by section, and fix gaps.
+3. Check the draft against the outline for gaps. Read the headings on their own and rewrite any that describe the writing process instead of the subject.
 4. Look at it rendered on the dev server (`make dev`), at desktop and phone width: text width, title width, heading styles, spacing around links. Fix CSS site-wide, not per post, and open an issue for other pages that may share the problem.
 5. Tightening pass: shorter, merged, bolded, easier to follow.
 6. Pick the title.
@@ -91,7 +92,9 @@ Keep a `<!-- DRAFT NOTES -->` comment at the top while drafting: recording statu
 
 ## Pre-publish checklist
 
-- [ ] Every section of the structure is present and in order; the ending recaps the middle.
+- [ ] The article covers the outline in order and the ending follows from the evidence.
+- [ ] Read the rendered table of contents and section headings. Remove outline labels, ranking prefixes such as “Good”, “Better”, and “Best”, and any other drafting instructions. Check captions and narration too.
+- [ ] When renaming a published heading, preserve its existing fragment identifier with Hugo’s `{#existing-id}` syntax so shared links still work.
 - [ ] Every number is traceable to its source in the draft notes, and rounded honestly.
 - [ ] Private projects named only with consent; recordings and screenshots scanned.
 - [ ] **Delete the DRAFT NOTES comment.** Hugo drops it from the page, but the repo is public, so it is readable in the source.
