@@ -119,7 +119,7 @@ def main() -> None:
     f_meta = load_font("mono_bold", 14)
     draw.rectangle((col_split + 2, fy0 + bar_h + 1, fx1 - 2, fy0 + bar_h + 38), fill=SHADOW)
     draw.line([(col_split, fy0 + bar_h + 38), (fx1, fy0 + bar_h + 38)], fill=INK, width=2)
-    draw.text((col_split + 18, fy0 + bar_h + 11), "FIG. 01 // CLEANUNICORN", font=f_meta, fill=INK)
+    draw.text((col_split + 18, fy0 + bar_h + 11), "CLEANUNICORN", font=f_meta, fill=INK)
     draw.rectangle((fx1 - 84, fy0 + bar_h + 14, fx1 - 75, fy0 + bar_h + 23), fill=ACCENT)
     draw.text((fx1 - 70, fy0 + bar_h + 11), "ACTIVE", font=f_meta, fill=ACCENT)
 
@@ -148,7 +148,7 @@ def main() -> None:
     avail = col_split - x - 36
 
     f_eyebrow = load_font("mono_bold", 18)
-    draw.text((x, fy0 + bar_h + 34), "01 // @CLEANUNICORN", font=f_eyebrow, fill=ACCENT)
+    draw.text((x, fy0 + bar_h + 34), "@CLEANUNICORN", font=f_eyebrow, fill=ACCENT)
 
     f_name = fit_font(draw, "Daniel Luca", "display", 86, avail)
     draw.text((x, fy0 + bar_h + 68), "Daniel Luca", font=f_name, fill=INK)

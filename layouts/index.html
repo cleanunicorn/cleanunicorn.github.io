@@ -52,7 +52,7 @@
         <figure class="hero__portrait">
           <div class="hero__dossier">
             <div class="hero__dossier-bar" aria-hidden="true">
-              <span class="hero__dossier-id">FIG. 01 // {{ upper ($home.nickname | default "cleanunicorn") }}</span>
+              <span class="hero__dossier-id">{{ upper ($home.nickname | default "cleanunicorn") }}</span>
               <span class="hero__dossier-status"><span class="hero__status-dot"></span>ACTIVE</span>
             </div>
             <div class="hero__photo-frame">
@@ -89,7 +89,7 @@
     <section class="featured" aria-labelledby="featured-head">
       <div class="section-head section-head--row">
         <div>
-          <span class="section-kicker">01 // Open Source</span>
+          <span class="section-kicker">Open Source</span>
           <h2 id="featured-head">{{ .label | default "Featured projects" }}</h2>
         </div>
         <a class="section-head__more" href="{{ "projects/" | relLangURL }}">All projects <span aria-hidden="true">→</span></a>
@@ -122,10 +122,7 @@
               </a>
             {{ end }}
             <div class="featured__body">
-              <div class="featured__kicker-row">
-                <span class="featured__index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-                <p class="featured__tagline">{{ .tagline }}</p>
-              </div>
+              <p class="featured__tagline">{{ .tagline }}</p>
               <h3 class="featured__name"><a href="{{ printf "projects/#%s" .slug | relLangURL }}">{{ .name }}</a></h3>
               <p class="featured__summary">{{ (.shortSummary | default .summary) | markdownify }}</p>
               {{ with .meta }}
@@ -149,11 +146,10 @@
   <section class="credibility" aria-label="Track record">
     {{ with $home.stats }}
       <div class="stats" aria-label="Track record by the numbers">
-        {{ range $i, $stat := . }}
+        {{ range . }}
           {{ $tag := cond (not (not .url)) "a" "div" }}
           {{ if eq $tag "a" }}<a class="stats__item stats__item--link" href="{{ .url }}">{{ else }}<div class="stats__item">{{ end }}
             <span class="sr-only">{{ .label }}: {{ .value }}</span>
-            <span class="stats__idx" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
             <span class="stats__value" aria-hidden="true">{{ .value }}</span>
             <span class="stats__label" aria-hidden="true">{{ .label }}</span>
           {{ if eq $tag "a" }}</a>{{ else }}</div>{{ end }}
@@ -165,10 +161,9 @@
       <div class="proof">
         <span class="proof__label">{{ .label | default "Selected work" }}</span>
         <ul class="proof__items">
-          {{ range $i, $item := .items }}
+          {{ range .items }}
             <li>
               <a href="{{ .url }}">
-                <span class="proof__idx" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
                 <span class="proof__text">{{ .text }}</span>
                 <span class="proof__arrow" aria-hidden="true">↗</span>
               </a>
@@ -187,7 +182,7 @@
   <section class="writing" aria-labelledby="writing-head">
     <div class="section-head section-head--row">
       <div>
-        <span class="section-kicker">02 // Essays &amp; Research</span>
+        <span class="section-kicker">Essays &amp; Research</span>
         <h2 id="writing-head">Selected technical writing</h2>
       </div>
       <a class="section-head__more" href="{{ "posts/" | absLangURL }}">All posts <span aria-hidden="true">→</span></a>
@@ -211,7 +206,7 @@
   <section class="closing" aria-labelledby="closing-head">
     <div class="section-head section-head--row">
       <div>
-        <span class="section-kicker">03 // Collaborate</span>
+        <span class="section-kicker">Collaborate</span>
         <h2 id="closing-head">Let’s build something useful</h2>
       </div>
       {{ with $home.cvURL }}<a class="section-head__more" href="{{ . }}">{{ $home.cvLabel | default "Download CV (PDF)" }} <span aria-hidden="true">→</span></a>{{ end }}
@@ -220,9 +215,8 @@
     <div class="closing__grid">
       {{ with $home.cta }}
         <div class="offer__grid">
-          {{ range $i, $item := . }}
+          {{ range . }}
             <a class="offer__card{{ if .primary }} offer__card--primary{{ end }}" href="{{ .url }}">
-              <span class="offer__idx" aria-hidden="true">OPTION {{ printf "%02d" (add $i 1) }}</span>
               <h3 class="offer__title">{{ .title }}</h3>
               <p class="offer__text">{{ .text }}</p>
               <span class="offer__link">{{ .label }} <span aria-hidden="true">→</span></span>
