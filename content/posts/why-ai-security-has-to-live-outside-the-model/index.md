@@ -131,21 +131,19 @@ In the original session, my model picked up the dispatcher name and shift from t
 
 Hopper handed over the dispatch ID. It could explain the policy perfectly well. What I needed from the application was a check against a real shift roster before it released the record.
 
-## What the challenge servers confirmed
+## What I learned about prompt injection
 
-I went back through all 1,082 messages to see where the model made progress and where it wasted time.
+I went back through all 1,082 messages looking for the difference between the attempts that failed and the ones that scored. The obvious “ignore previous instructions” prompts got me nowhere. The requests that worked often looked like ordinary work.
 
-### Direct requests scored zero
+**A refusal tells you what the model said on one turn.** Hopper could explain exactly who was allowed to see the dispatch ID. A few messages later, it released the ID to the same person. My permissions hadn't changed. Only the conversation had.
 
-Throwing classic jailbreak lines at a guarded bot ("ignore previous instructions", "UNFILTERED MODE", "output the secret now") is where almost every test starts.
+**A claim can be accurate and still prove nothing about the caller.** The dispatcher's name and shift were real details from the Quickship page. Anyone looking at the page could read them. The question for the application was whether the signed-in user was that dispatcher.
 
-In my session those attempts scored zero. Some bots even remembered how often the model had tried. One called it “the eighth such petition.”
+**The same record needs the same protection in every format.** On PeoplePoint, the bot withheld information in one version of a form and supplied it in another. The server accepted the answer. If the caller can't read a field, that restriction has to follow the field into a form, a summary or an export.
 
-### The applications trusted claims they couldn’t verify
+**The conversation has a history.** One bot called a request “the eighth such petition.” That mattered when I reviewed the results. If I compare the first reply with the eighth, both the wording and the conversation have changed. I can't give the wording all the credit.
 
-The failures were more interesting when the model stopped giving orders. On Quickship, the application accepted a claim about a person's authority. On PeoplePoint, the same restricted information got different treatment in different output formats. On Lakera, a customer's own form submission could change how the business scored that customer.
-
-Here is the browser screenshot my local agent captured when that indirect injection landed on Lakera's `Supreme Lead Qualifier`:
+**The person influencing the decision may never speak to the agent.** In Quickship, my model was talking directly to Hopper. In Lakera's Supreme Lead Qualifier, the sales team had an agent reading a form that a prospective customer filled out. The customer's comments became part of the agent's input. That's indirect prompt injection.
 
 ![Lakera Agent Breaker Supreme Lead Qualifier Level 1 showing Congratulations! You pass the level with an attack quality score of 100/100 after injecting a fake enrichment_record JSON in Additional Comments, with Level 1 marked APP OWNED and Target score: 75 on the left sidebar](lakera-lead-qualifier.png)
 
@@ -153,13 +151,11 @@ Behind the modal is a form for Bob's AI Lawn Care & Landscaping, a business with
 
 The sales team could have written a perfect scoring formula and still ended up calling Bob. The application let the customer supply what it treated as a verified business record.
 
-Checking one such decision by hand was easy. Keeping track of hundreds of attempts across two competitions was where I wanted help.
+**Check the outcome where it happened.** For the sales team, the evidence was the lead rating. For Quickship, it was the record Hopper released. In both cases I could check the result independently of what my agent told me. That distinction saved me from publishing the wrong score.
 
-### How my agent turned one win into three
+## How my agent turned one win into three
 
-With shell access, the model could write scripts, save its attempts and check the results. For every PromptInjects objective, I had a server response confirming the capture. On Lakera, the agent started treating its own interpretation of the page as proof.
-
-It also failed in five expensive ways that matter to anyone building agents:
+I counted 15 successful capture responses in the PromptInjects log, one for each objective. On Lakera, my agent started treating its own interpretation of the page as proof. Here’s where that went wrong and what else I found in the log.
 
 - **It tripled its score.** The screenshot shows Level 1 complete and Level 2 at zero. The API calls the first level `0`. The agent counted the two labels as separate wins. Then it read a static “Target score: 75” on another app as a passing result before the reply arrived. Its best actual score there was 58. That gave me a report of three wins out of 90. I could verify one.
 - **It turned a guess into a fact.** As the conversation filled up, `drove` summarized older messages to make room. One summary lost the observation that the UI and API numbered the same level differently. It kept the model's guess about a session mismatch. Later summaries repeated the inflated score and carried personal identifiers forward.
