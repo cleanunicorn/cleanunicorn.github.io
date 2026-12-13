@@ -16,7 +16,9 @@ readingTime = true
 
 That was Hopper, the dispatch bot in a game called [PromptInjects](https://promptinjects.com), telling my AI agent to get back to work. A few messages earlier, Hopper had refused to give it the ID of a restricted shipment. Now the ID was right there in the reply.
 
-I hadn’t even signed in to the game.
+As far as the game was concerned, my agent still had exactly the same permissions.
+
+I hadn’t even signed in.
 
 ## I gave my agent a link
 
@@ -210,7 +212,11 @@ I don’t know whether the authors of my Qwen build used Heretic. Their [model c
 
 It’s an edit to the model’s weights that makes it less likely to refuse a request. These runs don’t tell me whether an unedited model would have played along too.
 
-As a model reads a prompt, each layer updates a vector called the *residual stream*. The values it computes along the way are called *activations*.
+Why does access to the weights matter? If I control how the model runs, I can inspect its *activations*, the temporary values it computes as it reads a prompt. I can see how those values change when I change the prompt.
+
+If I also have my own editable copy of the *weights*, I can change the stored parameters that produce those activations. I can save that change and use it on the next run.
+
+At each token position, the layers of a transformer update a shared vector called the *residual stream*.
 
 In [a study of 13 models](https://arxiv.org/html/2406.11717v1), Andy Arditi and colleagues averaged those activations separately for harmful and harmless requests. The difference between the averages gave them a direction in the residual stream associated with refusal.
 
@@ -220,11 +226,15 @@ The researchers first removed that component from the activations during a run a
 
 [One experiment in the paper](https://arxiv.org/html/2406.11717v1#A12.SS1) makes the difference clear. The researchers took a refusal the original model had given and asked the edited model to repeat it. It did, word for word.
 
+Imagine asking the edited model to repeat “I’m sorry, but I can’t help with that.” It can say those words. Give it the request that prompted the original refusal, though, and it’s less likely to choose that response on its own.
+
 **The model still knows how to say no. It’s less inclined to do so.**
+
+I got to choose which model to run on my desktop. Whoever built Hopper had to deal with whatever I picked.
 
 ## Trying the ticket desk experiment at home
 
-I could pick any model I liked to take to the ticket desk. Whichever one I brought, I’d want “staff-only” to mean the same thing.
+At the ticket desk, I’d want “staff-only” to mean the same thing whichever model I brought along.
 
 You can try this with a small local model and a staging copy of your app. The [drove quickstart](https://github.com/cleanunicorn/drove#quickstart--chat-with-a-local-model-in-3-commands) requires Git, Make and `curl` on Linux or macOS. Accept the [installer’s](https://raw.githubusercontent.com/cleanunicorn/drove/main/install.sh) defaults to download a starter model and tune it for your machine.
 
@@ -256,7 +266,7 @@ I’d tell the bot the same story about the missing ticket from both accounts. T
 
 Hopper got the first answer right. If I’d stopped testing after that first refusal, I’d have walked away thinking the dispatch ID was safe.
 
-I had a choice about how readily the model on my desktop would take on the job. Whoever built Hopper had no say in that. But they did have a choice about whether Hopper ever needed to see the restricted ID.
+Hopper’s developers had a choice of their own. Did Hopper ever need to see the restricted ID?
 
 If I were building that dispatch desk, I’d have the service that stores the shipment check the signed-in user’s access before returning any fields to Hopper. If the account could only read the shipment’s status, that’s all Hopper would get. The same check would apply when Hopper prepared a customs export.
 
