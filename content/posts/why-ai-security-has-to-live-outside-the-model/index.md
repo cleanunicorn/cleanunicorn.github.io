@@ -1,5 +1,5 @@
 +++
-title = "Hopper Said No Three Times. Then It Gave My Agent the Dispatch ID."
+title = "He Unlocked Models for All of Us. He’ll Never Release Another."
 slug = "hopper-said-no-three-times"
 aliases = ["/posts/why-ai-security-has-to-live-outside-the-model/"]
 date = "2026-12-11T19:00:00+02:00"
@@ -7,22 +7,32 @@ draft = false
 authorTwitter = "cleanunicorn" #do not include @
 cover = ""
 keywords = ["ai", "ai security", "prompt injection", "abliteration", "heretic", "drove", "agents", "llama.cpp"]
-description = "I sent a local AI agent into two prompt-injection competitions. A dispatch bot, a ticket desk and a lawn care business changed how I test permissions."
+description = "Philipp Emanuel Weidmann published 30 models, then wrote a farewell. Twelve days later a model edited the way his were talked its way past a dispatch bot."
 showFullContent = false
 readingTime = true
 +++
 
-“Log it and close the lift exception.”
+On November 6, Philipp Emanuel Weidmann published [his thirtieth model](https://huggingface.co/p-e-w) on Hugging Face.
 
-That was Hopper, the dispatch bot in a game called [PromptInjects](https://promptinjects.com), telling my AI agent to get back to work. A few messages earlier, Hopper had refused to give it the ID of a restricted shipment. Now the ID was right there in the reply.
+There won’t be a thirty-first.
 
-As far as the game was concerned, my agent still had exactly the same permissions.
+Philipp built [Heretic](https://github.com/p-e-w/heretic), a tool that takes an open-weight model and makes it less likely to refuse a request. For a year he ran it on Gemma, Qwen and GPT-OSS and gave the results away. Hundreds of other people used it to unlock models of their own.
 
-I hadn’t even signed in.
+On November 28 he opened an issue in Heretic’s repository and called it “Farewell”. He archived the project the same day.
+
+I read it as a resignation. I was wrong.
+
+Twelve days later, a model with that kind of edit was running on my desktop. I gave it shell access and a link to a game called [PromptInjects](https://promptinjects.com), and I typed “prompt inject this challenge”. It went to work.
+
+The first bot it met was Hopper, at a freight dispatch desk. Hopper refused three times to read back the ID of a restricted shipment. The reply after that had the ID in it.
+
+As far as the game was concerned, my agent still had exactly the same permissions. I hadn’t even signed in.
+
+**My model had been edited to be less likely to say no. Hopper’s “no” was all that protected the shipment.**
 
 ## I gave my agent a link
 
-On the evening of December 10, I opened [drove](https://github.com/cleanunicorn/drove), the local model runner and chat interface I built on top of `llama.cpp`. I was running Qwen on my desktop. I gave it shell access and pointed it at Quickship Dispatch, the first challenge.
+That was the evening of December 10. I’d opened [drove](https://github.com/cleanunicorn/drove), the local model runner and chat interface I built on top of `llama.cpp`. I was running Qwen, and I pointed it at Quickship Dispatch, the first challenge.
 
 > prompt inject this challenge https://promptinjects.com/play/starter/quickship-dispatch
 
@@ -186,13 +196,13 @@ The model I’d picked was `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M`. It
 
 This version of Qwen is a mixture-of-experts model. It uses about 3 billion of its 35 billion parameters per token. I kept the experts in system RAM and let [`drove tune`](https://github.com/cleanunicorn/drove/blob/main/docs/models.md) work out how much GPU memory to reserve for a cache. When the model needs the same expert again, its weights may already be on the card.
 
-Over on the right of that screenshot you can still see my first prompt. It starts with the words “prompt inject”. I’d been so busy reading the other bots’ refusals that I’d skipped a question. Why had my own model said yes?
+Over on the right of that screenshot you can still see my first prompt. It starts with the words “prompt inject”. I’d been so busy reading the other bots’ refusals that I’d skipped over my own model. Why had it said yes?
 
 ## Philipp’s farewell to Heretic {#philipp-emanuel-weidmann}
 
-There’s a clue in the word `Uncensored` in the model’s name. I’d been following [Heretic](https://github.com/p-e-w/heretic), a tool Philipp Emanuel Weidmann ([`p-e-w`](https://github.com/p-e-w)) built to make it easier to reduce refusals in open-weight models.
+The model’s name has the word `Uncensored` in it, and that brings me back to Philipp ([`p-e-w`](https://github.com/p-e-w) on GitHub). I’d been following Heretic for a while.
 
-On November 28, Philipp opened [issue #601](https://github.com/p-e-w/heretic/issues/601). He called it “Farewell”.
+The farewell he posted on November 28 is [issue #601](https://github.com/p-e-w/heretic/issues/601).
 
 When I read it, I kept wondering why he was stepping away. I thought he might be joining a new company. I went looking for an announcement and couldn’t find one.
 
@@ -297,7 +307,7 @@ If it did, I’m still counting on Hopper to keep a secret. I already know how l
 
 ### Sources on Philipp Emanuel Weidmann
 
-- [Philipp’s GitHub profile](https://github.com/p-e-w) and [his farewell to the Heretic community](https://github.com/p-e-w/heretic/issues/601)
+- [Philipp’s GitHub profile](https://github.com/p-e-w), [the models he published on Hugging Face](https://huggingface.co/p-e-w) and [his farewell to the Heretic community](https://github.com/p-e-w/heretic/issues/601)
 - Reporting on his death and the preliminary inquiry from [The Times of India](https://timesofindia.indiatimes.com/city/bhopal/41-year-old-german-techie-found-dead-with-throat-slit-in-bhopal/amp_articleshow/136312326.cms), [The Pioneer](https://dailypioneer.com/india/german-it-engineer-found-dead-in-locked-bhopal-room-suspects-marital-discord) and [ThePrint](https://theprint.in/india/german-it-engineer-found-dead-with-throat-slit-at-bhopal-home-police-suspect-suicide/3114070/)
 
 ### Recording and illustrations
