@@ -1,5 +1,6 @@
 +++
 title = "He Unlocked Models for All of Us. He’ll Never Release Another."
+lede = "pushing the frontier of what you can do with intelligence"
 slug = "hopper-said-no-three-times"
 aliases = ["/posts/why-ai-security-has-to-live-outside-the-model/"]
 date = "2026-12-11T19:00:00+02:00"
