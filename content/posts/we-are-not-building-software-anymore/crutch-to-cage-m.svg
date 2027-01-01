@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1020" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="rgba(20,19,17,0.085)"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="680" height="1020" fill="#f5f2ea"/>
+  <rect x="0" y="0" width="680" height="1020" fill="url(#dots)"/>
+  <text x="340" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#141311">From crutch to cage</text>
+  <text x="340" y="66" text-anchor="middle" font-size="14" fill="#58544c">Terminal-Bench 4, mean score (%) — the same harnesses,</text>
+  <text x="340" y="86" text-anchor="middle" font-size="14" fill="#58544c">opposite effects, depending on the model</text>
+
+  <!-- lower-tier: zero at y=300 -->
+  <text x="340" y="128" text-anchor="middle" font-size="17" font-weight="600" fill="#141311">Lower-tier models</text>
+  <text x="340" y="150" text-anchor="middle" font-size="13" fill="#58544c">the harness is a crutch — it helps</text>
+  <line x1="50" y1="300" x2="630" y2="300" stroke="#141311" stroke-width="2"/>
+
+  <!-- GPT-6 Sol: Codex 34.9 (up), Freehand 29.2 (up) -->
+  <rect x="85" y="221" width="60" height="79" fill="#c83e0b"/>
+  <text x="115" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#c83e0b">34.9</text>
+  <rect x="155" y="267" width="60" height="33" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="185" y="312" text-anchor="middle" font-size="12" fill="#58544c">29.2</text>
+  <text x="115" y="330" text-anchor="middle" font-size="12" fill="#292723">Codex</text>
+  <text x="185" y="330" text-anchor="middle" font-size="12" fill="#292723">Freehand</text>
+  <text x="150" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#141311">GPT-6 Sol</text>
+  <text x="150" y="370" text-anchor="middle" font-size="11" fill="#58544c">harness +5.7</text>
+
+  <!-- Claude Sonnet 5.5: Claude Code 41.6, Freehand 34.9 -->
+  <rect x="275" y="167" width="60" height="133" fill="#c83e0b"/>
+  <text x="305" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#c83e0b">41.6</text>
+  <rect x="345" y="221" width="60" height="79" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="375" y="312" text-anchor="middle" font-size="12" fill="#58544c">34.9</text>
+  <text x="305" y="330" text-anchor="middle" font-size="12" fill="#292723">Claude Code</text>
+  <text x="375" y="330" text-anchor="middle" font-size="12" fill="#292723">Freehand</text>
+  <text x="340" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#141311">Claude Sonnet 5.5</text>
+  <text x="340" y="370" text-anchor="middle" font-size="11" fill="#58544c">harness +6.7</text>
+
+  <!-- DeepSeek V4.1 Flash: DS Harness 28.9, Freehand 23.8 -->
+  <rect x="465" y="231" width="60" height="69" fill="#c83e0b"/>
+  <text x="495" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#c83e0b">28.9</text>
+  <rect x="535" y="262" width="60" height="38" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="565" y="312" text-anchor="middle" font-size="12" fill="#58544c">23.8</text>
+  <text x="495" y="330" text-anchor="middle" font-size="12" fill="#292723">DS Harness</text>
+  <text x="565" y="330" text-anchor="middle" font-size="12" fill="#292723">Freehand</text>
+  <text x="530" y="352" text-anchor="middle" font-size="12" font-weight="600" fill="#141311">DeepSeek V4.1 Flash</text>
+  <text x="530" y="370" text-anchor="middle" font-size="11" fill="#58544c">harness +5.1</text>
+
+  <!-- frontier: zero at y=680 -->
+  <text x="340" y="450" text-anchor="middle" font-size="17" font-weight="600" fill="#141311">Frontier models</text>
+  <text x="340" y="472" text-anchor="middle" font-size="13" fill="#58544c">the harness is a cage — it hurts</text>
+  <line x1="50" y1="680" x2="630" y2="680" stroke="#141311" stroke-width="2"/>
+
+  <!-- GPT-6-astra: Codex 54.6 (down), Freehand 57.1 (down) -->
+  <rect x="85" y="680" width="60" height="44" fill="#c83e0b"/>
+  <text x="115" y="740" text-anchor="middle" font-size="13" font-weight="700" fill="#c83e0b">54.6</text>
+  <rect x="155" y="680" width="60" height="46" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="185" y="742" text-anchor="middle" font-size="12" fill="#58544c">57.1</text>
+  <text x="115" y="668" text-anchor="middle" font-size="12" fill="#292723">Codex</text>
+  <text x="185" y="668" text-anchor="middle" font-size="12" fill="#292723">Freehand</text>
+  <text x="150" y="770" text-anchor="middle" font-size="12" font-weight="600" fill="#141311">GPT-6-astra</text>
+  <text x="150" y="788" text-anchor="middle" font-size="11" fill="#58544c">Freehand +2.5</text>
+
+  <!-- Claude Opus 5.5: Claude Code 54.9, Freehand 61.9 -->
+  <rect x="275" y="680" width="60" height="40" fill="#c83e0b"/>
+  <text x="305" y="736" text-anchor="middle" font-size="13" font-weight="700" fill="#c83e0b">54.9</text>
+  <rect x="345" y="680" width="60" height="50" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="375" y="746" text-anchor="middle" font-size="12" fill="#58544c">61.9</text>
+  <text x="305" y="668" text-anchor="middle" font-size="12" fill="#292723">Claude Code</text>
+  <text x="375" y="668" text-anchor="middle" font-size="12" fill="#292723">Freehand</text>
+  <text x="340" y="770" text-anchor="middle" font-size="12" font-weight="600" fill="#141311">Claude Opus 5.5</text>
+  <text x="340" y="788" text-anchor="middle" font-size="11" fill="#58544c">Freehand +7.0</text>
+
+  <!-- Gemini 4 Carbon: Gemini CLI 49.5, Freehand 57.1 -->
+  <rect x="465" y="680" width="60" height="36" fill="#c83e0b"/>
+  <text x="495" y="732" text-anchor="middle" font-size="13" font-weight="700" fill="#c83e0b">49.5</text>
+  <rect x="535" y="680" width="60" height="46" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="565" y="742" text-anchor="middle" font-size="12" fill="#58544c">57.1</text>
+  <text x="495" y="668" text-anchor="middle" font-size="12" fill="#292723">Gemini CLI</text>
+  <text x="565" y="668" text-anchor="middle" font-size="12" fill="#292723">Freehand</text>
+  <text x="530" y="770" text-anchor="middle" font-size="12" font-weight="600" fill="#141311">Gemini 4 Carbon</text>
+  <text x="530" y="788" text-anchor="middle" font-size="11" fill="#58544c">Freehand +7.6</text>
+
+  <!-- legend -->
+  <rect x="60" y="870" width="14" height="14" fill="#c83e0b"/>
+  <text x="82" y="882" font-size="13" fill="#292723">First-party harness (Codex, Claude Code, DeepSeek Harness, Gemini CLI)</text>
+  <rect x="60" y="894" width="14" height="14" fill="#e3ded1" stroke="rgba(20,19,17,0.28)" stroke-width="1"/>
+  <text x="82" y="906" font-size="13" fill="#292723">Freehand (shell, memory, meter — decides the least)</text>
+
+  <text x="340" y="980" text-anchor="middle" font-size="12" fill="#6a655c">Recreated from Freehand (arXiv 2612.02442), Tables 2 and 7 — 5-round means</text>
+</svg>
